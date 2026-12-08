@@ -53,13 +53,41 @@ Inspection found and corrected missing tablet navigation names, a MapLibre v6 wo
 
 Rhine–Ruhr is a **provisional** pilot candidate supported by successful geographic/context probes, not verified EEA density or business demand. Ten source-supported candidate pathways exist in `data/knowledge_base/candidate_rules.json`; they require expert/legal/receiver review and must not be activated as matching rules. Licensing/access limitations are documented per source.
 
-Official competition investigation confirmed category/deadline and identified the 3–5-member minimum. The current two-person team does not satisfy it. Detailed submission portal limits and individual eligibility remain unverified; no submission or registration was made. See [competition readiness](HACKATHON_SUBMISSION.md).
+Official competition investigation confirmed the category and the organizer's stated UTC deadline, and identified the 3–5-member minimum. The current two-person team does not satisfy it. Chromium inspection of the portal confirmed engineering-student leadership, individual registrations, one entry per team and all-member details/photo. The displayed portal cutoff has an unclear timezone; authenticated field limits and individual eligibility remain unverified. No submission or registration was made. See [competition readiness](HACKATHON_SUBMISSION.md).
 
 ## GitHub delivery
 
 Existing private repository: [MuxTeam/WasteLink](https://github.com/MuxTeam/WasteLink). Original main commit `fe2ed7030d14e3d4e0e02d689eb280ca73cc7cf1`. Development branch: `chore/sprint-0-foundation`. GitHub admin/push access and Actions permission were verified through existing Git credentials. Branch-protection API returned HTTP 403 with a private-repository plan restriction; visibility was preserved and no protection was bypassed.
 
 Commit, PR and CI URLs/results are finalized in [delivery evidence](evidence/github-delivery.json). A pending PR is not a merge. Main is unchanged until an authorized merge with passing checks. No release is implied by a foundation PR.
+
+Implementation commit: `e41f7144d11b8d89ea527cc527e126d2779f8750`. [PR #1](https://github.com/MuxTeam/WasteLink/pull/1). [CI run 48080406005](https://github.com/MuxTeam/WasteLink/actions/runs/48080406005) completed successfully: backend, frontend and Compose/browser integration all passed. Local validation and screenshot identities are recorded in [verification evidence](evidence/verification.json). A later documentation-only commit records these results; the implementation remains the verified checkpoint above.
+
+## Acceptance checkpoint
+
+| Criterion | Status | Evidence / qualification |
+|---|---|---|
+| Core architecture | VERIFIED | Architecture decisions, six typed ports and domain boundaries |
+| Repository initialized | VERIFIED | Existing private origin preserved; development branch and PR created |
+| All FR/NFR identifiers | VERIFIED | 85 IDs checked; roadmap SHA-256 unchanged |
+| Responsibilities | VERIFIED | Original assignments preserved in ledgers and team document |
+| Backend foundation | VERIFIED | 7 tests, lint, readiness and CI |
+| Database foundation | VERIFIED | Actual PostGIS migration/spatial checks locally and in CI |
+| Frontend foundation | VERIFIED | Build, type/lint/unit checks and browser runtime |
+| Frontend/backend communication | VERIFIED | Real source endpoint exercised through Compose proxy |
+| Original brand | VERIFIED | SVG mark, wordmark and favicon in rendered app |
+| Design system | VERIFIED | Tokens/components and light/dark captures |
+| Four navigable screens | VERIFIED | Browser smoke tests at four viewports |
+| Responsive visual review | VERIFIED | 20 real captures inspected; defects corrected |
+| Professional README | VERIFIED | Relative assets, diagrams, setup, ownership and honest limitations |
+| Data source investigation | IN_PROGRESS | Supporting samples audited; EEA real-row/schema inspection blocked |
+| Pilot region evaluation | IMPLEMENTED_UNVERIFIED | Candidate comparison documented; industrial coverage not verified |
+| Competition check | VERIFIED | Public official rules inspected; team/cutoff/authenticated-form gaps documented |
+| Docker validation | VERIFIED | Config, actual builds and three healthy services; same stack exercised in CI |
+| Automated tests | VERIFIED | 7 backend + 2 frontend unit + 10 browser tests; relevant checks pass |
+| CI | VERIFIED | All three GitHub Actions jobs passed on implementation commit |
+| AGENTS rules | VERIFIED | Persistent visual, data, ownership, testing and sprint boundaries written |
+| GitHub delivery | IN_PROGRESS | Verified commit pushed and PR open; merge awaits explicit authorization |
 
 ## Remaining acceptance and risks
 

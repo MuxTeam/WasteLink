@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Europe/Istanbul",
+  "implementation_commit": "e41f7144d11b8d89ea527cc527e126d2779f8750",
+  "local_results": {
+    "backend_tests": "7 passed, 1 upstream deprecation warning",
+    "frontend_unit_tests": "2 passed",
+    "playwright_compose": "10 passed",
+    "ruff": "passed",
+    "frontend_typecheck": "passed",
+    "eslint": "passed",
+    "prettier": "passed",
+    "production_build": "passed; MapLibre chunk-size warning",
+    "postgis": "migration 0001, GiST index and geodesic runtime checks passed",
+    "compose": "three healthy services; build/config/runtime verified",
+    "missing_compose_password": "rejected as expected",
+    "requirements": "85 IDs preserved; 18 IN_PROGRESS / 67 NOT_STARTED"
+  },
+  "roadmap_sha256": "37339c730973082225a414cdcc1314f73a6b2183292590a6372100d3f9107d2e",
+  "visual_review": {
+    "viewport_sizes": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "capture_mode": "full-page captures from the specified browser viewports",
+    "review": "Actual screenshots inspected; worker, map height, accessible navigation and short-screen sidebar corrected.",
+    "files": [
+      {
+        "path": "docs/assets/screenshots/0-1440x900.png",
+        "sha256": "975be6c9ce4bbb7ba3d6278a293694b9bd8678908576d0d7f77645b653753fb1"
+      },
+      {
+        "path": "docs/assets/screenshots/0-1920x1080.png",
+        "sha256": "48a495410548a24165b88c65c2b5352a0192f34d0ed91ef44cd1a770a0fdb83a"
+      },
+      {
+        "path": "docs/assets/screenshots/0-390x844.png",
+        "sha256": "9499ae17dcaf8e75c1b427cbe49a3ffc358c92ac5b7fc5127e001ad22d3ae9c2"
+      },
+      {
+        "path": "docs/assets/screenshots/0-768x1024.png",
+        "sha256": "3dc77d4c4194d8ba132d30483ae4e23ccffe7d530d7b78ad622bb1c56b0bd4b9"
+      },
+      {
+        "path": "docs/assets/screenshots/1-1440x900.png",
+        "sha256": "607350a975e919b96e76acd5048a111f33ab1cfefab8508eb8343d21be706b7f"
+      },
+      {
+        "path": "docs/assets/screenshots/1-1920x1080.png",
+        "sha256": "4c5fde2ce838f887bdf150509256acb8957899515cb6f0732f98fee065c96cc2"
+      },
+      {
+        "path": "docs/assets/screenshots/1-390x844.png",
+        "sha256": "8fd5ab5e0f0061bd7b03af7b8a259604f2a9a349602c6e5b942b715714b9a30d"
+      },
+      {
+        "path": "docs/assets/screenshots/1-768x1024.png",
+        "sha256": "42ab25fa3fff388cf04a9d98716cc29b1ac49be471d8eb2dd5600c058a90389e"
+      },
+      {
+        "path": "docs/assets/screenshots/2-1440x900.png",
+        "sha256": "287d4c7e03f57e0236ae5e5886fe15623122aaccf2a5bbf08c5af26c820bed08"
+      },
+      {
+        "path": "docs/assets/screenshots/2-1920x1080.png",
+        "sha256": "760c8972f233494f89a77ded2672e7682d1f0d02a1e218dc2a9b1ea4fc308455"
+      },
+      {
+        "path": "docs/assets/screenshots/2-390x844.png",
+        "sha256": "3f345adb80c48a7ca6fae07b4f01594051812206873255b9d4a2c74db8a39b75"
+      },
+      {
+        "path": "docs/assets/screenshots/2-768x1024.png",
+        "sha256": "c33483034a8c718b462518572c6e2339e3b46051c4740254312739b647d0ac2d"
+      },
+      {
+        "path": "docs/assets/screenshots/3-1440x900.png",
+        "sha256": "6319f0fdc206b39a36078d88881ea5b7f92337e75ce6626fc553875ed6419235"
+      },
+      {
+        "path": "docs/assets/screenshots/3-1920x1080.png",
+        "sha256": "8337b44a91508a4253613d60a4a1d15ad45e74f955c9cfe0c4cbb8da6987a1a3"
+      },
+      {
+        "path": "docs/assets/screenshots/3-390x844.png",
+        "sha256": "79515a9fe71199ccdf21e7da21e75f293c979c6e7ee3a9ea0daa7b9c9af9f8a4"
+      },
+      {
+        "path": "docs/assets/screenshots/3-768x1024.png",
+        "sha256": "7a071ca8ef5a69bd5622127b9fafaaa2f33da82314bfce9af893e38a8e28ae00"
+      },
+      {
+        "path": "docs/assets/screenshots/api-error.png",
+        "sha256": "18f63f797e788755ed0a3e9bb96bec4a93a03bbcad5a67188d87f3f43cd78817"
+      },
+      {
+        "path": "docs/assets/screenshots/dark-theme.png",
+        "sha256": "3e905a6a2dd5546e00fc0f8cdd4a1e5231c603353573a94b05086a868b9b9ae8"
+      },
+      {
+        "path": "docs/assets/screenshots/loading-state.png",
+        "sha256": "2e790cfedd152a73495bb3aad69d19b1ea4e7fa8027292dd8cfa2fb79721b6bf"
+      },
+      {
+        "path": "docs/assets/screenshots/map-unavailable.png",
+        "sha256": "7f2822da7b456ea8be7f49038db36538617042694d1222cf3b8d960fb08abf6c"
+      }
+    ]
+  },
+  "not_verified": [
+    "EEA source rows/schema/country coverage and package-specific rights",
+    "Pilot industrial coverage",
+    "Current waste-list consolidation",
+    "Production readiness, performance targets, WCAG certification, critical-engine coverage",
+    "Authenticated competition fields and operational portal cutoff timezone"
+  ]
+}
