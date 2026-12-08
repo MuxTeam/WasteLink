@@ -1,0 +1,106 @@
+# Person 2 — Product UI, logistics and calculations
+
+You work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Person 1 is the other developer/current project user.
+
+## Responsibilities and assigned requirements
+
+Own frontend, professional visual design, EN/TR localization, MapLibre and map interactions; routing/logistics, economic and environmental calculation modules and their endpoints; simulator/product integration. Later, own enterprise screens, listings/offers/notifications, reports, subscriptions, moderation and release/submission coordination as assigned in the roadmap.
+
+| Priority | Assigned FR identifiers |
+|---|---|
+| P0 | FR-031, FR-032, FR-033, FR-034, FR-035, FR-038, FR-041, FR-042, FR-044, FR-045, FR-049, FR-050, FR-051, FR-052, FR-053 |
+| P1 | FR-016, FR-020, FR-036, FR-039, FR-043, FR-047, FR-054, FR-055, FR-056, FR-060, FR-061, FR-062, FR-065 |
+| P2 | FR-037, FR-040, FR-046, FR-048, FR-063 |
+
+**Assigned NFRs:** NFR-002, NFR-004, NFR-007, NFR-010, NFR-012, NFR-014, NFR-015, NFR-016, NFR-017, NFR-020. These cover UI performance/cost/TLS, explanation display, maintainability/responsiveness/Compose, legal reuse, internationalization and Git/CI/release discipline. Targets are not measured achievements.
+
+Person 1 owns FR-019/025 evidence/reasons and FR-024 ranking; render/consume these without changing their meaning. You own FR-045 emission-factor display. Test your calculation engines and supply coverage/reference-case evidence to Person 1, the NFR-013 primary owner. Current EN/TR support already exists; improve it incrementally.
+
+FR-016/020 remain your product-delivery responsibilities; coordinate Person 1's facility-write/demand data contracts and associated facility backend changes instead of editing their modules independently.
+
+## Work by sprint
+
+P0 first; preserve the existing shell. The starting prompt below authorizes only your Sprint 1 scope, not all future work. Dates and long-term priorities remain in the roadmap.
+
+| Sprint | Your tasks and priority | Deliverable / acceptance |
+|---|---|---|
+| 0 | Shared foundation complete; run existing app and read this handoff | No redesign, replacement map library or new infrastructure |
+| 1 | P0: fixture-driven UI/API integration, map/selection/search states and route/calculation prototypes within your folders | Four screens remain navigable; EN/TR preserved; mocked planned responses clearly labeled; do not wait for EEA/pilot data |
+| 2 | P0: OSRM road routes; economic inputs and separate party/system gains; baseline/proposed transport and CO₂e | Unit-consistent, deterministic calculations with sourced factors, explicit assumptions/yield/substitution; routing failures do not become geodesic road claims |
+| 3 | P0: connect Person 1's facility/profile/opportunity APIs; match reasons/provenance and functional simulator | Replace fixtures without changing agreed shapes; responsive English/EN-TR flow; honest loading/empty/error/incomplete states |
+| 4 | P0: end-to-end demo, economic/environmental feasibility, business model, English submission/video/photo, release coordination | Joint reference scenario verified; competition/team/form requirements resolved; no projected savings presented as realized |
+| 5 | P1: regional analysis and UI for expanded data | Consume Person 1's region/data contract; no unsupported density claims |
+| 6 | P1: enterprise UI, profile/demand editing, listings/offers/notifications, localization and moderation | Coordinate Person 1's identity/access/ownership APIs; private input flows respect permissions |
+| 7 | P1: sensitivity, transport/environment optimization and reporting | Tested assumptions, same-boundary comparisons, export labels; advanced P2 only after prerequisites |
+| 8 | Pilot: business/industrial-zone outreach, legal coordination and reports | Consent and verifiable participation; no invented commitments |
+| 9 | P2/commercial: subscription, advanced logistics, marketing and release | Joint commercial acceptance; ReturnLoad, water/energy and realized savings only when data permits |
+
+## Files you own
+
+| Existing paths | Boundary |
+|---|---|
+| `frontend/src/App.tsx`, `IndustrialMap.tsx`, `ui.tsx`, `styles.css` | Screens, map, components, design tokens; retain current visual language |
+| `frontend/src/api.ts`, `api.test.ts` | API adapter/types and explicit client fixtures; backend shape changes need coordination |
+| `frontend/src/i18n.ts`, `tr.json` | English defaults, Turkish translations, persistent locale; IDs/sector filter values stay canonical |
+| `frontend/public/brand/`, `docs/assets/brand/` | Existing SVG brand copies; keep copies consistent |
+| `frontend/e2e/`, `frontend/src/test-setup.ts` | Relevant frontend tests; avoid unrelated screenshot/test expansion |
+| `backend/app/logistics/`, `backend/app/economics/`, `backend/app/environmental/` | Your feature modules; currently package placeholders. Keep factor data with your environmental module when needed. |
+
+Add your domain tests in `backend/tests/`, e.g. future `test_economics.py`; do not edit Person 1's storage tests. For route/scenario endpoints, prefer your own small router file within the existing `backend/app/api/` directory, coordinating registration. The current `POST /api/v1/scenarios` stub is in shared `routes.py`; it returns 501 and is not a calculator.
+
+**Coordinate before editing:** `backend/app/api/routes.py`, `backend/app/main.py`, `backend/app/schemas/contracts.py`, `backend/app/core/ports.py`, `backend/app/core/config.py`, dependency/lock files, Vite/proxy/Nginx/Docker configuration, `.env.example`, `docker-compose.yml`, `.github/`, README, AGENTS, Roadmap, API contract and requirement/traceability registers. Although you coordinate CI/releases, these affect both developers. State exact fields/files and compatibility impact in the PR; obtain the affected owner's acknowledgement before changing a shared contract or resolving their code conflict.
+
+**Do not edit Person 1's work without coordination:** `backend/app/ingestion/`, `intelligence/`, `matching/`, `backend/app/core/storage.py`, `data/raw/`, `data/processed/`, `data/knowledge_base/`, `scripts/probe_sources.py`, `summarize_sources.py`, and their domain tests. Do not populate the shared source file with UI fixtures or re-rank matches independently of FR-024.
+
+## Dependencies and integration acceptance
+
+- Person 1 supplies stable facilities, profiles, material/rule IDs, candidate opportunities, reasons and evidence. Start now using `frontend/src/api.ts` fixtures and the contract's inline examples. Mock only the planned endpoints locally in development/tests; keep live-source failure separate from fixture mode. No new mock server/framework is needed.
+- You supply route and calculation outputs for Person 1's matcher. Publish the agreed response shape and your validated calculation-input extension before integration. Work inside your domain files while shared registration is coordinated.
+- Keep cost allocation, yield/substitution, residual waste, baseline and factor scope explicit. Use Decimal for backend money, nullable missing outputs, same-period/system-boundary comparisons and dated factor evidence. No default profitability or carbon benefit.
+- A checkpoint is accepted when relevant local checks pass, four screens/EN-TR/map remain usable, evidence and incomplete results are visible, and Person 1 can consume your responses unchanged. Review changed UI at desktop/mobile; do not claim an accessibility/performance audit from a smoke test.
+
+## Clone, branch and start locally
+
+Prerequisites: access to the private GitHub repo, Git, Node 22.14+, Python 3.12 and uv; Docker is optional for live development. Do not share tokens, `.env`, virtual environments or `node_modules` between developers.
+
+```powershell
+git clone https://github.com/MuxTeam/WasteLink.git
+cd WasteLink
+git fetch origin
+git switch main
+git merge --ff-only origin/main
+git switch -c feat/p2-ui-integration
+uv sync --project backend --frozen
+cd frontend
+npm ci
+cd ..
+```
+
+Read AGENTS and this guide from current main before editing. For later tasks, start a new `feat/p2-<scope>` from updated main. Preserve dirty work before switching; never reset/clean or silently auto-stash another person's changes. Before integration, fetch and merge `origin/main` into your clean feature branch; resolve shared conflicts with the other owner. No force pushes/rebases of published shared work.
+
+Terminal 1: `cd backend`, then `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`. Terminal 2, from root: `cd frontend`, `npm run dev`. Open **http://localhost:5173**, API docs **http://localhost:8000/docs**. Vite proxies `/api` and `/health`; no database is required. The UI starts in explicit fixture mode; source mode returns `[]` until Person 1 supplies data.
+
+Alternative: from root, `docker compose up -d --build --wait` starts both services. Stop those services before running local processes on the same ports. To use API fixtures in live development, optionally set `FIXTURE_MODE=true` in an ignored root `.env`; never use fixture mode in production. No source/API keys are required to run the shell.
+
+From `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`; use an existing focused Playwright smoke when UI behavior changes (Chromium installation is local, not a remote CI loop). For your backend modules: from root, `uv run --project backend ruff check backend scripts`, `uv run --project backend pytest backend/tests -q`. Inspect/stage your files, commit, push and open a focused PR with requirement IDs, evidence and contract changes; merge only with authorization and passing checks. Do not poll remote CI.
+
+## Starting prompt for your coding agent
+
+```text
+You are Person 2's coding agent in an independent WasteLink clone. Read all
+of Roadmap.md, AGENTS.md, docs/PERSON_2.md and docs/API_CONTRACT.md; inspect
+Git status and existing code. Preserve local changes. Sync clean main and
+use feat/p2-ui-integration (or a new scoped feat/p2-* branch). Start only
+Person 2's Sprint 1 P0 scope: build on the existing four-screen React,
+TypeScript, Vite, Tailwind, MapLibre and EN/TR app, improve fixture-driven
+integration/states and prototype route/calculation functions in your owned
+domain folders. Do not wait for EEA access or pilot selection: Person 1 owns
+those tasks, facility intelligence, material rules, matching and ranking.
+Follow the documented live/target API schemas; use explicit non-production
+fixtures for missing endpoints. Coordinate shared routes/schemas/config and
+API changes; never overwrite Person 1's files, datasets or commits.
+No redesign, database, new framework/service, expanded Sprint 0, extensive
+docs/tests or remote CI polling. Run relevant local checks, commit and push
+one meaningful checkpoint; merge only with authorization and passing checks.
+Stop at your Sprint 1 acceptance criteria and report actual results/gaps.
+```

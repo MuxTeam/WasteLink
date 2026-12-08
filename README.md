@@ -9,6 +9,12 @@ WasteLink explores potential industrial waste-to-resource exchanges using open d
 
 **Shared foundation:** working React/TypeScript/Vite/Tailwind UI, MapLibre map, light/dark themes, English/Turkish toggle, FastAPI, CSV/JSON storage and two-service Docker Compose. Existing screenshots document the earlier English shell; the current app also offers Turkish. Fixtures are synthetic. Matching, financial and environmental calculations are not yet implemented.
 
+## Team Development — start here
+
+**Use your own clone, coding agent and feature branch.** [Person 1 instructions](docs/PERSON_1.md) cover data, facility intelligence and matching; [Person 2 instructions](docs/PERSON_2.md) cover frontend/design/EN-TR/maps, logistics, economics and environment. Each guide includes exact FR/NFR ownership, sprint tasks, files, startup, acceptance criteria and a copy-ready agent prompt. [Shared API contracts, JSON schemas and non-production fixtures](docs/API_CONTRACT.md) allow parallel work without waiting for real data.
+
+Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Coordinate shared routes/schemas/configuration and cross-owner edits before implementation. Keep the existing simplified stack; this handoff does not start Sprint 1. See [AGENTS.md](AGENTS.md) for merge/check safety rules.
+
 ## Quick start
 
 ```powershell
