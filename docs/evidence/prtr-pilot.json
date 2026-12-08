@@ -1,0 +1,28 @@
+{
+  "source_url": "https://thru.de/wp-content/uploads/2026/03/CSV_PRTR-Exprot_2007-2024_2026-03-20.zip",
+  "source_sha256": "816964983178a98ad6d67d9bfdd8c0801996d8a653a8184fcc3eaf8ef9d6d37d",
+  "reporting_year": 2024,
+  "pilot": "Rhine-Ruhr",
+  "bounds_wsen": [
+    6.4,
+    50.9,
+    7.6,
+    51.8
+  ],
+  "source_member": "E-PRTR_Deutschland_Abfall_2007-2024_2026-03-20.csv",
+  "facilities": 486,
+  "transfers": 1157,
+  "counts": {
+    "rows_read": 175510,
+    "year_rows": 10358,
+    "outside_pilot": 9184,
+    "invalid_rows": 12,
+    "confidential_rows_excluded": 5
+  },
+  "facilities_sha256": "ebf4e48669aac4973561dd66ffdedbf60a529c7fb3e18f6547587ca5b88dc4e2",
+  "transfers_sha256": "a41778f17c645b07aa2003b385ac9b71ff8f8a9bf10650ebaa1f97bc7e326325",
+  "terms_url": "https://thru.de/nutzungsbedingungen/",
+  "redistribution": "Local derived extract; not bundled. Retain archive and attribution.",
+  "inspected_on": "2026-12-08",
+  "eea_status": "ArcGIS disruption page; national PRTR fallback, FR-001 incomplete"
+}

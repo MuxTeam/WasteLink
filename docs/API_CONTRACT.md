@@ -9,8 +9,8 @@ This is the single handoff for [Person 1](PERSON_1.md) and [Person 2](PERSON_2.m
 | GET `/health/live` | 200 process liveness | Shared foundation |
 | GET `/health/ready` | 200 if configured source file parses/validates; otherwise 503 NOT_READY, even when API fixtures are enabled | Shared foundation |
 | GET `/api/v1/facilities?q=&sector=` | 200 Envelope of Facility[]; substring case-insensitive `q` (max 100), exact `sector` (max 50), first 500 after filtering; no pagination/count contract | Person 1; UI adapter owned by Person 2 |
-| GET `/api/v1/facilities/{id}` | **Planned**, not registered | Person 1; Envelope of Facility, 404 if missing |
-| GET `/api/v1/facilities/{id}/profile` | **Planned**, not registered | Person 1; Envelope of Profile |
+| GET `/api/v1/facilities/{id}` | **Live** | Person 1; Envelope of Facility, 404 if missing |
+| GET `/api/v1/facilities/{id}/profile` | **Live** | Person 1; Envelope of Profile |
 | GET `/api/v1/opportunities?facility_id=&max_distance_km=` | **Planned**, not registered | Person 1; Envelope of Opportunity[]; nonnegative maximum km, reasons/rule IDs; unavailable route/economics marked incomplete |
 | POST `/api/v1/routes` | **Planned**, not registered | Person 2; RouteRequest → Envelope of RouteResult |
 | POST `/api/v1/scenarios` | Validates current ScenarioInput, then **501 ENGINE_NOT_IMPLEMENTED** | Person 2; extend additively to EvaluationInput → Envelope of EvaluationResult during Sprint 2 |
@@ -21,6 +21,15 @@ Person 1 owns facility/profile/material/rule/opportunity payload meaning. Person
 
 ## Wire rules
 
+Sprint 1 adds only the two agreed Person 1 GET endpoints through `api/facilities.py`;
+`main.py` registers that router. Shared models, list/scenario endpoints and Person 2
+files remain unchanged. Live Profile/MaterialFlow models reside in
+`intelligence/profiles.py` and use the target shapes below. PRTR `sector` is `NACE xx.xx`.
+Profile outputs are historical aggregate transfers with null material codes; treatment,
+reporting year and source line appear in evidence limitations. They are not available
+stock. Missing sidecars yield empty flows with limitations; corrupt linked generations
+return 503 DATA_UNAVAILABLE. Fixture profiles contain no claimed flows or demand.
+
 - Success: `{ "data": ..., "meta": { "request_id": "UUID", "fixture": false, "api_version": "v1" } }`. `X-Request-ID` matches the body. Error: `{ "error": { "code": "...", "message": "..." }, "meta": { ... } }`; errors never echo private costs/credentials. Preserve existing codes.
 - Canonical field names/IDs are English, case-stable and untranslated. Coordinates are WGS84 decimal degrees; `sector` is currently a label such as `Paper`, not a guaranteed NACE code. Profile material codes target six digits without spaces/asterisks; hazard is a separate field. Person 1 publishes taxonomy mappings; Person 2 translates display labels only.
 - Requests accept JSON numbers (existing Decimal fields also accept decimal strings). Serialize calculated Decimal values as decimal **strings**, never localized money text. Null is unknown; zero is an explicit known value. No implicit currency conversion. Distances are km, durations seconds, quantities tonnes, emissions kg CO₂e. Scenario quantity is per the explicitly stated analysis period, not automatically per month.
@@ -29,7 +38,7 @@ Person 1 owns facility/profile/material/rule/opportunity payload meaning. Person
 
 ## JSON schemas (documentation handoff, no new schema files)
 
-The following JSON Schema definitions make fixture shapes explicit. Validate an envelope's `data` against its named `$defs` entry. Facility, Evidence, Meta, Error, ScenarioInput, RouteRequest, RouteResult and the base Opportunity fields mirror current Python types; bounds/cross-field rules in Pydantic remain authoritative. Profile/MaterialFlow, Opportunity.evaluation and EvaluationInput/Result/Parameters are **planned** additive development targets, not implemented models/endpoints. Implement only your assigned sprint.
+The following JSON Schema definitions make fixture shapes explicit. Validate an envelope's `data` against its named `$defs` entry. Facility, Evidence, Meta, Error, ScenarioInput, RouteRequest, RouteResult, Profile/MaterialFlow and the base Opportunity fields mirror current Python types; bounds/cross-field rules in Pydantic remain authoritative. Opportunity.evaluation and EvaluationInput/Result/Parameters remain **planned** development targets. Implement only your assigned sprint.
 
 ```json
 {

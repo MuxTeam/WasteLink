@@ -359,6 +359,8 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 #### Sprint 1 — Data & Industrial Intelligence (8–9 Aralık)
 
+**Kişi 1 ilerleme (8 Aralık):** Rhine–Ruhr pilotu seçildi. EEA kesintisi sürerken ulusal Alman PRTR CSV yedeğiyle 486 gerçek tesis ve 1.157 yıllık atık transferi doğrulanıp yerel JSON'a aktarıldı; tekrar üretilebilir import, NACE sınıfları ve tesis/profil API'leri çalışıyor. 12 hatalı ve 5 gizli satır dışlandı. Kesin malzeme kodları/talep bilinmiyor; EEA importu, sektör-malzeme eşlemesi ve 10 tam incelenmiş kural henüz tamamlanmadı. Kanıt: `docs/evidence/prtr-pilot.json`; çalıştırma: `scripts/import_prtr.ps1`.
+
 - [ ] **Kişi 1:** EEA erişimi/şeması/lisansı, gerçek örnek kayıtlar ve pilot bölge seçimi; CSV/JSON veri dosyalarının hazırlanması.
 
 - [ ] **Kişi 1:** Veri temizleme, deduplication ve sınıflandırma pipeline'ı.

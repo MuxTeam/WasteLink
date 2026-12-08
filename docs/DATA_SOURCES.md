@@ -1,5 +1,32 @@
 # Data source investigation
 
+## Sprint 1 checkpoint — 8 December 2026
+
+**Selected pilot: Rhine–Ruhr**, 6.4–7.6 E / 50.9–51.8 N, reporting year 2024.
+EEA's ArcGIS service still returned its disruption page. The official German
+[UBA / thru.de CSV export](https://thru.de/downloads/) was downloaded and inspected:
+**486 usable facilities, 1,157 waste-transfer records** after validation. This is a
+national E-PRTR fallback, **not an EEA import**; FR-001 remains incomplete.
+[Import manifest](evidence/prtr-pilot.json) records the source/member/checksums and counts.
+
+Run `./scripts/import_prtr.ps1` from the repository root; it verifies the pinned
+archive, creates an immutable local generation and sets `FACILITY_FILE` for that
+terminal. Start the local backend there. Neither the archive nor derived records
+are redistributed in Git. [Source terms](https://thru.de/nutzungsbedingungen/)
+require attribution and prohibit alteration/misrepresentation; preserve the original
+archive. Commercial linking/redistribution suitability still needs review with Person 2.
+
+Identifiers derive from source INSPIRE IDs; `sector` is `NACE xx.xx`. Reporting year
+is retained in evidence/transfers; exact reporting date remains null. ETRS89 positions
+are approximate WGS84 display coordinates, not a survey-grade transformation.
+Confidential rows are excluded. Aggregate transfers retain hazard, treatment, tonnes/year
+and source line; **material codes, saleable supply and buyer demand remain unknown**.
+No totals are converted into specific material availability or automated matches.
+
+The ten candidate pathways remain inactive: five technical sources are desk-reviewed;
+the five metal/glass entries still require full current legal text review. Ten validated
+compatibility rules and sector material/demand mappings are **not yet complete**.
+
 > Historical source investigation. Current storage is CSV/JSON; EEA acquisition and pilot selection are Person 1’s Sprint 1 tasks, not shared-foundation blockers. See README and Roadmap for the current scope.
 
 Audit date: **8 December 2026**. Public web inspection and bounded HTTP probes were performed. `scripts/probe_sources.py` writes ignored raw responses to `artifacts/`; [source evidence](evidence/source-audit.json) records attributable small sample extracts and failures. A successful documentation lookup is not a successful dataset download.
