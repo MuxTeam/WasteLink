@@ -1,0 +1,4 @@
+* text=auto eol=lf
+Roadmap.md -text
+*.png binary
+*.svg text eol=lf

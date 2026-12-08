@@ -1,0 +1,81 @@
+# Sprint 0 completion report
+
+Audit: **8 December 2026**, Europe/Istanbul. Current user: Person 1. This is the shared foundation checkpoint; Sprint 1 was not started.
+
+## Outcome
+
+The shared application foundation works locally: four responsive screens, original SVG brand system, typed REST contracts, modular backend ports, PostgreSQL/PostGIS migration and Compose services. Acceptance remains incomplete because no real EEA facility/transfer rows could be inspected. Pilot coverage and the current waste-list consolidation remain unverified. Competition membership also needs resolution.
+
+## Delivered
+
+Architecture: modular monolith with six explicit domain packages and Python Protocols, REST v1 envelopes, request correlation, JSON logs, validated settings, safe errors and live/ready probes. PostgreSQL source/facility tables include provenance, coordinate checks and a generated PostGIS geography/GiST index. Migration is a fixed schema snapshot. No full ingestion, matching or calculation engine was implemented.
+
+Frontend: original geometric material-flow mark, SVG wordmark/favicon, light/dark semantic tokens, local system typography and Lucide icons. Industrial Map supports panel collapse, facility search/filter/selection, MapLibre controls and explicitly illustrative fixture connections. Factory Intelligence, Opportunity Explorer and Impact Simulator provide coherent navigable foundations. Synthetic records and missing calculations are visibly distinguished. Reusable UI includes buttons, badges, inputs, tables, metrics, tooltip, dialog, chart structure, skeleton, empty and error states.
+
+Documentation: root README has branding, actual screenshots, architecture/data diagrams, setup/configuration/testing, ownership, limitations and pending licence. All requested foundation documents exist. Root AGENTS makes evidence, ownership, visual quality and sprint boundaries persistent requirements.
+
+## Requirements and roadmap preservation
+
+All **65 FR + 20 NFR** IDs, original requirement text and exact primary owners are preserved. Roadmap contents were not edited. Original SHA-256: `37339c730973082225a414cdcc1314f73a6b2183292590a6372100d3f9107d2e`.
+
+The [traceability matrix](TRACEABILITY_MATRIX.md) records 18 IN_PROGRESS and 67 NOT_STARTED. No complete product FR/NFR is claimed VERIFIED from foundation checks. NFR planning priorities/target sprints are explicitly distinguished from the unchanged source roadmap. The immutable source remains [Roadmap.md](../Roadmap.md).
+
+## Verification evidence
+
+Environment: Windows 10 host, Node 22.14.0, uv 0.13.12, Python 3.12.16 project environment, Docker Desktop Linux engine 29.1.3, PostGIS 3.5. Lockfiles pin resolved dependencies.
+
+| Check | Command | Actual result |
+|---|---|---|
+| Backend lint | `uv run --project backend ruff check backend` | Passed |
+| Backend formatting | `uv run --project backend ruff format --check backend` | Passed |
+| Backend tests | `uv run --project backend pytest backend/tests -q` | 7 passed |
+| Migration | `uv run alembic downgrade base` then `uv run alembic upgrade head` on empty local development DB | Both succeeded; migration 0001 current |
+| Database runtime | `uv run --project backend python scripts/check_database.py` | PostGIS version, migrated schema, GiST index, empty source table and geodesic check passed |
+| Requirement preservation | `uv run --project backend python scripts/verify_requirements.py` | 85 unique IDs in each ledger |
+| Frontend type/lint/unit | `npm run typecheck`, `npm run lint`, `npm test` | Passed; 2 unit tests |
+| Frontend production | `npm run build` | Passed; lazy MapLibre chunk still triggers bundle-size warning |
+| Compose configuration | `docker compose config --quiet` | Passed; missing password variable fails validation |
+| Compose build/runtime | `docker compose build`, `docker compose up -d --wait` | Images built; all three services healthy; final checks in delivery evidence |
+| Browser integration | `npm run test:e2e` against actual backend/frontend | 10 passed against the production Compose stack |
+| Source probes | Python/system curl + browser | OSRM, OSM and Eurostat real sample access; EEA HTTP 503; requested waste-list consolidation blocked |
+
+The backend test client emits an upstream Starlette/httpx deprecation warning; assertions pass. Initial Docker builds encountered a registry connection reset and a transient BuildKit snapshot error; retries succeeded. These failures were not reported as successful validations. No performance, accessibility certification, critical-engine coverage or production security claim is made.
+
+## Visual QA
+
+Playwright generated all four screens at **1920×1080, 1440×900, 768×1024 and 390×844**, plus dark-theme, loading, API-error and basemap-failure captures. [Screenshot directory](assets/screenshots/). Browser checks assert navigation, overflow, map height and fixture marker rendering. Source-mode integration uses the real empty database rather than an API mock; the error test deliberately injects a 503.
+
+Inspection found and corrected missing tablet navigation names, a MapLibre v6 worker bundling failure and a CSS specificity collision collapsing the map container. Final captures show the actual basemap and attributed fixture rendering. Fixture labels, mobile stacking, typographic hierarchy, panel alignment, empty chart presentation and error messaging were reviewed. This is visual review, not a comprehensive WCAG audit.
+
+## Source and pilot findings
+
+[Detailed audit](DATA_SOURCES.md) and [bounded real samples](evidence/source-audit.json). EEA metadata/package/portal probes failed with 503; no facility schema mapping or transfer sample was invented. OpenStreetMap returned actual node/way XML; OSRM returned a real 40.535 km road route; Eurostat returned an aggregate German manufacturing statistic. The requested current waste-list page was blocked; a historical official consolidation was inspected and clearly dated.
+
+Rhine–Ruhr is a **provisional** pilot candidate supported by successful geographic/context probes, not verified EEA density or business demand. Ten source-supported candidate pathways exist in `data/knowledge_base/candidate_rules.json`; they require expert/legal/receiver review and must not be activated as matching rules. Licensing/access limitations are documented per source.
+
+Official competition investigation confirmed category/deadline and identified the 3–5-member minimum. The current two-person team does not satisfy it. Detailed submission portal limits and individual eligibility remain unverified; no submission or registration was made. See [competition readiness](HACKATHON_SUBMISSION.md).
+
+## GitHub delivery
+
+Existing private repository: [MuxTeam/WasteLink](https://github.com/MuxTeam/WasteLink). Original main commit `fe2ed7030d14e3d4e0e02d689eb280ca73cc7cf1`. Development branch: `chore/sprint-0-foundation`. GitHub admin/push access and Actions permission were verified through existing Git credentials. Branch-protection API returned HTTP 403 with a private-repository plan restriction; visibility was preserved and no protection was bypassed.
+
+Commit, PR and CI URLs/results are finalized in [delivery evidence](evidence/github-delivery.json). A pending PR is not a merge. Main is unchanged until an authorized merge with passing checks. No release is implied by a foundation PR.
+
+## Remaining acceptance and risks
+
+- **Blocking:** acquire and inspect current real EEA facility/transfer records, package schema, country coverage and package-specific rights.
+- **Blocking:** verify pilot facility/material coverage; current choice remains provisional.
+- **Open:** current List of Waste consolidation and legal applicability; candidate rule specifications require expert review before Sprint 1 activation.
+- **Competition:** resolve team minimum and exact eligibility/form conditions; no change to developer assignments.
+- **Operational:** public tiles/OSRM have policies and no assumed SLA; brand clearance and software licence selection pending; production auth/TLS/privacy/backups remain later work.
+- **Delivery:** merge requires authorization and passing checks. Private-plan protection limits must remain visible.
+
+## Next tasks, after explicit Sprint 1 authorization
+
+**Person 1:** resolve source access, audit current package/joins/coverage/licence, confirm pilot, implement bounded ingestion with provenance/validation/deduplication, then source-supported industrial profiles and reviewed material-rule data. Publish agreed fixtures/contracts before downstream dependencies. Do not mark inferred facility stock as source truth.
+
+**Person 2:** review shared frontend/contracts, resolve competition team/form requirements, extend fixture-driven UI without fabricated results, and prepare OSRM/economic/environmental contract implementations on the roadmap's assigned sprints. Coordinate shared token/component and CI changes with Person 1.
+
+The software foundation supports collaboration, but the Sprint 0 data acceptance gate has not passed. No individual Sprint 1 feature implementation has begun.
+
+`NOT READY FOR PARALLEL SPRINT 1`

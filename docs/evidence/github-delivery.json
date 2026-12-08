@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/MuxTeam/WasteLink",
+  "visibility": "private",
+  "branch": "chore/sprint-0-foundation",
+  "original_main": "fe2ed7030d14e3d4e0e02d689eb280ca73cc7cf1",
+  "delivery_status": "Preparing verified checkpoint; update after push and CI",
+  "branch_protection": "HTTP 403: private-repository plan restriction; no protection bypassed",
+  "merge_status": "not_merged"
+}
