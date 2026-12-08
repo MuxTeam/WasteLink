@@ -1,5 +1,7 @@
 # Data source investigation
 
+> Historical source investigation. Current storage is CSV/JSON; EEA acquisition and pilot selection are Person 1’s Sprint 1 tasks, not shared-foundation blockers. See README and Roadmap for the current scope.
+
 Audit date: **8 December 2026**. Public web inspection and bounded HTTP probes were performed. `scripts/probe_sources.py` writes ignored raw responses to `artifacts/`; [source evidence](evidence/source-audit.json) records attributable small sample extracts and failures. A successful documentation lookup is not a successful dataset download.
 
 | Source | Access and sample inspection | Coverage / schema | Reuse and constraints |
@@ -14,7 +16,7 @@ Audit date: **8 December 2026**. Public web inspection and bounded HTTP probes w
 
 Do not assume demand, detailed material chemistry or six-digit waste classifications exist in E-PRTR transfer records. Person 1 must acquire the current metadata/package, inspect facility identifiers and joins, reporting years, activity codes, spatial reference, hazardous/non-hazardous and recovery/disposal semantics, units, confidentiality flags and licence. Preserve raw checksums and source revisions. Turkey coverage remains unverified; the earlier roadmap warning is not upgraded to a confirmed fact.
 
-The current SQL source/facility schema is a minimal provenance-capable foundation, not a finalized mapping of EEA fields. Waste records and ingestion remain gated by this inspection. Missing EEA access is a Sprint 0 acceptance blocker rather than a reason to fabricate records.
+The current SQL source/facility schema is a minimal provenance-capable foundation, not a finalized mapping of EEA fields. Waste records and ingestion remain gated by this inspection. Missing EEA access is Person 1’s Sprint 1 task; never fabricate substitute records.
 
 ## Pilot evaluation
 

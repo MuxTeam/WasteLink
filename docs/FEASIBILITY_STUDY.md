@@ -1,5 +1,7 @@
 # Sprint 0 feasibility study
 
+> Historical source investigation. Current storage is CSV/JSON; EEA acquisition and pilot selection are Person 1’s Sprint 1 tasks, not shared-foundation blockers. See README and Roadmap for the current scope.
+
 **Decision: technically feasible foundation; data-driven pilot acceptance is blocked.** Local FastAPI, React and PostGIS can run without paid services. OSRM/OSM/Eurostat probes establish useful supporting access. EEA source-record access and current waste-list retrieval remain gaps; see [source audit](DATA_SOURCES.md).
 
 Commercial feasibility is a hypothesis. Open data can support discovery before onboarding, but does not establish available inventory, material quality, prices or buyer demand. Human verification, laboratory work, permissions and negotiations remain necessary. A source-supported pathway is not an approved waste shipment or an end-of-waste determination.

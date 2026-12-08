@@ -1,7 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-from sqlalchemy.exc import OperationalError
 
 from app.core.config import settings
 from app.main import app
@@ -46,22 +45,22 @@ def test_sourced_evidence_needs_a_safe_original_url():
         Evidence(reliability=Reliability.SOURCED, source_url="javascript:alert(1)")
 
 
-def test_database_outage_is_not_reported_as_ready(monkeypatch):
-    from app.api import routes
-
-    def unavailable():
-        raise OperationalError("connection", {}, Exception("unavailable"))
-
-    monkeypatch.setattr(routes.engine, "connect", unavailable)
+def test_invalid_storage_is_not_reported_as_ready(monkeypatch, tmp_path):
+    path = tmp_path / "facilities.json"
+    path.write_text("invalid JSON", encoding="utf-8")
+    monkeypatch.setattr(settings, "facility_file", path)
     response = client.get("/health/ready")
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "NOT_READY"
 
 
-def test_configuration_rejects_unsupported_database_and_production_fixtures():
+def test_file_storage_and_production_fixture_guard(monkeypatch, tmp_path):
     from app.core.config import Settings
 
-    with pytest.raises(ValidationError):
-        Settings(database_url="sqlite:///local.db")
+    path = tmp_path / "facilities.json"
+    path.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(settings, "facility_file", path)
+    assert client.get("/api/v1/facilities").json()["data"] == []
+    assert client.get("/health/ready").status_code == 200
     with pytest.raises(ValidationError):
         Settings(environment="production", fixture_mode=True)

@@ -1,12 +1,8 @@
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse
-from sqlalchemy import select, text
-from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.config import settings
-from app.core.database import SessionLocal, engine
-from app.models.entities import Facility as FacilityRow
-from app.models.entities import Source
+from app.core.storage import load_facilities
 from app.schemas.contracts import (
     Envelope,
     ErrorEnvelope,
@@ -32,15 +28,13 @@ def live(request: Request):
 @router.get("/health/ready", response_model=Envelope[dict[str, str]])
 def ready(request: Request):
     try:
-        with engine.connect() as connection:
-            connection.execute(text("SELECT PostGIS_Version()"))
-            connection.execute(text("SELECT id FROM facilities LIMIT 1"))
+        load_facilities()
         return Envelope(data={"status": "ready"}, meta=meta(request))
-    except SQLAlchemyError:
+    except (OSError, ValueError):
         return JSONResponse(
             status_code=503,
             content={
-                "error": {"code": "NOT_READY", "message": "Database or migration unavailable"},
+                "error": {"code": "NOT_READY", "message": "Facility file unavailable or invalid"},
                 "meta": meta(request).model_dump(),
             },
         )
@@ -76,30 +70,8 @@ def facilities(
         ]
     else:
         try:
-            with SessionLocal() as session:
-                statement = select(FacilityRow, Source).join(Source).order_by(FacilityRow.id)
-                if q:
-                    statement = statement.where(FacilityRow.name.icontains(q, autoescape=True))
-                if sector:
-                    statement = statement.where(FacilityRow.sector == sector)
-                rows = session.execute(statement.limit(500)).all()
-                records = [
-                    Facility(
-                        id=f.id,
-                        name=f.name,
-                        sector=f.sector,
-                        latitude=f.latitude,
-                        longitude=f.longitude,
-                        evidence=Evidence(
-                            source_url=s.url,
-                            reporting_date=f.reporting_date,
-                            reliability=Reliability.SOURCED,
-                            limitations=["Reported facility; supply and demand unverified"],
-                        ),
-                    )
-                    for f, s in rows
-                ]
-        except SQLAlchemyError:
+            records = load_facilities()
+        except (OSError, ValueError):
             return JSONResponse(
                 status_code=503,
                 content={
@@ -112,7 +84,7 @@ def facilities(
         for f in records
         if q.casefold() in f.name.casefold() and (not sector or f.sector == sector)
     ]
-    return Envelope(data=records, meta=meta(request))
+    return Envelope(data=records[:500], meta=meta(request))
 
 
 @router.post("/api/v1/scenarios", status_code=501, response_model=ErrorEnvelope)
