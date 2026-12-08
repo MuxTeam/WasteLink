@@ -35,9 +35,15 @@ P0 first; P1/P2 work waits until the hackathon P0 path works. Existing EN/TR sup
 
 ## Files you own
 
+Sprint 1 now implements `ingestion/prtr.py`, `intelligence/profiles.py`,
+`api/facilities.py`, `tests/test_ingestion.py` and `scripts/import_prtr.ps1`.
+Run that script before local backend startup to load 486 real national PRTR pilot
+facilities. EEA access, sector-to-material/demand mappings and full rule review remain
+open; profiles expose historical aggregate transfers without asserting material stock.
+
 | Existing paths | Boundary |
 |---|---|
-| `backend/app/ingestion/`, `backend/app/intelligence/`, `backend/app/matching/` | Your feature implementations; currently package placeholders |
+| `backend/app/ingestion/`, `backend/app/intelligence/`, `backend/app/matching/` | Your feature implementations; matching remains a placeholder |
 | `backend/app/core/storage.py` | CSV/JSON facility loading; preserve API behavior |
 | `data/raw/`, `data/processed/`, `data/knowledge_base/` | Source datasets, processed facilities, candidate/reviewed material rules; preserve ignore/licence restrictions |
 | `scripts/probe_sources.py`, `summarize_sources.py` | Source audit/import support; avoid rerunning unrelated audits |

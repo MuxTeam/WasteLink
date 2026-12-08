@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.api.facilities import router as facility_router
 from app.api.routes import router
 from app.core.config import settings
 
@@ -82,3 +83,4 @@ async def unexpected(request: Request, exc: Exception):
 
 
 app.include_router(router)
+app.include_router(facility_router)

@@ -35,6 +35,18 @@ In another terminal, run `cd frontend`, `npm ci`, `npm run dev`. Stop the Compos
 
 ## Data and architecture
 
+**Person 1 Sprint 1 checkpoint:** a reproducible German PRTR fallback provides
+486 real Rhine–Ruhr facilities and 1,157 historical aggregate waste transfers (2024).
+Run `./scripts/import_prtr.ps1`, then start the local backend in the **same terminal**
+using the commands above; stop Compose's backend first if using port 8000.
+The script sets `FACILITY_FILE` without editing `.env` or the tracked empty dataset.
+For concurrent Compose use, run the local backend on port 8001 and inspect its `/docs`;
+the existing Compose app continues using its own configured file.
+GET `/api/v1/facilities/{id}` and `/api/v1/facilities/{id}/profile` now serve live
+details/profiles. Profiles preserve hazard and reported aggregate tonnes; material
+codes and demand remain unknown. [Data evidence and limitations](docs/DATA_SOURCES.md).
+EEA ingestion and reviewed material rules remain open; no matching engine is claimed.
+
 ```mermaid
 flowchart LR
   UI[React / MapLibre / EN-TR] --> API[FastAPI]
@@ -54,10 +66,10 @@ Frontend, from `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `np
 
 ## Next work and responsibilities
 
-**Person 1:** obtain real EEA records, select a pilot, validate provenance/classification, prepare CSV/JSON data and reviewed compatibility rules, then implement profiles/matching. EEA access and pilot selection are Sprint 1 tasks, not foundation blockers.
+**Person 1:** finish EEA access, sector material/demand mappings and full compatibility-rule review; the national PRTR pilot importer and aggregate profiles now work. Matching remains Sprint 2.
 
 **Person 2:** review the EN/TR UI, connect source files to facility views, and implement routing/economics/environmental features in the roadmap's assigned sprints. Resolve the competition's 3–5-member requirement and submission conditions.
 
-All 65 FR / 20 NFR identifiers and primary owners remain in [Roadmap.md](Roadmap.md). [AGENTS.md](AGENTS.md) defines the deadline-first workflow. [Short completion report](docs/SPRINT_0_COMPLETION_REPORT.md) records this checkpoint. Do not start Sprint 1 automatically.
+All 65 FR / 20 NFR identifiers and primary owners remain in [Roadmap.md](Roadmap.md). [AGENTS.md](AGENTS.md) defines the deadline-first workflow. [Short completion report](docs/SPRINT_0_COMPLETION_REPORT.md) records the earlier foundation checkpoint. Do not start further sprints automatically.
 
 No real savings, customers or production readiness are claimed. [Source audit](docs/DATA_SOURCES.md) records earlier access/licensing findings; older database/CI evidence is historical. Sustainability benefits require suitable, verified and actually implemented exchanges. **Software licence and trademark clearance remain pending.** Third-party maps, data and dependencies retain their own terms.
