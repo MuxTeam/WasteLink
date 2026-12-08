@@ -59,9 +59,11 @@ Official competition investigation confirmed the category and the organizer's st
 
 Existing private repository: [MuxTeam/WasteLink](https://github.com/MuxTeam/WasteLink). Original main commit `fe2ed7030d14e3d4e0e02d689eb280ca73cc7cf1`. Development branch: `chore/sprint-0-foundation`. GitHub admin/push access and Actions permission were verified through existing Git credentials. Branch-protection API returned HTTP 403 with a private-repository plan restriction; visibility was preserved and no protection was bypassed.
 
-Commit, PR and CI URLs/results are finalized in [delivery evidence](evidence/github-delivery.json). A pending PR is not a merge. Main is unchanged until an authorized merge with passing checks. No release is implied by a foundation PR.
+Commit, PR and CI URLs/results are finalized in [delivery evidence](evidence/github-delivery.json). The user explicitly authorized the foundation merge. **PR #1 was merged on 8 December 2026 at 17:30:23 Türkiye time**, after all three checks passed on its final head. Merge commit: `cd53e35479ae883069c1924fb7d6dee9417dfa27`. Main was fetched and fast-forwarded locally; the original development branch was safely synchronized and pushed. This is a foundation merge, not a release or Sprint 1 authorization.
 
 Implementation commit: `e41f7144d11b8d89ea527cc527e126d2779f8750`. [PR #1](https://github.com/MuxTeam/WasteLink/pull/1). [CI run 48080406005](https://github.com/MuxTeam/WasteLink/actions/runs/48080406005) completed successfully: backend, frontend and Compose/browser integration all passed. Local validation and screenshot identities are recorded in [verification evidence](evidence/verification.json). A later documentation-only commit records these results; the implementation remains the verified checkpoint above.
+
+Documentation checkpoint: `64dde3f8d3cd9aa45940af65b0b196f4d7e3b76c`; [final pre-merge CI run 48081517908](https://github.com/MuxTeam/WasteLink/actions/runs/48081517908) also passed all three jobs. This delivery follow-up records the actual completed foundation merge and points the README badge to main; subsequent documentation history is available in GitHub.
 
 ## Acceptance checkpoint
 
@@ -87,7 +89,7 @@ Implementation commit: `e41f7144d11b8d89ea527cc527e126d2779f8750`. [PR #1](https
 | Automated tests | VERIFIED | 7 backend + 2 frontend unit + 10 browser tests; relevant checks pass |
 | CI | VERIFIED | All three GitHub Actions jobs passed on implementation commit |
 | AGENTS rules | VERIFIED | Persistent visual, data, ownership, testing and sprint boundaries written |
-| GitHub delivery | IN_PROGRESS | Verified commit pushed and PR open; merge awaits explicit authorization |
+| GitHub delivery | VERIFIED | PR #1 merged with explicit authorization and green checks; main fetched and development branch synchronized |
 
 ## Remaining acceptance and risks
 
@@ -96,7 +98,7 @@ Implementation commit: `e41f7144d11b8d89ea527cc527e126d2779f8750`. [PR #1](https
 - **Open:** current List of Waste consolidation and legal applicability; candidate rule specifications require expert review before Sprint 1 activation.
 - **Competition:** resolve team minimum and exact eligibility/form conditions; no change to developer assignments.
 - **Operational:** public tiles/OSRM have policies and no assumed SLA; brand clearance and software licence selection pending; production auth/TLS/privacy/backups remain later work.
-- **Delivery:** merge requires authorization and passing checks. Private-plan protection limits must remain visible.
+- **Delivery:** authorized foundation merge completed with passing checks. Private-plan protection limits remain visible; no checks or protections were bypassed.
 
 ## Next tasks, after explicit Sprint 1 authorization
 

@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/brand/wordmark.svg" alt="WasteLink" width="390" /></p>
 <p align="center"><strong>One industry's waste. Another industry's resource.</strong></p>
 <p align="center">Evidence-led industrial intelligence for a circular economy.</p>
-<p align="center"><a href="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml"><img src="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml/badge.svg?branch=chore%2Fsprint-0-foundation" alt="CI" /></a></p>
+<p align="center"><a href="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml"><img src="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a></p>
 
 WasteLink is a B2B industrial intelligence platform being developed to discover potential waste-to-resource exchanges from open industrial data. It brings facility discovery, explainable material compatibility, transport analysis and economic feasibility into one workspace.
 

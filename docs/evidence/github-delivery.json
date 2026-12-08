@@ -5,7 +5,7 @@
   "implementation_commit": "e41f7144d11b8d89ea527cc527e126d2779f8750",
   "original_main": "fe2ed7030d14e3d4e0e02d689eb280ca73cc7cf1",
   "pull_request": "https://github.com/MuxTeam/WasteLink/pull/1",
-  "pull_request_state": "OPEN",
+  "pull_request_state": "MERGED",
   "ci": {
     "conclusion": "success",
     "databaseId": 48080406005,
@@ -337,6 +337,340 @@
     "url": "https://github.com/MuxTeam/WasteLink/actions/runs/48080406005"
   },
   "branch_protection": "HTTP 403: private-repository plan restriction; no bypass",
-  "merge_status": "not_merged; authorization requested, not assumed",
-  "documentation_checkpoint": "This evidence is recorded in a subsequent documentation-only commit; see git log for its hash."
+  "merge_status": "merged after explicit user authorization and passing checks",
+  "documentation_checkpoint": "This follow-up records the completed foundation merge; future documentation-only commit IDs remain discoverable in git history.",
+  "merged_at_utc": "2026-12-08T14:30:23Z",
+  "merge_commit": "cd53e35479ae883069c1924fb7d6dee9417dfa27",
+  "pre_merge_head": "64dde3f8d3cd9aa45940af65b0b196f4d7e3b76c",
+  "final_pre_merge_ci": {
+    "conclusion": "success",
+    "databaseId": 48081517908,
+    "headSha": "64dde3f8d3cd9aa45940af65b0b196f4d7e3b76c",
+    "jobs": [
+      {
+        "completedAt": "2026-12-08T14:27:45Z",
+        "conclusion": "success",
+        "databaseId": 147530544138,
+        "name": "backend",
+        "startedAt": "2026-12-08T14:26:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T14:27:02Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T14:27:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:28Z",
+            "conclusion": "success",
+            "name": "Initialize containers",
+            "number": 2,
+            "startedAt": "2026-12-08T14:27:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:30Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7.0.1",
+            "number": 3,
+            "startedAt": "2026-12-08T14:27:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:33Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@v10.4.2",
+            "number": 4,
+            "startedAt": "2026-12-08T14:27:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:34Z",
+            "conclusion": "success",
+            "name": "Run uv sync --project backend --frozen",
+            "number": 5,
+            "startedAt": "2026-12-08T14:27:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:34Z",
+            "conclusion": "success",
+            "name": "Run uv run --project backend ruff check backend scripts",
+            "number": 6,
+            "startedAt": "2026-12-08T14:27:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:34Z",
+            "conclusion": "success",
+            "name": "Run uv run --project backend ruff format --check backend scripts",
+            "number": 7,
+            "startedAt": "2026-12-08T14:27:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:37Z",
+            "conclusion": "success",
+            "name": "Run uv run --project backend pytest backend/tests -q",
+            "number": 8,
+            "startedAt": "2026-12-08T14:27:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:37Z",
+            "conclusion": "success",
+            "name": "Run uv run alembic upgrade head",
+            "number": 9,
+            "startedAt": "2026-12-08T14:27:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:38Z",
+            "conclusion": "success",
+            "name": "Run uv run --project backend python scripts/check_database.py",
+            "number": 10,
+            "startedAt": "2026-12-08T14:27:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:38Z",
+            "conclusion": "success",
+            "name": "Run uv run --project backend python scripts/verify_requirements.py",
+            "number": 11,
+            "startedAt": "2026-12-08T14:27:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:38Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@v10.4.2",
+            "number": 20,
+            "startedAt": "2026-12-08T14:27:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:38Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7.0.1",
+            "number": 21,
+            "startedAt": "2026-12-08T14:27:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:43Z",
+            "conclusion": "success",
+            "name": "Stop containers",
+            "number": 22,
+            "startedAt": "2026-12-08T14:27:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:43Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-12-08T14:27:43Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/MuxTeam/WasteLink/actions/runs/48081517908/job/147530544138"
+      },
+      {
+        "completedAt": "2026-12-08T14:27:25Z",
+        "conclusion": "success",
+        "databaseId": 147530544478,
+        "name": "frontend",
+        "startedAt": "2026-12-08T14:26:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T14:27:01Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T14:27:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:02Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7.0.1",
+            "number": 2,
+            "startedAt": "2026-12-08T14:27:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:06Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v7.2.0",
+            "number": 3,
+            "startedAt": "2026-12-08T14:27:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:11Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-12-08T14:27:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:22Z",
+            "conclusion": "success",
+            "name": "Run npm run typecheck && npm run lint && npm test && npm run build",
+            "number": 5,
+            "startedAt": "2026-12-08T14:27:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:22Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v7.2.0",
+            "number": 9,
+            "startedAt": "2026-12-08T14:27:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:22Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7.0.1",
+            "number": 10,
+            "startedAt": "2026-12-08T14:27:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:22Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-12-08T14:27:22Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/MuxTeam/WasteLink/actions/runs/48081517908/job/147530544478"
+      },
+      {
+        "completedAt": "2026-12-08T14:29:48Z",
+        "conclusion": "success",
+        "databaseId": 147530544859,
+        "name": "integration",
+        "startedAt": "2026-12-08T14:26:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T14:27:01Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T14:27:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:02Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7.0.1",
+            "number": 2,
+            "startedAt": "2026-12-08T14:27:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:06Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v7.2.0",
+            "number": 3,
+            "startedAt": "2026-12-08T14:27:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:06Z",
+            "conclusion": "success",
+            "name": "Run cp .env.example .env",
+            "number": 4,
+            "startedAt": "2026-12-08T14:27:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:27:06Z",
+            "conclusion": "success",
+            "name": "Run docker compose config --quiet",
+            "number": 5,
+            "startedAt": "2026-12-08T14:27:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:28:15Z",
+            "conclusion": "success",
+            "name": "Run docker compose up -d --build --wait --wait-timeout 180",
+            "number": 6,
+            "startedAt": "2026-12-08T14:27:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:30Z",
+            "conclusion": "success",
+            "name": "Run npm ci && npx playwright install --with-deps chromium && npm run test:e2e",
+            "number": 7,
+            "startedAt": "2026-12-08T14:28:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:30Z",
+            "conclusion": "success",
+            "name": "Run docker compose logs --no-color",
+            "number": 8,
+            "startedAt": "2026-12-08T14:29:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:33Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v7.0.2",
+            "number": 9,
+            "startedAt": "2026-12-08T14:29:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:44Z",
+            "conclusion": "success",
+            "name": "Run docker compose down",
+            "number": 10,
+            "startedAt": "2026-12-08T14:29:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v7.2.0",
+            "number": 19,
+            "startedAt": "2026-12-08T14:29:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7.0.1",
+            "number": 20,
+            "startedAt": "2026-12-08T14:29:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T14:29:44Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-12-08T14:29:44Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/MuxTeam/WasteLink/actions/runs/48081517908/job/147530544859"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/MuxTeam/WasteLink/actions/runs/48081517908"
+  },
+  "synchronization": "Fetched origin/main; fast-forwarded local main and chore/sprint-0-foundation; pushed synchronized development branch."
 }
