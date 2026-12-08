@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "jsx": "react-jsx",
+    "resolveJsonModule": true,
     "strict": true,
     "target": "es2023",
     "module": "esnext",

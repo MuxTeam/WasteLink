@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import {
   useEffect,
   useRef,
@@ -62,7 +63,7 @@ export function EmptyState({
 export function Skeleton() {
   return (
     <div
-      aria-label="Loading facilities"
+      aria-label={t("Loading facilities")}
       role="status"
       className="skeleton-stack"
     >
@@ -94,20 +95,22 @@ export function Dialog({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="dialog-title">
-        <h2>Built on evidence.</h2>
-        <Button aria-label="Close dialog" onClick={onClose}>
+        <h2>{t("Built on evidence.")}</h2>
+        <Button aria-label={t("Close dialog")} onClick={onClose}>
           <X size={18} />
         </Button>
       </div>
       <p>
-        WasteLink connects industrial data, material compatibility and transport
-        analysis to help identify potential resource exchanges.
+        {t(
+          "WasteLink connects industrial data, material compatibility and transport analysis to help identify potential resource exchanges.",
+        )}
       </p>
       <p>
-        This is the Sprint 0 foundation. Development fixtures are synthetic.
-        Financial, environmental and matching results are not yet available.
+        {t(
+          "This is the Sprint 0 foundation. Development fixtures are synthetic. Financial, environmental and matching results are not yet available.",
+        )}
       </p>
-      <Badge tone="teal">Foundation · Sprint 0</Badge>
+      <Badge tone="teal">{t("Foundation \u00B7 Sprint 0")}</Badge>
     </dialog>
   );
 }
@@ -115,15 +118,15 @@ export function ComparisonChart() {
   return (
     <figure
       className="comparison-chart"
-      aria-label="Comparison chart awaiting validated scenario data"
+      aria-label={t("Comparison chart awaiting validated scenario data")}
     >
       <div className="chart-grid">
-        <span>Baseline</span>
+        <span>{t("Baseline")}</span>
         <div />
-        <span>Proposed</span>
+        <span>{t("Proposed")}</span>
         <div />
       </div>
-      <figcaption>Chart preview · no calculation data</figcaption>
+      <figcaption>{t("Chart preview \u00B7 no calculation data")}</figcaption>
     </figure>
   );
 }

@@ -2,9 +2,15 @@
 
 **Tarih:** 8 Aralık 2026  
 **Slogan:** One industry's waste. Another industry's resource.  
-**Durum:** Planlama — gereksinimler henüz uygulanmış veya test edilmiş değildir.  
+**Durum:** Ortak temel tamamlandı; ürün gereksinimlerinin kabulü ilgili sprintlerde doğrulanacak.  
 **Kapsam:** 65 FR, 20 NFR, 10 sprint (Sprint 0–9), 2 geliştirici.
 **Revizyon:** v1.1 — görev sahipliği eklendi; mevcut gereksinimler, öncelikler ve tarihler korundu.
+
+## Güncel uygulama kararı — 8 Aralık 2026
+
+Son kullanıcı talimatı: teslim tarihine odaklan. Mevcut React/TypeScript/Vite/Tailwind/MapLibre arayüzünü ve FastAPI sözleşmelerini koru. Depolama CSV/JSON; PostgreSQL/PostGIS, ORM ve migration altyapısı kaldırıldı. EN/TR dil seçimi ortak temelin parçasıdır. Yeni katman/framework, kapsamlı ek dokümantasyon/test veya CI bekleme döngüsü ekleme. Anlamlı yerel doğrulama, commit ve push yap; gerekli kontroller geçmeden merge yapma.
+
+EEA erişimi, gerçek kayıtların hazırlanması ve pilot bölge seçimi **Kişi 1'in Sprint 1 görevleridir**, ortak temelin tamamlanmasını engellemez. FR/NFR kimlikleri, öncelikleri ve birincil sahiplikler korunur. Aşağıdaki uzun vadeli teknoloji/ürün hedefleri mevcut hackathon uygulamasından ayrıdır.
 
 ## 1. Ürün vizyonu
 
@@ -33,7 +39,7 @@ Sıradan bir atık ilan pazaryeri değildir. Fabrikalar platforma üye olmadan �
 | Veri yaklaşımı | Open Data First |
 | Donanım | Gerekmiyor |
 | Ücretli yapay zekâ API'si | Zorunlu değil |
-| İlk pilot bölge | Avrupa'da veri yoğunluğu yüksek tek sanayi bölgesi; Sprint 0'da seçilecek |
+| İlk pilot bölge | Avrupa'da veri yoğunluğu yüksek tek sanayi bölgesi; Kişi 1 tarafından Sprint 1'de seçilecek |
 | İlk malzeme kapsamı | Uygun, tehlikesiz ahşap, kâğıt, plastik, cam ve metal üretim artıkları |
 | Hackathon dili | İngilizce |
 | Ticari ürün dili | İngilizce ve Türkçe |
@@ -73,7 +79,7 @@ flowchart TD
 - **Tahmini:** Sektör profili, mühendislik modeli veya kullanıcı varsayımından türetilen bilgi; varsayımlar ve belirsizlik açıklanır.
 - **Doğrulanmamış:** İşletme, numune analizi veya uzman onayı gerektiren bilgi.
 
-EEA kayıtlarının ayrıntılı ve güncel fabrika envanteri veya gerçek hammadde talebi sağladığı varsayılmamalıdır. Atık miktarı, kalitesi, alıcı kapasitesi ve fiyatları eksik olabilir. Önceki araştırmaya göre Türkiye portalın belirtilen ülke kapsamı dışında kalmaktadır; veri paketi ve ülke kapsamı Sprint 0'da doğrulanacaktır. Raporlanan toplam atık transferi, belirli bir malzemenin fiilen satışa hazır miktarı olarak kullanılmayacaktır. Veri lisansları, yeniden dağıtım izinleri, kaynak atıfları ve API kullanım koşulları ayrıca kontrol edilir. Eksik veriler uydurulmaz.
+EEA kayıtlarının ayrıntılı ve güncel fabrika envanteri veya gerçek hammadde talebi sağladığı varsayılmamalıdır. Atık miktarı, kalitesi, alıcı kapasitesi ve fiyatları eksik olabilir. Önceki araştırmaya göre Türkiye portalın belirtilen ülke kapsamı dışında kalmaktadır; veri paketi ve ülke kapsamı Kişi 1 tarafından Sprint 1'de doğrulanacaktır. Raporlanan toplam atık transferi, belirli bir malzemenin fiilen satışa hazır miktarı olarak kullanılmayacaktır. Veri lisansları, yeniden dağıtım izinleri, kaynak atıfları ve API kullanım koşulları ayrıca kontrol edilir. Eksik veriler uydurulmaz.
 
 ## 2A. İki kişilik ekip ve sorumluluk dağılımı
 
@@ -81,7 +87,7 @@ EEA kayıtlarının ayrıntılı ve güncel fabrika envanteri veya gerçek hamma
 
 | Rol | Kişi 1 — Veri & Matching | Kişi 2 — Lojistik, Fizibilite & Ürün |
 |---|---|---|
-| Ana geliştirme | Veri ingestion, PostgreSQL/PostGIS, tesis profilleri, kaynaklı kurallar, eşleştirme ve ilgili API'ler | OSRM, ekonomik ve çevresel hesaplama API'leri, React/MapLibre, simülatör ve entegrasyon |
+| Ana geliştirme | Veri ingestion, CSV/JSON veri dosyaları, tesis profilleri, kaynaklı kurallar, eşleştirme ve ilgili API'ler | OSRM, ekonomik ve çevresel hesaplama API'leri, React/MapLibre, simülatör ve entegrasyon |
 | Ticari aşama | Veri genişletme, hesap/yetki altyapısı, tesis sahipliği, kurumsal API | İşletme ekranları, ilan/teklif/bildirim, rapor, abonelik, moderasyon |
 | Hackathon teslimi | Veri/algoritma kanıtları, teknik mimari, hesaplama girdilerinin doğrulanması | İngilizce rapor, iş modeli, demo/video, teslim koordinasyonu |
 | FR toplamı | 32 | 33 |
@@ -293,7 +299,7 @@ Taşıma emisyonu, uygun birim ve kapsamda taşıma faaliyeti × kaynaklı emisy
 | UI | Tailwind CSS |
 | Harita | MapLibre GL JS |
 | Backend | Python + FastAPI |
-| Veritabanı | PostgreSQL + PostGIS |
+| Depolama | CSV / JSON (hackathon); veritabanı yalnızca sonraki gerçek ihtiyaçta |
 | Veri işleme | Pandas + Polars |
 | Coğrafi analiz | GeoPandas + Shapely |
 | Lojistik | OSRM |
@@ -318,7 +324,7 @@ flowchart TD
     API --> ECO[Economic Engine]
     API --> LOG[Logistics Engine]
     API --> ENV[Environmental Engine]
-    DATA --> DB[(PostgreSQL + PostGIS)]
+    DATA --> DB[CSV / JSON dosyaları]
     INTEL --> DB
     MATCH --> DB
     ECO --> DB
@@ -342,19 +348,18 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 ### Phase I — Hackathon MVP (8–12 Aralık 2026)
 
-#### Sprint 0 — Project Foundation (8 Aralık)
+#### Sprint 0 — Shared Foundation (8 Aralık)
 
-- [ ] **Kişi 2:** GitHub repository ve proje yapısı.
-- [ ] **Kişi 1 (Kişi 2 incelemesi):** FR/NFR, roadmap, temel mimari ve traceability dokümanları.
-- [ ] **Kişi 1:** Backend, veritabanı ve backend temel test altyapısı.
-- [ ] **Kişi 2:** Frontend, CI, Docker Compose entegrasyonu ve frontend temel test altyapısı.
-- [ ] **Kişi 1:** EEA veri paketi, şeması, lisansı ve erişiminin doğrulanması.
-- [ ] **Kişi 1 (Kişi 2 ile):** Pilot bölge ve malzeme kapsamının seçilmesi.
-- [ ] **Kişi 2:** Resmî yarışma şartlarının, kategorinin ve teslim süresinin teyidi.
+- [x] Ortak repo, çalışan FastAPI ve CSV/JSON veri sözleşmesi.
+- [x] Mevcut profesyonel dört ekran, MapLibre, Tailwind ve EN/TR dil seçimi.
+- [x] İki servisli Docker Compose; temel yerel test/build/lint doğrulaması ve hafif CI.
+- [x] FR/NFR sahiplikleri ve kısa geliştirme kuralları.
 
-**Çıkış kriteri:** Çalışan iskelet, doğrulanmış veri erişimi ve belgelenmiş pilot kapsamı.
+**Çıkış kriteri:** Çalışan ortak temel. EEA erişimi ve pilot seçimi Sprint 1'de Kişi 1'e aittir. Sprint 1 otomatik başlatılmaz.
 
 #### Sprint 1 — Data & Industrial Intelligence (8–9 Aralık)
+
+- [ ] **Kişi 1:** EEA erişimi/şeması/lisansı, gerçek örnek kayıtlar ve pilot bölge seçimi; CSV/JSON veri dosyalarının hazırlanması.
 
 - [ ] **Kişi 1:** Veri temizleme, deduplication ve sınıflandırma pipeline'ı.
 - [ ] **Kişi 1:** Gerçek tesis kayıtlarının içe aktarılması.
@@ -522,7 +527,7 @@ WasteLink/
 
 ## 16. Başlangıç talimatı
 
-Sprint 0 ile başla. Önce gerçek veri kaynaklarının erişimini, içeriklerini, alanlarını, kapsamını ve lisansını doğrula. Veri setinde bulunmayan atık türü, miktar veya hammadde talebini gerçekmiş gibi kullanma. Pilot bölge ve 10 kaynaklı uyumluluk kuralı için uygulanabilirlik kontrolü yap. Ardından gerçek veriye göre şema ve mimariyi kesinleştir. Hackathon teslimi için P0 gereksinimlerine odaklan; P1/P2 özellikleri nedeniyle çalışan MVP'yi riske atma.
+Sprint 0 ile başla. Ortak temel CSV/JSON ile tamamlanır; gerçek veri erişimi, şema/lisans doğrulaması ve pilot seçimi Kişi 1'in Sprint 1 işidir. Veri setinde bulunmayan atık türü, miktar veya hammadde talebini gerçekmiş gibi kullanma. Pilot bölge ve 10 kaynaklı uyumluluk kuralı için uygulanabilirlik kontrolü yap. Ardından gerçek veriye göre şema ve mimariyi kesinleştir. Hackathon teslimi için P0 gereksinimlerine odaklan; P1/P2 özellikleri nedeniyle çalışan MVP'yi riske atma.
 
 ---
 

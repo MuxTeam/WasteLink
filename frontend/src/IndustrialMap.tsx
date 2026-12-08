@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -154,24 +155,27 @@ export function IndustrialMap({
       <div
         className="map-container"
         ref={container}
-        aria-label="Industrial map of the Rhine-Ruhr pilot candidate"
+        aria-label={t("Industrial map of the Rhine-Ruhr pilot candidate")}
       />
       <div className="map-location">
         <span className="live-dot" />
         <div>
-          <strong>Rhine–Ruhr, Germany</strong>
-          <small>Pilot candidate · feasibility review</small>
+          <strong>{t("Rhine\u2013Ruhr, Germany")}</strong>
+          <small>{t("Pilot candidate \u00B7 feasibility review")}</small>
         </div>
       </div>
       <div className="map-tools">
-        <Button aria-label="Zoom in" onClick={() => map.current?.zoomIn()}>
+        <Button aria-label={t("Zoom in")} onClick={() => map.current?.zoomIn()}>
           <Plus size={18} />
         </Button>
-        <Button aria-label="Zoom out" onClick={() => map.current?.zoomOut()}>
+        <Button
+          aria-label={t("Zoom out")}
+          onClick={() => map.current?.zoomOut()}
+        >
           <Minus size={18} />
         </Button>
         <Button
-          aria-label="Reset map"
+          aria-label={t("Reset map")}
           onClick={() =>
             map.current?.flyTo({
               center: [6.94, 51.39],
@@ -189,24 +193,27 @@ export function IndustrialMap({
         aria-pressed={flows}
       >
         <Layers size={16} />
-        {flows ? "Hide" : "Show"} illustrative flows
+        {flows ? t("Hide") : t("Show")} {" "}
+        {t("illustrative flows")}
       </Button>
       {failed && (
         <div className="map-warning" role="status">
-          Basemap unavailable. Facility list remains available.
+          {t("Basemap unavailable. Facility list remains available.")}
         </div>
       )}
       <div className="map-legend">
-        <strong>INDUSTRIAL SECTORS</strong>
+        <strong>{t("INDUSTRIAL SECTORS")}</strong>
         <div>
           {Object.entries(colors).map(([sector, color]) => (
-            <span key={sector}>
+            <span key={t(sector)}>
               <i style={{ background: color }} />
-              {sector}
+              {t(sector)}
             </span>
           ))}
         </div>
-        <small>Dashed lines: fixture connections, not routes or matches</small>
+        <small>
+          {t("Dashed lines: fixture connections, not routes or matches")}
+        </small>
       </div>
     </div>
   );

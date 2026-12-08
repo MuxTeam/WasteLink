@@ -16,5 +16,6 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/facilities.json
 .tools/
 *.log

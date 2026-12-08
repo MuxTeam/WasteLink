@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { fixtures, getFacilities, type Facility } from "./api";
-import { en } from "./i18n";
+import { en, t, getLocale, setLocale } from "./i18n";
 import {
   Badge,
   Button,
@@ -32,7 +32,6 @@ import {
   Skeleton,
   Tooltip,
 } from "./ui";
-
 const icons = [Map, Factory, Network, FlaskConical];
 const IndustrialMap = lazy(() =>
   import("./IndustrialMap").then((module) => ({
@@ -40,6 +39,10 @@ const IndustrialMap = lazy(() =>
   })),
 );
 export function App() {
+  const [language, setLanguage] = useState(getLocale);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   const [page, setPage] = useState(() =>
     Math.max(
       0,
@@ -112,27 +115,28 @@ export function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#0" aria-label="WasteLink home">
+        <a className="brand" href="#0" aria-label={t("WasteLink home")}>
           <img src="/brand/mark.svg" alt="" />
           <span>
-            WasteLink<span className="brand-period">.</span>
+            {t("WasteLink")}
+            <span className="brand-period">{t(".")}</span>
           </span>
         </a>
-        <div className="workspace-label">INTELLIGENCE WORKSPACE</div>
-        <nav aria-label="Main navigation">
+        <div className="workspace-label">{t("INTELLIGENCE WORKSPACE")}</div>
+        <nav aria-label={t("Main navigation")}>
           {en.pages.map((name, i) => {
             const Icon = icons[i];
             return (
               <button
-                key={name}
-                aria-label={name}
-                title={name}
+                key={t(name)}
+                aria-label={t(name)}
+                title={t(name)}
                 className={page === i ? "nav-item active" : "nav-item"}
                 onClick={() => navigate(i)}
                 aria-current={page === i ? "page" : undefined}
               >
                 <Icon size={19} />
-                <span>{name}</span>
+                <span>{t(name)}</span>
                 {page === i && <ChevronRight size={14} />}
               </button>
             );
@@ -143,25 +147,26 @@ export function App() {
             <Network size={22} />
           </span>
           <h3>
-            See the connections.
+            {t("See the connections.")}
             <br />
-            Find the potential.
+            {t("Find the potential.")}
           </h3>
-          <p>Industrial intelligence for a more circular economy.</p>
+          <p>{t("Industrial intelligence for a more circular economy.")}</p>
           <button onClick={() => setAbout(true)}>
-            Our approach <ArrowUpRight size={14} />
+            {t("Our approach")}
+            <ArrowUpRight size={14} />
           </button>
         </div>
         <div className="sidebar-bottom">
           <button onClick={() => setAbout(true)}>
             <CircleHelp size={17} />
-            About this workspace
+            {t("About this workspace")}
           </button>
           <div className="user">
-            <div className="avatar">WL</div>
+            <div className="avatar">{t("WL")}</div>
             <div>
-              <strong>Foundation workspace</strong>
-              <small>Shared · Sprint 0</small>
+              <strong>{t("Foundation workspace")}</strong>
+              <small>{t("Shared \u00B7 Sprint 0")}</small>
             </div>
             <ShieldCheck size={17} />
           </div>
@@ -170,47 +175,66 @@ export function App() {
       <main>
         <header className="topbar">
           <div className="breadcrumb">
-            Workspace <ChevronRight size={13} />
-            <strong>{en.pages[page]}</strong>
+            {t("Workspace")}
+            <ChevronRight size={13} />
+            <strong>{t(en.pages[page])}</strong>
           </div>
           <div className="topbar-actions">
             <span
               className={`connection ${status === "API connected" ? "connected" : ""}`}
             >
               <i />
-              {status}
+              {t(status)}
             </span>
             <Button
-              aria-label={dark ? "Use light theme" : "Use dark theme"}
+              aria-label={dark ? t("Use light theme") : t("Use dark theme")}
               onClick={() => setDark((v) => !v)}
             >
               {dark ? <Sun size={17} /> : <Moon size={17} />}
             </Button>
-            <span className="language">
-              <Globe2 size={15} /> EN
-            </span>
+            <button
+              className="language"
+              aria-label={t("Switch language")}
+              onClick={() => {
+                const next = language === "en" ? "tr" : "en";
+                setLocale(next);
+                setLanguage(next);
+              }}
+            >
+              <Globe2 size={15} />
+              {language.toUpperCase()}
+            </button>
           </div>
         </header>
         <div className="page-heading">
           <div>
             <div className="eyebrow">
-              INDUSTRIAL INTELLIGENCE / {String(page + 1).padStart(2, "0")}
+              {t("INDUSTRIAL INTELLIGENCE /")}
+              {String(page + 1).padStart(2, "0")}
             </div>
-            <h1>{en.pages[page]}</h1>
+            <h1>{t(en.pages[page])}</h1>
             <p>
               {
                 [
-                  "Discover the industrial landscape. Connect materials with possibility.",
-                  "Understand the facility. Know the evidence behind every insight.",
-                  "From material compatibility to potential industrial partnerships.",
-                  "Explore the assumptions before evaluating the opportunity.",
+                  t(
+                    "Discover the industrial landscape. Connect materials with possibility.",
+                  ),
+                  t(
+                    "Understand the facility. Know the evidence behind every insight.",
+                  ),
+                  t(
+                    "From material compatibility to potential industrial partnerships.",
+                  ),
+                  t(
+                    "Explore the assumptions before evaluating the opportunity.",
+                  ),
                 ][page]
               }
             </p>
           </div>
           <Button className="outline" onClick={() => setAbout(true)}>
             <ShieldCheck size={16} />
-            Evidence first
+            {t("Evidence first")}
             <ArrowUpRight size={14} />
           </Button>
         </div>
@@ -218,12 +242,16 @@ export function App() {
           <div>
             <FlaskConical size={17} />
             <strong>
-              {demo ? "Development fixture mode" : "Source data mode"}
+              {demo ? t("Development fixture mode") : t("Source data mode")}
             </strong>
             <span>
               {demo
-                ? "Synthetic facilities and illustrative connections. No verified industrial results."
-                : "Only source-backed records from the facility API are displayed."}
+                ? t(
+                    "Synthetic facilities and illustrative connections. No verified industrial results.",
+                  )
+                : t(
+                    "Only source-backed records from the facility API are displayed.",
+                  )}
             </span>
           </div>
           <Button
@@ -234,52 +262,58 @@ export function App() {
               setSelectedId("");
             }}
           >
-            {demo ? "View source data" : "Use development fixtures"}
+            {demo ? t("View source data") : t("Use development fixtures")}
             <ArrowRight size={14} />
           </Button>
         </div>
         {page === 0 && (
           <>
-            <section className="map-section" aria-label="Industrial workspace">
+            <section
+              className="map-section"
+              aria-label={t("Industrial workspace")}
+            >
               <div className="workspace-toolbar">
                 <div>
                   <Button
                     aria-label={
                       panel
-                        ? "Collapse facility panel"
-                        : "Expand facility panel"
+                        ? t("Collapse facility panel")
+                        : t("Expand facility panel")
                     }
                     onClick={() => setPanel((v) => !v)}
                   >
                     <PanelLeftClose size={17} />
                   </Button>
-                  <strong>Regional explorer</strong>
+                  <strong>{t("Regional explorer")}</strong>
                   <Badge tone="teal">
-                    {demo ? "Fixture preview" : "Source records"}
+                    {demo ? t("Fixture preview") : t("Source records")}
                   </Badge>
                 </div>
-                <span className="toolbar-caption">51.39° N · 6.94° E</span>
+                <span className="toolbar-caption">
+                  {t("51.39\u00B0 N \u00B7 6.94\u00B0 E")}
+                </span>
               </div>
               <div className={`map-layout ${panel ? "" : "panel-collapsed"}`}>
                 {panel && (
                   <aside className="facility-panel">
                     <div className="panel-heading">
                       <h2>
-                        Facilities <span>{facilities.length}</span>
+                        {t("Facilities")}
+                        <span>{facilities.length}</span>
                       </h2>
                       <SlidersHorizontal size={16} />
                     </div>
                     <label className="search">
                       <Search size={16} />
                       <input
-                        aria-label="Search facilities"
-                        placeholder="Search facilities…"
+                        aria-label={t("Search facilities")}
+                        placeholder={t("Search facilities\u2026")}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                       />
                       {query && (
                         <button
-                          aria-label="Clear search"
+                          aria-label={t("Clear search")}
                           onClick={() => setQuery("")}
                         >
                           <X size={13} />
@@ -287,9 +321,9 @@ export function App() {
                       )}
                     </label>
                     <label className="select-label">
-                      <span>Sector</span>
+                      <span>{t("Sector")}</span>
                       <select
-                        aria-label="Filter by sector"
+                        aria-label={t("Filter by sector")}
                         value={sector}
                         onChange={(e) => setSector(e.target.value)}
                       >
@@ -301,28 +335,30 @@ export function App() {
                           "Plastics",
                           "Wood",
                         ].map((s) => (
-                          <option key={s}>{s}</option>
+                          <option key={s} value={s}>
+                            {t(s)}
+                          </option>
                         ))}
                       </select>
                     </label>
                     <div className="list-label">
                       {demo
-                        ? "SYNTHETIC DEVELOPMENT RECORDS"
-                        : "SOURCE FACILITIES"}
+                        ? t("SYNTHETIC DEVELOPMENT RECORDS")
+                        : t("SOURCE FACILITIES")}
                     </div>
                     {loading ? (
                       <Skeleton />
                     ) : error ? (
                       <div role="alert" className="error-state">
-                        <h3>Unable to load facilities</h3>
-                        <p>{error}</p>
+                        <h3>{t("Unable to load facilities")}</h3>
+                        <p>{t(error)}</p>
                         <Button
                           onClick={() => {
                             setLoading(true);
                             setRetry((v) => v + 1);
                           }}
                         >
-                          Retry connection
+                          {t("Retry connection")}
                         </Button>
                       </div>
                     ) : facilities.length ? (
@@ -341,7 +377,8 @@ export function App() {
                             <div>
                               <strong>{f.name.replace("Demo · ", "")}</strong>
                               <span>
-                                {f.sector} <i />{" "}
+                                {t(f.sector)} <i />
+                                {t(" ")}
                                 {demo ? `Fixture 00${i + 1}` : f.id}
                               </span>
                             </div>
@@ -350,15 +387,17 @@ export function App() {
                         ))}
                       </div>
                     ) : (
-                      <EmptyState title="No facilities found">
+                      <EmptyState title={t("No facilities found")}>
                         {demo
-                          ? "Try another search or sector."
-                          : "The source dataset has not been imported. Real ingestion starts in Sprint 1."}
+                          ? t("Try another search or sector.")
+                          : t(
+                              "The source dataset has not been imported. Real ingestion starts in Sprint 1.",
+                            )}
                       </EmptyState>
                     )}
                     <div className="panel-footer">
                       <ShieldCheck size={15} />
-                      <span>Provenance stays with every record.</span>
+                      <span>{t("Provenance stays with every record.")}</span>
                     </div>
                   </aside>
                 )}
@@ -382,15 +421,15 @@ export function App() {
                     <Factory size={20} />
                   </div>
                   <div>
-                    <small>SELECTED FACILITY</small>
+                    <small>{t("SELECTED FACILITY")}</small>
                     <strong>{selected.name}</strong>
                   </div>
-                  <Badge>{selected.evidence.reliability}</Badge>
+                  <Badge>{t(selected.evidence.reliability)}</Badge>
                   <span className="selected-note">
-                    Supply, demand and capacity are unverified.
+                    {t("Supply, demand and capacity are unverified.")}
                   </span>
                   <Button onClick={() => navigate(1)}>
-                    Facility intelligence
+                    {t("Facility intelligence")}
                     <ArrowRight size={16} />
                   </Button>
                 </div>
@@ -398,29 +437,33 @@ export function App() {
             </section>
             <div className="context-grid">
               <section>
-                <div className="eyebrow">01 / DISCOVERY</div>
-                <h3>Start with the industrial landscape.</h3>
+                <div className="eyebrow">{t("01 / DISCOVERY")}</div>
+                <h3>{t("Start with the industrial landscape.")}</h3>
                 <p>
-                  Explore facilities by sector and location. Every future
-                  insight will retain its source and reporting period.
+                  {t(
+                    "Explore facilities by sector and location. Every future insight will retain its source and reporting period.",
+                  )}
                 </p>
               </section>
               <section>
-                <div className="eyebrow">02 / EVIDENCE</div>
-                <h3>Potential is a starting point.</h3>
+                <div className="eyebrow">{t("02 / EVIDENCE")}</div>
+                <h3>{t("Potential is a starting point.")}</h3>
                 <p>
-                  Material quality, available quantities and buyer requirements
-                  need business and engineering validation.
+                  {t(
+                    "Material quality, available quantities and buyer requirements need business and engineering validation.",
+                  )}
                 </p>
               </section>
               <button onClick={() => navigate(2)}>
-                <span className="eyebrow">03 / OPPORTUNITY</span>
+                <span className="eyebrow">{t("03 / OPPORTUNITY")}</span>
                 <h3>
-                  Follow the material.
+                  {t("Follow the material.")}
                   <ArrowUpRight size={20} />
                 </h3>
                 <p>
-                  Preview the workspace for explainable, evidence-led matching.
+                  {t(
+                    "Preview the workspace for explainable, evidence-led matching.",
+                  )}
                 </p>
               </button>
             </div>
@@ -430,8 +473,8 @@ export function App() {
           <section className="intelligence-grid">
             <div className="surface facility-overview">
               <div className="section-heading">
-                <span className="eyebrow">FACILITY PROFILE</span>
-                <Badge>{selected?.evidence.reliability ?? "No data"}</Badge>
+                <span className="eyebrow">{t("FACILITY PROFILE")}</span>
+                <Badge>{t(selected?.evidence.reliability ?? "No data")}</Badge>
               </div>
               {selected ? (
                 <>
@@ -439,11 +482,14 @@ export function App() {
                     <Factory size={32} />
                   </div>
                   <h2>{selected.name}</h2>
-                  <p>{selected.sector} · Rhine–Ruhr candidate region</p>
+                  <p>
+                    {t(selected.sector)}
+                    {t("\u00B7 Rhine\u2013Ruhr candidate region")}
+                  </p>
                   <label className="select-label">
-                    <span>Select facility</span>
+                    <span>{t("Select facility")}</span>
                     <select
-                      aria-label="Select facility"
+                      aria-label={t("Select facility")}
                       value={selected.id}
                       onChange={(e) => select(e.target.value)}
                     >
@@ -456,27 +502,30 @@ export function App() {
                   </label>
                   <dl>
                     <div>
-                      <dt>Record ID</dt>
+                      <dt>{t("Record ID")}</dt>
                       <dd>{selected.id}</dd>
                     </div>
                     <div>
-                      <dt>Coordinates</dt>
+                      <dt>{t("Coordinates")}</dt>
                       <dd>
-                        {selected.latitude}° N, {selected.longitude}° E
+                        {selected.latitude}
+                        {t("\u00B0 N,")}
+                        {selected.longitude}
+                        {t("\u00B0 E")}
                       </dd>
                     </div>
                     <div>
-                      <dt>Reporting date</dt>
+                      <dt>{t("Reporting date")}</dt>
                       <dd>
-                        {selected.evidence.reporting_date ?? "Not available"}
+                        {selected.evidence.reporting_date ?? t("Not available")}
                       </dd>
                     </div>
                     <div>
-                      <dt>Source</dt>
+                      <dt>{t("Source")}</dt>
                       <dd>
                         {selected.evidence.source_url ? (
                           <a href={selected.evidence.source_url}>
-                            Original record ↗
+                            {t("Original record \u2197")}
                           </a>
                         ) : (
                           "Development fixture"
@@ -486,54 +535,64 @@ export function App() {
                   </dl>
                 </>
               ) : (
-                <EmptyState title="Select a facility">
-                  Import source records or enable development fixtures.
+                <EmptyState title={t("Select a facility")}>
+                  {t("Import source records or enable development fixtures.")}
                 </EmptyState>
               )}
             </div>
             <div className="intelligence-details">
               <section className="surface">
                 <div className="section-heading">
-                  <h2>Material profile</h2>
+                  <h2>{t("Material profile")}</h2>
                   <Tooltip text="Sector-level inference is not confirmed facility supply or demand." />
                 </div>
                 <div className="material-columns">
                   <div>
-                    <span className="eyebrow">POTENTIAL OUTPUTS</span>
-                    <EmptyState title="Awaiting evidence">
-                      Source-supported sector profiles will appear here.
+                    <span className="eyebrow">{t("POTENTIAL OUTPUTS")}</span>
+                    <EmptyState title={t("Awaiting evidence")}>
+                      {t("Source-supported sector profiles will appear here.")}
                     </EmptyState>
                   </div>
                   <div>
-                    <span className="eyebrow">MATERIAL REQUIREMENTS</span>
-                    <EmptyState title="Not yet established">
-                      Buyer demand requires independent verification.
+                    <span className="eyebrow">
+                      {t("MATERIAL REQUIREMENTS")}
+                    </span>
+                    <EmptyState title={t("Not yet established")}>
+                      {t("Buyer demand requires independent verification.")}
                     </EmptyState>
                   </div>
                 </div>
               </section>
               <section className="surface provenance">
                 <div className="section-heading">
-                  <h2>Evidence & reliability</h2>
+                  <h2>{t("Evidence & reliability")}</h2>
                   <ShieldCheck size={19} />
                 </div>
                 <div className="evidence-row">
-                  <Badge tone="teal">Sourced</Badge>
+                  <Badge tone="teal">{t("Sourced")}</Badge>
                   <p>
-                    Reported by an identified source, with a date and scope.
+                    {t(
+                      "Reported by an identified source, with a date and scope.",
+                    )}
                   </p>
                 </div>
                 <div className="evidence-row">
-                  <Badge tone="amber">Estimated</Badge>
-                  <p>Derived from a model, with assumptions and uncertainty.</p>
+                  <Badge tone="amber">{t("Estimated")}</Badge>
+                  <p>
+                    {t(
+                      "Derived from a model, with assumptions and uncertainty.",
+                    )}
+                  </p>
                 </div>
                 <div className="evidence-row">
-                  <Badge>Unverified</Badge>
-                  <p>Requires business, laboratory or engineering review.</p>
+                  <Badge>{t("Unverified")}</Badge>
+                  <p>
+                    {t("Requires business, laboratory or engineering review.")}
+                  </p>
                 </div>
                 <p className="footnote">
-                  {selected?.evidence.limitations.join(" ") ??
-                    "No selected record."}
+                  {selected?.evidence.limitations.map(t).join(" ") ??
+                    t("No selected record.")}
                 </p>
               </section>
             </div>
@@ -544,25 +603,25 @@ export function App() {
             <div className="surface">
               <div className="section-heading">
                 <div>
-                  <span className="eyebrow">CANDIDATE CONNECTIONS</span>
-                  <h2>Opportunity pipeline</h2>
+                  <span className="eyebrow">{t("CANDIDATE CONNECTIONS")}</span>
+                  <h2>{t("Opportunity pipeline")}</h2>
                 </div>
-                <Badge>Engine pending</Badge>
+                <Badge>{t("Engine pending")}</Badge>
               </div>
               <div className="opportunity-controls">
                 <label className="search">
                   <Search size={16} />
                   <input
-                    placeholder="Search opportunities"
-                    aria-label="Search opportunities"
+                    placeholder={t("Search opportunities")}
+                    aria-label={t("Search opportunities")}
                   />
                 </label>
                 <label className="sort">
                   <ArrowDownUp size={15} />
-                  <select aria-label="Sort opportunities">
-                    <option>Economic potential</option>
-                    <option>Distance</option>
-                    <option>Evidence quality</option>
+                  <select aria-label={t("Sort opportunities")}>
+                    <option>{t("Economic potential")}</option>
+                    <option>{t("Distance")}</option>
+                    <option>{t("Evidence quality")}</option>
                   </select>
                 </label>
               </div>
@@ -576,17 +635,19 @@ export function App() {
                         "Potential",
                         "Evidence",
                       ].map((s) => (
-                        <th key={s}>{s}</th>
+                        <th key={s}>{t(s)}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td colSpan={4}>
-                        <EmptyState title="The next connection starts with evidence.">
-                          No matching engine has run. Validated material rules
-                          and imported facilities are required before
-                          opportunities can be suggested.
+                        <EmptyState
+                          title={t("The next connection starts with evidence.")}
+                        >
+                          {t(
+                            "No matching engine has run. Validated material rules and imported facilities are required before opportunities can be suggested.",
+                          )}
                         </EmptyState>
                       </td>
                     </tr>
@@ -595,26 +656,26 @@ export function App() {
               </div>
               <div className="metrics-row">
                 <Metric
-                  label="Candidate matches"
+                  label={t("Candidate matches")}
                   value="—"
-                  note="Not yet calculated"
+                  note={t("Not yet calculated")}
                 />
                 <Metric
-                  label="Economic potential"
+                  label={t("Economic potential")}
                   value="—"
-                  note="No validated inputs"
+                  note={t("No validated inputs")}
                 />
                 <Metric
-                  label="Road distance"
+                  label={t("Road distance")}
                   value="—"
-                  note="Route service required"
+                  note={t("Route service required")}
                 />
               </div>
             </div>
             <aside className="surface explanation">
               <Network size={27} />
-              <h2>Why this match?</h2>
-              <p>A useful opportunity explains its reasoning.</p>
+              <h2>{t("Why this match?")}</h2>
+              <p>{t("A useful opportunity explains its reasoning.")}</p>
               {[
                 "Material classification",
                 "Compatibility rule & source",
@@ -623,15 +684,19 @@ export function App() {
                 "Assumptions & uncertainty",
               ].map((s, i) => (
                 <div className="explanation-step" key={s}>
-                  <span>0{i + 1}</span>
-                  {s}
+                  <span>
+                    {t("0")}
+                    {i + 1}
+                  </span>
+                  {t(s)}
                 </div>
               ))}
               <div className="callout">
                 <ShieldCheck size={18} />
                 <p>
-                  Potential compatibility is never presented as a verified
-                  commercial agreement.
+                  {t(
+                    "Potential compatibility is never presented as a verified commercial agreement.",
+                  )}
                 </p>
               </div>
             </aside>
@@ -648,127 +713,136 @@ export function App() {
                 );
               }}
             >
-              <span className="eyebrow">SCENARIO BUILDER</span>
-              <h2>Define the exchange.</h2>
-              <p>Make assumptions explicit before comparing outcomes.</p>
+              <span className="eyebrow">{t("SCENARIO BUILDER")}</span>
+              <h2>{t("Define the exchange.")}</h2>
+              <p>{t("Make assumptions explicit before comparing outcomes.")}</p>
               <label>
-                Scenario name
-                <input required placeholder="e.g. Regional material recovery" />
+                {t("Scenario name")}
+                <input
+                  required
+                  placeholder={t("e.g. Regional material recovery")}
+                />
               </label>
               <div className="form-pair">
                 <label>
-                  Material quantity
+                  {t("Material quantity")}
                   <span className="input-unit">
                     <input
                       required
                       type="number"
                       min="0.01"
                       step="0.01"
-                      placeholder="0"
+                      placeholder={t("0")}
                     />
-                    <span>t/month</span>
+                    <span>{t("t/month")}</span>
                   </span>
                 </label>
                 <label>
-                  Road distance
+                  {t("Road distance")}
                   <span className="input-unit">
                     <input
                       required
                       type="number"
                       min="0"
                       step="0.1"
-                      placeholder="0"
+                      placeholder={t("0")}
                     />
-                    <span>km</span>
+                    <span>{t("km")}</span>
                   </span>
                 </label>
               </div>
               <label>
-                Currency
+                {t("Currency")}
                 <select>
-                  <option>EUR · Euro</option>
-                  <option>TRY · Turkish lira</option>
+                  <option>{t("EUR \u00B7 Euro")}</option>
+                  <option>{t("TRY \u00B7 Turkish lira")}</option>
                 </select>
               </label>
               <label>
-                Assumptions
+                {t("Assumptions")}
                 <textarea
                   required
-                  placeholder="Record material quality, substitution ratio, processing and baseline assumptions…"
+                  placeholder={t(
+                    "Record material quality, substitution ratio, processing and baseline assumptions\u2026",
+                  )}
                   rows={4}
                 />
               </label>
               <div className="callout">
                 <Info size={18} />
                 <p>
-                  Costs and emission factors need dated sources. No default
-                  savings or carbon claims are applied.
+                  {t(
+                    "Costs and emission factors need dated sources. No default savings or carbon claims are applied.",
+                  )}
                 </p>
               </div>
               <Button className="primary" type="submit">
-                Review scenario parameters
+                {t("Review scenario parameters")}
                 <ArrowRight size={16} />
               </Button>
               {scenarioMessage && (
                 <p className="scenario-message" role="status">
-                  {scenarioMessage}
+                  {t(scenarioMessage)}
                 </p>
               )}
             </form>
             <div className="simulator-results">
               <div className="surface">
                 <div className="section-heading">
-                  <h2>Scenario comparison</h2>
-                  <Badge>Awaiting calculation</Badge>
+                  <h2>{t("Scenario comparison")}</h2>
+                  <Badge>{t("Awaiting calculation")}</Badge>
                 </div>
                 <div className="metrics-row">
                   <Metric
-                    label="Net system benefit"
+                    label={t("Net system benefit")}
                     value="—"
-                    note="EUR / month"
+                    note={t("EUR / month")}
                   />
                   <Metric
-                    label="Transport activity"
+                    label={t("Transport activity")}
                     value="—"
-                    note="tonne-kilometres"
+                    note={t("tonne-kilometres")}
                   />
                   <Metric
-                    label="Transport emissions"
+                    label={t("Transport emissions")}
                     value="—"
-                    note="kg CO₂e / month"
+                    note={t("kg CO\u2082e / month")}
                   />
                 </div>
                 <ComparisonChart />
                 <div className="chart-legend">
                   <span>
                     <i />
-                    Baseline
+                    {t("Baseline")}
                   </span>
                   <span>
                     <i />
-                    Proposed exchange
+                    {t("Proposed exchange")}
                   </span>
                 </div>
               </div>
               <section className="surface">
-                <h2>One boundary. A fair comparison.</h2>
+                <h2>{t("One boundary. A fair comparison.")}</h2>
                 <p>
-                  Evaluate the baseline and proposed exchange over the same
-                  period, material quantity and system boundary.
+                  {t(
+                    "Evaluate the baseline and proposed exchange over the same period, material quantity and system boundary.",
+                  )}
                 </p>
                 <div className="comparison-notes">
                   <div>
-                    <span>ECONOMICS</span>
+                    <span>{t("ECONOMICS")}</span>
                     <p>
-                      Avoided disposal + avoided virgin material − transport −
-                      processing − additional costs.
+                      {t(
+                        "Avoided disposal + avoided virgin material \u2212 transport \u2212 processing \u2212 additional costs.",
+                      )}
                     </p>
                   </div>
                   <div>
-                    <span>ENVIRONMENT</span>
+                    <span>{t("ENVIRONMENT")}</span>
                     <p>
-                      Transport activity × sourced emission factor. Lifecycle
-                      impacts require a separate evidence base.
+                      {t(
+                        "Transport activity \u00D7 sourced emission factor. Lifecycle impacts require a separate evidence base.",
+                      )}
                     </p>
                   </div>
                 </div>
@@ -778,10 +852,12 @@ export function App() {
         )}
         <footer>
           <span>
-            WasteLink <i /> {en.slogan}
+            {t("WasteLink")}
+            <i /> {t(en.slogan)}
           </span>
           <span>
-            Foundation v0.1 <ChevronDown size={12} />
+            {t("Foundation v0.1")}
+            <ChevronDown size={12} />
           </span>
         </footer>
       </main>
