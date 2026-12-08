@@ -93,7 +93,7 @@ test("real API communication returns an honest empty source dataset", async ({
   expect((await response).ok()).toBe(true);
   await expect(page.getByText("No facilities found")).toBeVisible();
   await expect(
-    page.getByText("The source dataset has not been imported.", {
+    page.getByText("The source API returned no facilities.", {
       exact: false,
     }),
   ).toBeVisible();
@@ -146,6 +146,7 @@ test("scenario draft never invents calculated results", async ({ page }) => {
   await page.getByLabel("Scenario name").fill("Development draft");
   await page.getByLabel("Material quantity").fill("10");
   await page.getByLabel("Road distance").fill("25");
+  await page.getByLabel("Analysis period").selectOption("batch");
   await page
     .getByLabel("Assumptions")
     .fill("Fixture inputs, no verified material evidence.");
@@ -153,11 +154,50 @@ test("scenario draft never invents calculated results", async ({ page }) => {
     .getByRole("button", { name: "Review scenario parameters" })
     .click();
   await expect(page.getByRole("status")).toContainText(
-    "no results have been generated",
+    "No results have been generated",
   );
   await expect(
     page.getByText("Awaiting calculation", { exact: true }),
   ).toBeVisible();
+});
+
+test("fixture previews and map search stay consistent on desktop and mobile", async ({
+  page,
+}, testInfo) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect(page.locator(".facility-marker")).toHaveCount(4);
+    await page.getByLabel("Search facilities").fill("Paper");
+    await expect(page.locator(".facility-marker")).toHaveCount(1);
+    await expect(page.locator(".selected-strip")).toContainText(
+      "Ruhr Paperworks",
+    );
+    await page.locator(".selected-strip").getByRole("button").click();
+    await expect(
+      page.getByRole("heading", { name: "Demo · Ruhr Paperworks" }),
+    ).toBeVisible();
+    await page
+      .getByRole("navigation")
+      .getByRole("button", { name: "Opportunity Explorer" })
+      .click();
+    await expect(
+      page.getByText(
+        "Synthetic UI contract example. Compatibility is unverified.",
+      ),
+    ).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath(`opportunities-${width}.png`),
+    });
+    await page.getByLabel("Search opportunities").fill("unmatched");
+    await expect(page.getByText("No opportunities found")).toBeVisible();
+    await page.getByLabel("Switch language").click();
+    await expect(page.getByText("Fırsat bulunamadı")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.evaluate(() => localStorage.removeItem("wastelink.locale"));
+  }
 });
 
 test("map network failure preserves the facility workspace", async ({

@@ -15,4 +15,14 @@ describe("data integrity", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     await expect(getFacilities()).rejects.toThrow("unavailable");
   });
+  it("rejects a development response when reading source data", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ data: fixtures, meta: { fixture: true } }),
+      }),
+    );
+    await expect(getFacilities()).rejects.toThrow("development fixtures");
+  });
 });

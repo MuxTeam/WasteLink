@@ -1,11 +1,11 @@
-import { t } from "./i18n";
-import { useEffect, useRef, useState } from "react";
+import { t, type Locale } from "./i18n";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { FeatureCollection } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Layers, LocateFixed, Minus, Plus } from "lucide-react";
-import type { Facility } from "./api";
+import type { Facility, Opportunity } from "./api";
 import { Button } from "./ui";
 const colors: Record<string, string> = {
   Metals: "#29746d",
@@ -18,10 +18,14 @@ export function IndustrialMap({
   facilities,
   selected,
   onSelect,
+  connection,
+  language,
 }: {
   facilities: Facility[];
   selected?: string;
   onSelect: (id: string) => void;
+  connection?: Opportunity;
+  language: Locale;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -68,21 +72,7 @@ export function IndustrialMap({
       );
       instance.on("error", () => setFailed(true));
       instance.on("load", () => setLoaded(true));
-      const fitPilot = () => {
-        instance.resize();
-        instance.fitBounds(
-          [
-            [6.7, 51.24],
-            [7.17, 51.53],
-          ],
-          {
-            padding: { top: 115, bottom: 135, left: 35, right: 55 },
-            maxZoom: 9.5,
-            duration: 0,
-          },
-        );
-      };
-      const resize = new ResizeObserver(fitPilot);
+      const resize = new ResizeObserver(() => instance.resize());
       resize.observe(container.current);
       return () => {
         resize.disconnect();
@@ -95,6 +85,23 @@ export function IndustrialMap({
       setFailed(true);
     }
   }, []);
+  const fitFacilities = useCallback(() => {
+    const instance = map.current;
+    if (!instance || !facilities.length) return;
+    const bounds = new maplibregl.LngLatBounds();
+    facilities.forEach((facility) =>
+      bounds.extend([facility.longitude, facility.latitude]),
+    );
+    instance.fitBounds(bounds, {
+      padding: { top: 90, bottom: 110, left: 30, right: 50 },
+      maxZoom: facilities.length === 1 ? 11 : 9.5,
+      duration: 0,
+    });
+  }, [facilities]);
+  useEffect(() => {
+    if (loaded) fitFacilities();
+  }, [loaded, fitFacilities]);
+
   useEffect(() => {
     const instance = map.current;
     if (!instance || !loaded) return;
@@ -102,28 +109,37 @@ export function IndustrialMap({
       const el = document.createElement("button");
       el.className = `facility-marker ${selected === f.id ? "selected" : ""}`;
       el.style.setProperty("--marker-color", colors[f.sector] || "#29746d");
-      el.setAttribute("aria-label", `Select ${f.name}`);
+      el.setAttribute(
+        "aria-label",
+        language === "tr" ? `${f.name} tesisini se?` : `Select ${f.name}`,
+      );
+      el.setAttribute("aria-pressed", String(f.id === selected));
       el.onclick = () => onSelect(f.id);
       return new maplibregl.Marker({ element: el })
         .setLngLat([f.longitude, f.latitude])
         .addTo(instance);
     });
+    const origin = facilities.find((f) => f.id === connection?.producer_id);
+    const destination = facilities.find(
+      (f) => f.id === connection?.consumer_id,
+    );
     const data: FeatureCollection = {
       type: "FeatureCollection",
       features:
-        facilities.length > 1 &&
-        facilities.every((f) => f.evidence.reliability === "fixture")
-          ? facilities.slice(1).map((f) => ({
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: [
-                  [facilities[0].longitude, facilities[0].latitude],
-                  [f.longitude, f.latitude],
-                ],
+        origin && destination
+          ? [
+              {
+                type: "Feature",
+                properties: {},
+                geometry: {
+                  type: "LineString",
+                  coordinates: [
+                    [origin.longitude, origin.latitude],
+                    [destination.longitude, destination.latitude],
+                  ],
+                },
               },
-            }))
+            ]
           : [],
     };
     const source = instance.getSource("fixture-flows") as
@@ -149,13 +165,13 @@ export function IndustrialMap({
       flows ? "visible" : "none",
     );
     return () => markers.forEach((m) => m.remove());
-  }, [facilities, selected, onSelect, loaded, flows]);
+  }, [facilities, selected, onSelect, loaded, flows, connection, language]);
   return (
     <div className="map-workspace">
       <div
         className="map-container"
         ref={container}
-        aria-label={t("Industrial map of the Rhine-Ruhr pilot candidate")}
+        aria-label={t("Industrial facility map")}
       />
       <div className="map-location">
         <span className="live-dot" />
@@ -175,27 +191,23 @@ export function IndustrialMap({
           <Minus size={18} />
         </Button>
         <Button
-          aria-label={t("Reset map")}
-          onClick={() =>
-            map.current?.flyTo({
-              center: [6.94, 51.39],
-              zoom: 9.5,
-              duration: 0,
-            })
-          }
+          aria-label={t("Fit visible facilities")}
+          disabled={!loaded || !facilities.length}
+          onClick={fitFacilities}
         >
           <LocateFixed size={18} />
         </Button>
       </div>
-      <Button
-        className="map-layer"
-        onClick={() => setFlows((v) => !v)}
-        aria-pressed={flows}
-      >
-        <Layers size={16} />
-        {flows ? t("Hide") : t("Show")} {" "}
-        {t("illustrative flows")}
-      </Button>
+      {connection && (
+        <Button
+          className="map-layer"
+          onClick={() => setFlows((v) => !v)}
+          aria-pressed={flows}
+        >
+          <Layers size={16} />
+          {t(flows ? "Hide fixture connection" : "Show fixture connection")}
+        </Button>
+      )}
       {failed && (
         <div className="map-warning" role="status">
           {t("Basemap unavailable. Facility list remains available.")}
@@ -204,16 +216,16 @@ export function IndustrialMap({
       <div className="map-legend">
         <strong>{t("INDUSTRIAL SECTORS")}</strong>
         <div>
-          {Object.entries(colors).map(([sector, color]) => (
-            <span key={t(sector)}>
-              <i style={{ background: color }} />
-              {t(sector)}
-            </span>
-          ))}
+          {Object.entries(connection ? colors : { Facilities: "#29746d" }).map(
+            ([sector, color]) => (
+              <span key={t(sector)}>
+                <i style={{ background: color }} />
+                {t(sector)}
+              </span>
+            ),
+          )}
         </div>
-        <small>
-          {t("Dashed lines: fixture connections, not routes or matches")}
-        </small>
+        {connection && <small>{t("Dashed line ? synthetic connection")}</small>}
       </div>
     </div>
   );
