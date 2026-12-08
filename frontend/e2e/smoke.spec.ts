@@ -1,0 +1,180 @@
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+const screens = [
+  "Industrial Map",
+  "Factory Intelligence",
+  "Opportunity Explorer",
+  "Impact Simulator",
+];
+const sizes = [
+  [1920, 1080],
+  [1440, 900],
+  [768, 1024],
+  [390, 844],
+];
+for (const [width, height] of sizes) {
+  test(`responsive shell and navigation ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(
+      page.getByText("Development fixture mode", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("API connected", { exact: true }),
+    ).toBeAttached();
+    for (let i = 0; i < screens.length; i++) {
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: screens[i], exact: true })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: screens[i], exact: true }),
+      ).toBeVisible();
+      if (i === 0) {
+        await expect(page.locator(".facility-marker")).toHaveCount(4);
+        const box = await page.locator(".map-container").boundingBox();
+        expect(box!.height).toBeGreaterThan(250);
+      }
+      await page.waitForTimeout(i === 0 ? 1800 : 150);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
+      fs.mkdirSync(path.resolve("../docs/assets/screenshots"), {
+        recursive: true,
+      });
+      await page.screenshot({
+        path: `../docs/assets/screenshots/${i}-${width}x${height}.png`,
+        fullPage: true,
+      });
+    }
+  });
+}
+test("facility selection, filters, panel controls and dialog", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Search facilities").fill("Paper");
+  await expect(
+    page.getByRole("button", { name: /Ruhr Paperworks/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Rhine Materials/ }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: /Ruhr Paperworks/ }).click();
+  await page.getByLabel("Filter by sector").selectOption("Wood");
+  await expect(page.getByText("No facilities found")).toBeVisible();
+  await page.getByRole("button", { name: "Collapse facility panel" }).click();
+  await expect(page.getByLabel("Search facilities")).toHaveCount(0);
+  await page.getByRole("button", { name: "Expand facility panel" }).click();
+  await page.getByRole("button", { name: "Evidence first" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.screenshot({
+    path: "../docs/assets/screenshots/dark-theme.png",
+    fullPage: true,
+  });
+});
+test("real API communication returns an honest empty source dataset", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const response = page.waitForResponse((r) =>
+    r.url().includes("/api/v1/facilities"),
+  );
+  await page.getByRole("button", { name: "View source data" }).click();
+  expect((await response).ok()).toBe(true);
+  await expect(page.getByText("No facilities found")).toBeVisible();
+  await expect(
+    page.getByText("The source dataset has not been imported.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+});
+test("source error and retry never masquerade as records", async ({ page }) => {
+  await page.route("**/api/v1/facilities", (route) =>
+    route.fulfill({
+      status: 503,
+      json: { error: { code: "DATA_UNAVAILABLE" } },
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "View source data" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.screenshot({
+    path: "../docs/assets/screenshots/api-error.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Retry connection" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+});
+
+test("loading state is visible before source records resolve", async ({
+  page,
+}) => {
+  let resolveResponse!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    resolveResponse = resolve;
+  });
+  await page.route("**/api/v1/facilities", async (route) => {
+    await pending;
+    await route.fulfill({
+      status: 200,
+      json: { data: [], meta: { fixture: false } },
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "View source data" }).click();
+  await expect(page.getByLabel("Loading facilities")).toBeVisible();
+  await page.screenshot({
+    path: "../docs/assets/screenshots/loading-state.png",
+    fullPage: true,
+  });
+  resolveResponse();
+  await expect(page.getByText("No facilities found")).toBeVisible();
+});
+
+test("scenario draft never invents calculated results", async ({ page }) => {
+  await page.goto("/#3");
+  await page.getByLabel("Scenario name").fill("Development draft");
+  await page.getByLabel("Material quantity").fill("10");
+  await page.getByLabel("Road distance").fill("25");
+  await page
+    .getByLabel("Assumptions")
+    .fill("Fixture inputs, no verified material evidence.");
+  await page
+    .getByRole("button", { name: "Review scenario parameters" })
+    .click();
+  await expect(page.getByRole("status")).toContainText(
+    "no results have been generated",
+  );
+  await expect(
+    page.getByText("Awaiting calculation", { exact: true }),
+  ).toBeVisible();
+});
+
+test("map network failure preserves the facility workspace", async ({
+  page,
+}) => {
+  await page.route("https://tile.openstreetmap.org/**", (route) =>
+    route.fulfill({ status: 503, body: "Unavailable" }),
+  );
+  await page.goto("/");
+  await expect(
+    page.getByText("Basemap unavailable. Facility list remains available."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Rhine Materials/ }).first(),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "../docs/assets/screenshots/map-unavailable.png",
+    fullPage: true,
+  });
+});

@@ -1,0 +1,143 @@
+{
+  "audit_date": "2026-12-08",
+  "sources": {
+    "eea_catalogue": {
+      "url": "https://sdi.eea.europa.eu/catalogue/srv/api/records/9405f714-8015-4b5b-a63c-280b82861b3d/formatters/xml",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    "eea_directory": {
+      "url": "https://sdi.eea.europa.eu/webdav/datastore/public/eea_t_ied-eprtr_p_2007-2023_v14_r00/",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    "eea_services": {
+      "url": "https://industry.eea.europa.eu/arcgis/rest/services?f=pjson",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    "eea_spatial": {
+      "url": "https://sdi.eea.europa.eu/arcgis/rest/services?f=pjson",
+      "error": "HTTP Error 503: Service Temporarily Unavailable"
+    },
+    "eurostat": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasgen?lang=en&geo=DE&time=2022&unit=T&hazard=NHAZ&nace_r2=C&waste=TOTAL",
+      "status": 200,
+      "method": "system curl with certificate validation",
+      "sha256": "a854bf95aa8c415c0487a5b40bcec7a8b5bbc40130d5fc1004d537fe0d1ae1b0",
+      "attribution": "Source: Eurostat env_wasgen; accessed 2026-12-08. Extracted observation; Eurostat is not responsible for this adaptation.",
+      "sample": {
+        "dimensions": [
+          "freq",
+          "unit",
+          "hazard",
+          "nace_r2",
+          "waste",
+          "geo",
+          "time"
+        ],
+        "value_tonnes": 50966516,
+        "selection": "DE / 2022 / T / NHAZ / C / TOTAL",
+        "updated": "2026-10-28T23:00:00+0100"
+      }
+    },
+    "osrm": {
+      "url": "https://router.project-osrm.org/route/v1/driving/6.7735,51.2277;6.9603,50.9375?overview=false",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "sha256": "fa7ee54db439a8d3fa9bff7ca81f2230330096331b7c370c4fa05f2b7b4af83e",
+      "bytes": 741,
+      "sample": {
+        "code": "Ok",
+        "distance_metres": 40535,
+        "duration_seconds": 2168.8,
+        "limitation": "One public-demo road route, no industrial or truck-compatibility claim"
+      }
+    },
+    "osm": {
+      "url": "https://www.openstreetmap.org/api/0.6/map?bbox=6.769,51.225,6.771,51.227",
+      "status": 200,
+      "content_type": "application/xml; charset=utf-8",
+      "sha256": "d28333df81c554a01da1cea65a2f70681ceffccc5757a9e933c7adf20a9f078a",
+      "bytes": 1216404,
+      "sample": {
+        "attribution": "\u00a9 OpenStreetMap contributors; ODbL; extracted metadata only",
+        "node": {
+          "id": "21750148",
+          "visible": "true",
+          "version": "31",
+          "changeset": "191534179",
+          "timestamp": "2026-11-05T22:39:36Z",
+          "lat": "51.2267883",
+          "lon": "6.7703422"
+        },
+        "way": {
+          "attributes": {
+            "id": "38963289",
+            "visible": "true",
+            "version": "12",
+            "changeset": "155164808",
+            "timestamp": "2024-08-12T19:46:59Z"
+          },
+          "tags": [
+            {
+              "k": "bicycle",
+              "v": "yes"
+            },
+            {
+              "k": "highway",
+              "v": "pedestrian"
+            },
+            {
+              "k": "lit",
+              "v": "yes"
+            },
+            {
+              "k": "name",
+              "v": "Schlo\u00dfufer"
+            },
+            {
+              "k": "name:etymology:wikidata",
+              "v": "Q1272393"
+            },
+            {
+              "k": "name:etymology:wikipedia",
+              "v": "de:D\u00fcsseldorfer Schloss"
+            },
+            {
+              "k": "postal_code",
+              "v": "40213"
+            },
+            {
+              "k": "smoothness",
+              "v": "intermediate"
+            },
+            {
+              "k": "surface",
+              "v": "sett"
+            }
+          ]
+        },
+        "limitation": "Road/map objects inspected, not a facility inventory"
+      }
+    },
+    "waste_list": {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02000D0532-20231206",
+      "status": 202,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "browser_sample": {
+        "url": "https://eur-lex.europa.eu/eli/dec/2000/532/2015-06-01/eng",
+        "version": "2015-06-01 historical consolidation; current requested consolidation blocked",
+        "rows": [
+          {
+            "code": "12 01 01",
+            "description": "ferrous metal filings and turnings"
+          },
+          {
+            "code": "12 01 05",
+            "description": "plastics shavings and turnings"
+          }
+        ]
+      }
+    }
+  }
+}

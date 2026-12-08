@@ -1,0 +1,74 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: wastelink
+          POSTGRES_PASSWORD: localdev
+          POSTGRES_DB: wastelink
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U wastelink -d wastelink"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: '0.13.12'
+          python-version: '3.12'
+      - run: uv sync --project backend --frozen
+      - run: uv run --project backend ruff check backend scripts
+      - run: uv run --project backend ruff format --check backend scripts
+      - run: uv run --project backend pytest backend/tests -q
+      - run: uv run alembic upgrade head
+        working-directory: backend
+      - run: uv run --project backend python scripts/check_database.py
+      - run: uv run --project backend python scripts/verify_requirements.py
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck && npm run lint && npm test && npm run build
+        working-directory: frontend
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: cp .env.example .env
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - run: npm ci && npx playwright install --with-deps chromium && npm run test:e2e
+        working-directory: frontend
+      - if: always()
+        run: docker compose logs --no-color
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: responsive-screenshots
+          path: docs/assets/screenshots
+      - if: always()
+        run: docker compose down
