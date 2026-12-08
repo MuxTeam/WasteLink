@@ -1,6 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import {
-  ArrowDownUp,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -20,7 +26,14 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { fixtures, getFacilities, type Facility } from "./api";
+import {
+  evaluationFixture,
+  fixtures,
+  getFacilities,
+  opportunityFixture,
+  type Facility,
+} from "./api";
+import { OpportunityExplorer } from "./OpportunityExplorer";
 import { en, t, getLocale, setLocale } from "./i18n";
 import {
   Badge,
@@ -33,6 +46,7 @@ import {
   Tooltip,
 } from "./ui";
 const icons = [Map, Factory, Network, FlaskConical];
+const allowFixtures = import.meta.env.DEV;
 const IndustrialMap = lazy(() =>
   import("./IndustrialMap").then((module) => ({
     default: module.IndustrialMap,
@@ -49,7 +63,7 @@ export function App() {
       en.pages.findIndex((_, i) => window.location.hash === `#${i}`),
     ),
   );
-  const [demo, setDemo] = useState(true);
+  const [demo, setDemo] = useState(allowFixtures);
   const [sourceRecords, setRecords] = useState<Facility[]>([]);
   const records = demo ? fixtures : sourceRecords;
   const [query, setQuery] = useState("");
@@ -59,10 +73,11 @@ export function App() {
   const [dark, setDark] = useState(false);
   const [about, setAbout] = useState(false);
   const [status, setStatus] = useState("Connecting");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(!allowFixtures);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
-  const [scenarioMessage, setScenarioMessage] = useState("");
+  const [scenarioDraft, setScenarioDraft] = useState<FormData>();
+  const [scenarioError, setScenarioError] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
@@ -87,6 +102,7 @@ export function App() {
     if (demo) return () => abort.abort();
     getFacilities(abort.signal)
       .then((result) => {
+        if (abort.signal.aborted) return;
         setRecords(result.data);
         setError("");
       })
@@ -102,12 +118,21 @@ export function App() {
     return () => abort.abort();
   }, [demo, retry]);
   const select = useCallback((id: string) => setSelectedId(id), []);
-  const facilities = records.filter(
-    (f) =>
-      f.name.toLowerCase().includes(query.toLowerCase()) &&
-      (sector === "All sectors" || f.sector === sector),
+  const sectors = demo
+    ? ["Metals", "Paper", "Glass", "Plastics", "Wood"]
+    : [...new Set(records.map((facility) => facility.sector))].sort();
+  const facilities = useMemo(
+    () =>
+      records.filter(
+        (f) =>
+          f.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+          (sector === "All sectors" || f.sector === sector),
+      ),
+    [records, query, sector],
   );
-  const selected = records.find((f) => f.id === selectedId) ?? records[0];
+  const selectionPool = page === 0 ? facilities : records;
+  const selected =
+    selectionPool.find((f) => f.id === selectedId) ?? selectionPool[0];
   const navigate = (i: number) => {
     setPage(i);
     window.location.assign(`#${i}`);
@@ -254,17 +279,24 @@ export function App() {
                   )}
             </span>
           </div>
-          <Button
-            onClick={() => {
-              setLoading(demo);
-              setError("");
-              setDemo((v) => !v);
-              setSelectedId("");
-            }}
-          >
-            {demo ? t("View source data") : t("Use development fixtures")}
-            <ArrowRight size={14} />
-          </Button>
+          {allowFixtures && (
+            <Button
+              onClick={() => {
+                setLoading(demo);
+                setError("");
+                setDemo((v) => !v);
+                setSelectedId("");
+                setQuery("");
+                setSector("All sectors");
+                setRecords([]);
+                setScenarioDraft(undefined);
+                setScenarioError(false);
+              }}
+            >
+              {demo ? t("View source data") : t("Use development fixtures")}
+              <ArrowRight size={14} />
+            </Button>
+          )}
         </div>
         {page === 0 && (
           <>
@@ -327,14 +359,7 @@ export function App() {
                         value={sector}
                         onChange={(e) => setSector(e.target.value)}
                       >
-                        {[
-                          "All sectors",
-                          "Metals",
-                          "Paper",
-                          "Glass",
-                          "Plastics",
-                          "Wood",
-                        ].map((s) => (
+                        {["All sectors", ...sectors].map((s) => (
                           <option key={s} value={s}>
                             {t(s)}
                           </option>
@@ -363,11 +388,12 @@ export function App() {
                       </div>
                     ) : facilities.length ? (
                       <div className="facility-list">
-                        {facilities.map((f, i) => (
+                        {facilities.map((f) => (
                           <button
                             key={f.id}
                             className={`facility-row ${selected?.id === f.id ? "selected" : ""}`}
                             onClick={() => select(f.id)}
+                            aria-pressed={selected?.id === f.id}
                           >
                             <div
                               className={`sector-icon sector-${f.sector.toLowerCase()}`}
@@ -379,7 +405,7 @@ export function App() {
                               <span>
                                 {t(f.sector)} <i />
                                 {t(" ")}
-                                {demo ? `Fixture 00${i + 1}` : f.id}
+                                {f.id}
                               </span>
                             </div>
                             <ChevronRight size={14} />
@@ -388,11 +414,9 @@ export function App() {
                       </div>
                     ) : (
                       <EmptyState title={t("No facilities found")}>
-                        {demo
+                        {records.length
                           ? t("Try another search or sector.")
-                          : t(
-                              "The source dataset has not been imported. Real ingestion starts in Sprint 1.",
-                            )}
+                          : t("The source API returned no facilities.")}
                       </EmptyState>
                     )}
                     <div className="panel-footer">
@@ -411,6 +435,8 @@ export function App() {
                   <IndustrialMap
                     facilities={facilities}
                     selected={selected?.id}
+                    connection={demo ? opportunityFixture.data[0] : undefined}
+                    language={language}
                     onSelect={select}
                   />
                 </Suspense>
@@ -428,7 +454,12 @@ export function App() {
                   <span className="selected-note">
                     {t("Supply, demand and capacity are unverified.")}
                   </span>
-                  <Button onClick={() => navigate(1)}>
+                  <Button
+                    onClick={() => {
+                      select(selected.id);
+                      navigate(1);
+                    }}
+                  >
                     {t("Facility intelligence")}
                     <ArrowRight size={16} />
                   </Button>
@@ -476,16 +507,27 @@ export function App() {
                 <span className="eyebrow">{t("FACILITY PROFILE")}</span>
                 <Badge>{t(selected?.evidence.reliability ?? "No data")}</Badge>
               </div>
-              {selected ? (
+              {loading ? (
+                <Skeleton />
+              ) : error ? (
+                <div role="alert" className="error-state">
+                  <p>{t(error)}</p>
+                  <Button
+                    onClick={() => {
+                      setLoading(true);
+                      setRetry((value) => value + 1);
+                    }}
+                  >
+                    {t("Retry connection")}
+                  </Button>
+                </div>
+              ) : selected ? (
                 <>
                   <div className="profile-mark">
                     <Factory size={32} />
                   </div>
                   <h2>{selected.name}</h2>
-                  <p>
-                    {t(selected.sector)}
-                    {t("\u00B7 Rhine\u2013Ruhr candidate region")}
-                  </p>
+                  <p>{t(selected.sector)}</p>
                   <label className="select-label">
                     <span>{t("Select facility")}</span>
                     <select
@@ -528,7 +570,11 @@ export function App() {
                             {t("Original record \u2197")}
                           </a>
                         ) : (
-                          "Development fixture"
+                          t(
+                            selected.evidence.reliability === "fixture"
+                              ? "Development fixture"
+                              : "Not available",
+                          )
                         )}
                       </dd>
                     </div>
@@ -598,119 +644,23 @@ export function App() {
             </div>
           </section>
         )}
-        {page === 2 && (
-          <section className="opportunity-grid">
-            <div className="surface">
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{t("CANDIDATE CONNECTIONS")}</span>
-                  <h2>{t("Opportunity pipeline")}</h2>
-                </div>
-                <Badge>{t("Engine pending")}</Badge>
-              </div>
-              <div className="opportunity-controls">
-                <label className="search">
-                  <Search size={16} />
-                  <input
-                    placeholder={t("Search opportunities")}
-                    aria-label={t("Search opportunities")}
-                  />
-                </label>
-                <label className="sort">
-                  <ArrowDownUp size={15} />
-                  <select aria-label={t("Sort opportunities")}>
-                    <option>{t("Economic potential")}</option>
-                    <option>{t("Distance")}</option>
-                    <option>{t("Evidence quality")}</option>
-                  </select>
-                </label>
-              </div>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      {[
-                        "Material flow",
-                        "Producer / receiver",
-                        "Potential",
-                        "Evidence",
-                      ].map((s) => (
-                        <th key={s}>{t(s)}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colSpan={4}>
-                        <EmptyState
-                          title={t("The next connection starts with evidence.")}
-                        >
-                          {t(
-                            "No matching engine has run. Validated material rules and imported facilities are required before opportunities can be suggested.",
-                          )}
-                        </EmptyState>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div className="metrics-row">
-                <Metric
-                  label={t("Candidate matches")}
-                  value="—"
-                  note={t("Not yet calculated")}
-                />
-                <Metric
-                  label={t("Economic potential")}
-                  value="—"
-                  note={t("No validated inputs")}
-                />
-                <Metric
-                  label={t("Road distance")}
-                  value="—"
-                  note={t("Route service required")}
-                />
-              </div>
-            </div>
-            <aside className="surface explanation">
-              <Network size={27} />
-              <h2>{t("Why this match?")}</h2>
-              <p>{t("A useful opportunity explains its reasoning.")}</p>
-              {[
-                "Material classification",
-                "Compatibility rule & source",
-                "Distance & route evidence",
-                "Separate producer / buyer value",
-                "Assumptions & uncertainty",
-              ].map((s, i) => (
-                <div className="explanation-step" key={s}>
-                  <span>
-                    {t("0")}
-                    {i + 1}
-                  </span>
-                  {t(s)}
-                </div>
-              ))}
-              <div className="callout">
-                <ShieldCheck size={18} />
-                <p>
-                  {t(
-                    "Potential compatibility is never presented as a verified commercial agreement.",
-                  )}
-                </p>
-              </div>
-            </aside>
-          </section>
-        )}
+        {page === 2 && <OpportunityExplorer demo={demo} />}
         {page === 3 && (
           <section className="simulator-grid">
             <form
               className="surface scenario-form"
+              onChange={() => {
+                setScenarioDraft(undefined);
+                setScenarioError(false);
+              }}
               onSubmit={(e) => {
                 e.preventDefault();
-                setScenarioMessage(
-                  "Parameters captured locally. Calculation engines are scheduled for Sprint 2; no results have been generated.",
-                );
+                const draft = new FormData(e.currentTarget);
+                const invalid =
+                  Number(draft.get("quantity")) <= 0 ||
+                  !String(draft.get("assumptions")).trim();
+                setScenarioError(invalid);
+                setScenarioDraft(invalid ? undefined : draft);
               }}
             >
               <span className="eyebrow">{t("SCENARIO BUILDER")}</span>
@@ -720,6 +670,7 @@ export function App() {
                 {t("Scenario name")}
                 <input
                   required
+                  name="name"
                   placeholder={t("e.g. Regional material recovery")}
                 />
               </label>
@@ -730,11 +681,13 @@ export function App() {
                     <input
                       required
                       type="number"
-                      min="0.01"
-                      step="0.01"
+                      min="0"
+                      name="quantity"
+                      step="any"
+                      max="1000000"
                       placeholder={t("0")}
                     />
-                    <span>{t("t/month")}</span>
+                    <span>{t("tonnes")}</span>
                   </span>
                 </label>
                 <label>
@@ -744,7 +697,9 @@ export function App() {
                       required
                       type="number"
                       min="0"
-                      step="0.1"
+                      name="distance"
+                      step="any"
+                      max="20000"
                       placeholder={t("0")}
                     />
                     <span>{t("km")}</span>
@@ -752,16 +707,28 @@ export function App() {
                 </label>
               </div>
               <label>
+                {t("Analysis period")}
+                <select name="period" required defaultValue="">
+                  <option value="" disabled>
+                    {t("Select a period")}
+                  </option>
+                  <option value="month">{t("Month")}</option>
+                  <option value="year">{t("Year")}</option>
+                  <option value="batch">{t("Batch")}</option>
+                </select>
+              </label>
+              <label>
                 {t("Currency")}
-                <select>
-                  <option>{t("EUR \u00B7 Euro")}</option>
-                  <option>{t("TRY \u00B7 Turkish lira")}</option>
+                <select name="currency">
+                  <option value="EUR">{t("EUR \u00B7 Euro")}</option>
+                  <option value="TRY">{t("TRY \u00B7 Turkish lira")}</option>
                 </select>
               </label>
               <label>
                 {t("Assumptions")}
                 <textarea
                   required
+                  name="assumptions"
                   placeholder={t(
                     "Record material quality, substitution ratio, processing and baseline assumptions\u2026",
                   )}
@@ -780,9 +747,36 @@ export function App() {
                 {t("Review scenario parameters")}
                 <ArrowRight size={16} />
               </Button>
-              {scenarioMessage && (
+              {scenarioError && (
+                <p className="scenario-message" role="alert">
+                  {t("Enter a positive quantity and a nonblank assumption.")}
+                </p>
+              )}
+              {scenarioDraft && (
                 <p className="scenario-message" role="status">
-                  {t(scenarioMessage)}
+                  <strong>{String(scenarioDraft.get("name"))}</strong>
+                  <br />
+                  {new Intl.NumberFormat(language).format(
+                    Number(scenarioDraft.get("quantity")),
+                  )}{" "}
+                  {t("tonnes")}
+                  {" · "}
+                  {new Intl.NumberFormat(language).format(
+                    Number(scenarioDraft.get("distance")),
+                  )}{" "}
+                  km
+                  {" · "}
+                  {t(
+                    { month: "Month", year: "Year", batch: "Batch" }[
+                      String(scenarioDraft.get("period"))
+                    ] ?? "",
+                  )}
+                  {" · "}
+                  {String(scenarioDraft.get("currency"))}
+                  <br />
+                  {t(
+                    "Parameters reviewed locally. No results have been generated.",
+                  )}
                 </p>
               )}
             </form>
@@ -796,7 +790,7 @@ export function App() {
                   <Metric
                     label={t("Net system benefit")}
                     value="—"
-                    note={t("EUR / month")}
+                    note={t("Analysis period")}
                   />
                   <Metric
                     label={t("Transport activity")}
@@ -806,9 +800,21 @@ export function App() {
                   <Metric
                     label={t("Transport emissions")}
                     value="—"
-                    note={t("kg CO\u2082e / month")}
+                    note={t("kg CO?e")}
                   />
                 </div>
+                {demo && (
+                  <div className="callout">
+                    <FlaskConical size={18} />
+                    <div>
+                      <Badge>{t("Fixture preview")}</Badge>
+                      <p>{t(evaluationFixture.data.route.limitations[0])}</p>
+                      <p>
+                        {t(evaluationFixture.data.evidence[0].limitations[0])}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <ComparisonChart />
                 <div className="chart-legend">
                   <span>

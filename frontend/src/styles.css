@@ -961,6 +961,22 @@ dd {
 .opportunity-controls .search {
   flex: 1;
 }
+.opportunity-list {
+  display: grid;
+  gap: 8px;
+}
+.opportunity-list .button {
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.opportunity-limitations {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 20px;
+  list-style: disc;
+}
 .sort {
   display: flex;
   align-items: center;

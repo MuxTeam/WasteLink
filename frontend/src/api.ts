@@ -1,16 +1,17 @@
 export type Reliability = "sourced" | "estimated" | "unverified" | "fixture";
+export interface Evidence {
+  source_url: string | null;
+  reporting_date: string | null;
+  reliability: Reliability;
+  limitations: string[];
+}
 export interface Facility {
   id: string;
   name: string;
   sector: string;
   latitude: number;
   longitude: number;
-  evidence: {
-    source_url: string | null;
-    reporting_date: string | null;
-    reliability: Reliability;
-    limitations: string[];
-  };
+  evidence: Evidence;
 }
 export interface Envelope<T> {
   data: T;
@@ -24,7 +25,16 @@ export async function getFacilities(
     throw new Error(
       "The facility service is unavailable. Check the backend connection and try again.",
     );
-  return response.json();
+  const result: Envelope<Facility[]> = await response.json();
+  if (
+    result.meta.fixture ||
+    result.data.some((record) => record.evidence.reliability === "fixture")
+  ) {
+    throw new Error(
+      "The API returned development fixtures. Switch to fixture mode to preview synthetic records.",
+    );
+  }
+  return result;
 }
 export const fixtures: Facility[] = [
   ["Rhine Materials", "Metals", 51.45, 6.74],
@@ -46,3 +56,100 @@ export const fixtures: Facility[] = [
     ],
   },
 }));
+
+type AnalysisStatus = "complete" | "incomplete" | "not_implemented";
+interface AnalysisResult {
+  status: AnalysisStatus;
+  evidence: Evidence[];
+  limitations: string[];
+}
+export interface RouteResult extends AnalysisResult {
+  distance_km: string | null;
+  duration_seconds: string | null;
+}
+export interface EvaluationResult extends AnalysisResult {
+  route: RouteResult;
+  economics: {
+    currency: string;
+    producer_net: string | null;
+    consumer_net: string | null;
+    system_net: string | null;
+  };
+  environment: {
+    recovered_tonnes: string | null;
+    baseline_transport_kg_co2e: string | null;
+    proposed_transport_kg_co2e: string | null;
+    transport_delta_kg_co2e: string | null;
+  };
+  assumptions: string[];
+}
+export interface Opportunity extends AnalysisResult {
+  producer_id: string;
+  consumer_id: string;
+  rule_id: string;
+  explanation: string;
+  evaluation: EvaluationResult | null;
+}
+const fixtureEvidence: Evidence = {
+  source_url: null,
+  reporting_date: null,
+  reliability: "fixture",
+  limitations: ["No real match or commercial claim"],
+};
+export const opportunityFixture: Envelope<Opportunity[]> = {
+  meta: {
+    request_id: "00000000-0000-4000-8000-000000000002",
+    fixture: true,
+    api_version: "v1",
+  },
+  data: [
+    {
+      producer_id: "fixture-0",
+      consumer_id: "fixture-1",
+      rule_id: "fixture-rule-1",
+      explanation:
+        "Synthetic UI contract example. Compatibility is unverified.",
+      status: "not_implemented",
+      evidence: [fixtureEvidence],
+      limitations: ["Awaiting reviewed rules, route and economics"],
+      evaluation: null,
+    },
+  ],
+};
+export const evaluationFixture: Envelope<EvaluationResult> = {
+  meta: {
+    request_id: "00000000-0000-4000-8000-000000000003",
+    fixture: true,
+    api_version: "v1",
+  },
+  data: {
+    status: "not_implemented",
+    route: {
+      status: "not_implemented",
+      distance_km: null,
+      duration_seconds: null,
+      evidence: [],
+      limitations: ["No road route calculated"],
+    },
+    economics: {
+      currency: "EUR",
+      producer_net: null,
+      consumer_net: null,
+      system_net: null,
+    },
+    environment: {
+      recovered_tonnes: null,
+      baseline_transport_kg_co2e: null,
+      proposed_transport_kg_co2e: null,
+      transport_delta_kg_co2e: null,
+    },
+    assumptions: ["Synthetic contract fixture only"],
+    evidence: [
+      {
+        ...fixtureEvidence,
+        limitations: ["No calculated or verified results"],
+      },
+    ],
+    limitations: ["Calculation engines not implemented"],
+  },
+};
