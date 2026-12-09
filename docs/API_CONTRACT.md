@@ -11,7 +11,7 @@ This is the single handoff for [Person 1](PERSON_1.md) and [Person 2](PERSON_2.m
 | GET `/api/v1/facilities?q=&sector=` | 200 Envelope of Facility[]; substring case-insensitive `q` (max 100), exact `sector` (max 50), first 500 after filtering; no pagination/count contract | Person 1; UI adapter owned by Person 2 |
 | GET `/api/v1/facilities/{id}` | **Live** | Person 1; Envelope of Facility, 404 if missing |
 | GET `/api/v1/facilities/{id}/profile` | **Live** | Person 1; Envelope of Profile |
-| GET `/api/v1/opportunities?facility_id=&max_distance_km=` | **Planned**, not registered | Person 1; Envelope of Opportunity[]; nonnegative maximum km, reasons/rule IDs; unavailable route/economics marked incomplete |
+| GET `/api/v1/opportunities?facility_id=&max_distance_km=` | **Live** | Person 1; Envelope of Opportunity[]; conditional sector research leads, always incomplete pending physical review and analysis |
 | POST `/api/v1/routes` | **Planned**, not registered | Person 2; RouteRequest → Envelope of RouteResult |
 | POST `/api/v1/scenarios` | Validates current ScenarioInput, then **501 ENGINE_NOT_IMPLEMENTED** | Person 2; extend additively to EvaluationInput → Envelope of EvaluationResult during Sprint 2 |
 
@@ -29,6 +29,24 @@ Profile outputs are historical aggregate transfers with null material codes; tre
 reporting year and source line appear in evidence limitations. They are not available
 stock. Missing sidecars yield empty flows with limitations; corrupt linked generations
 return 503 DATA_UNAVAILABLE. Fixture profiles contain no claimed flows or demand.
+
+Sprint 2 preserves these shapes. Profile outputs now append **estimated** sector
+material hypotheses; requirements are estimated receiver hypotheses. Both retain
+`hazard: unknown`, null quantities/periods and explicit candidate-code limitations.
+Historical aggregate outputs remain sourced and are never divided among materials.
+
+Opportunities accept an optional facility ID (either role; unknown ID → 404) and a
+finite geographic radius 0–20,000 km (default 50; invalid → 422). They return all
+conditional leads, sorted by unrounded Haversine distance then producer/consumer/rule
+IDs, without truncation. Distance is identified in the explanation as **geographic,
+not road**. Existing fields carry low confidence, sources, uncertainty and required
+checks; the agreed optional `evaluation` is null. No new shared model fields are added.
+Positive historical non-hazardous totals only identify researchable producers;
+unknown/hazardous totals do not. Exact NACE mappings identify potential receivers,
+not confirmed demand. Physical stream compatibility fails closed on unknown identity,
+hazard, grade or missing checks. All real-data leads remain `status: incomplete`;
+none authorizes an exchange. No economic ranking is inferred from distance.
+Fixture mode returns an explicitly marked empty list; missing/corrupt data returns 503.
 
 - Success: `{ "data": ..., "meta": { "request_id": "UUID", "fixture": false, "api_version": "v1" } }`. `X-Request-ID` matches the body. Error: `{ "error": { "code": "...", "message": "..." }, "meta": { ... } }`; errors never echo private costs/credentials. Preserve existing codes.
 - Canonical field names/IDs are English, case-stable and untranslated. Coordinates are WGS84 decimal degrees; `sector` is currently a label such as `Paper`, not a guaranteed NACE code. Profile material codes target six digits without spaces/asterisks; hazard is a separate field. Person 1 publishes taxonomy mappings; Person 2 translates display labels only.

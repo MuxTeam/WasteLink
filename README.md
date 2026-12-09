@@ -7,7 +7,7 @@ WasteLink explores potential industrial waste-to-resource exchanges using open d
 
 <img src="docs/assets/screenshots/0-1440x900.png" alt="WasteLink Industrial Map with explicitly synthetic fixtures" width="100%" />
 
-**Shared foundation:** working React/TypeScript/Vite/Tailwind UI, MapLibre map, light/dark themes, English/Turkish toggle, FastAPI, CSV/JSON storage and two-service Docker Compose. Existing screenshots document the earlier English shell; the current app also offers Turkish. Fixtures are synthetic. Matching, financial and environmental calculations are not yet implemented.
+**Shared foundation:** working React/TypeScript/Vite/Tailwind UI, MapLibre map, light/dark themes, English/Turkish toggle, FastAPI, CSV/JSON storage and two-service Docker Compose. Existing screenshots document the earlier English shell; the current app also offers Turkish. Fixtures are synthetic. Person 1's matching returns conditional research leads; Person 2 owns calculation/UI integration.
 
 ## Team Development — start here
 
@@ -44,8 +44,13 @@ For concurrent Compose use, run the local backend on port 8001 and inspect its `
 the existing Compose app continues using its own configured file.
 GET `/api/v1/facilities/{id}` and `/api/v1/facilities/{id}/profile` now serve live
 details/profiles. Profiles preserve hazard and reported aggregate tonnes; material
-codes and demand remain unknown. [Data evidence and limitations](docs/DATA_SOURCES.md).
-EEA ingestion and reviewed material rules remain open; no matching engine is claimed.
+identity and confirmed demand remain unknown. [Data evidence and limitations](docs/DATA_SOURCES.md).
+GET `/api/v1/opportunities?max_distance_km=50` now returns **620 low-confidence sector
+research leads**, using ten source-supported conditional rules and exact NACE mappings.
+Optional `facility_id` filters either role. Geographic distance is not road distance;
+all leads are incomplete, with `evaluation: null` and **zero approved exchanges**.
+Profile material hypotheses retain unknown hazard and null quantities. EEA acquisition
+is deferred for this national-PRTR MVP; no historical totals become current inventory.
 
 ```mermaid
 flowchart LR
@@ -66,7 +71,7 @@ Frontend, from `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `np
 
 ## Next work and responsibilities
 
-**Person 1:** finish EEA access, sector material/demand mappings and full compatibility-rule review; the national PRTR pilot importer and aggregate profiles now work. Matching remains Sprint 2.
+**Person 1:** obtain actual material/quality/availability and receiver acceptance evidence before approving exchanges; economic ranking needs evaluated scenarios. The import, sector hypotheses, conditional rules and geographic matching API work.
 
 **Person 2:** review the EN/TR UI, connect source files to facility views, and implement routing/economics/environmental features in the roadmap's assigned sprints. Resolve the competition's 3–5-member requirement and submission conditions.
 

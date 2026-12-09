@@ -4,32 +4,32 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 
 | ID | Owner | Priority | Target sprint | Status | Evidence / remaining acceptance |
 |---|---|---|---|---|---|
-| FR-001 | Person 1 | P0 | 1 | IN_PROGRESS | EEA outage; German national PRTR fallback is not EEA acceptance. See DATA_SOURCES.md. |
+| FR-001 | Person 1 | P0 | 1 | IN_PROGRESS | EEA deferred under user-authorized national PRTR MVP scope; no EEA acceptance claimed. |
 | FR-002 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | PRTR import: 1,157 historical aggregate transfer records; test_ingestion.py and prtr-pilot.json. Material-level transfers unavailable. |
 | FR-003 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-004 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Importer rejects malformed/schema/quantity/coordinate records; real audit: 12 invalid rows, 5 confidential excluded. Synthetic failure tests pass. |
 | FR-005 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Stable INSPIRE-based IDs; exact-row dedup and conflicting identity exclusion tested. 486 distinct pilot facilities. |
 | FR-006 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Finite earth bounds and pilot filter tested. Source ETRS89 used approximately for WGS84 display; precise transformation deferred. |
 | FR-007 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Validated source NACE xx.xx sector labels; no unsupported material inference. PRTR pilot manifest and import tests. |
-| FR-008 | Person 1 | P0 | 1 | IN_PROGRESS | Hazard categories preserved; material_code remains null because PRTR totals have no six-digit classification. Reviewed mapping pending. |
+| FR-008 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Candidate six-digit codes for ten conditional pathways; actual aggregate material codes remain null. material_rules.json; test_matching.py. |
 | FR-009 | Person 1 | P0 | 1 | IN_PROGRESS | Source URL, SHA256, CSV line and reporting year retained. Exact reporting_date unknown/null. Profile and provenance tests pass. |
 | FR-010 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
-| FR-011 | Person 1 | P0 | 1 | IN_PROGRESS | Live facility detail/profile endpoints with aggregate transfers and explicit missing stock/demand. test_ingestion.py; sector intelligence pending. |
-| FR-012 | Person 1 | P0 | 1 | IN_PROGRESS | Five technical pathway sources reviewed; sector-specific output mapping and complete rule review pending. candidate_rules.json. |
-| FR-013 | Person 1 | P0 | 1 | IN_PROGRESS | Demand remains explicitly unknown; sector requirement mapping awaits reviewed evidence. No demand fabricated. |
-| FR-014 | Person 1 | P0 | 1 | NOT_STARTED | No implementation or verification yet. |
+| FR-011 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Live profiles separate sourced historical aggregates from estimated sector material/requirement hypotheses with null quantities and unknown hazard. |
+| FR-012 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Ten technically source-supported pathways and exact NACE producer mappings; 80 pilot facilities mapped, others outside scope. No actual material inventory asserted. |
+| FR-013 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Receiver NACE mappings expose estimated requirements; demand/capacity unconfirmed, quantities null. Profile and matching tests. |
+| FR-014 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | 34 potential producers and 60 potential receivers at 50 geographic km; roles are low-confidence research hypotheses. matching-pilot.json. |
 | FR-015 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-016 | Person 2 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-017 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-018 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-019 | Person 1 | P0 | 1 | IN_PROGRESS | Live profile evidence preserves sourced vs fixture, period and aggregate limitations; Person 2 renders UI. API tests pass. |
 | FR-020 | Person 2 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
-| FR-021 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
-| FR-022 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
-| FR-023 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
-| FR-024 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
-| FR-025 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
-| FR-026 | Person 1 | P0 | 2 | NOT_STARTED | No implementation or verification yet. |
+| FR-021 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Ten conditional rules; physical gate requires exact material identity, non-hazard evidence and every quality/receiver check. All ten reference cases tested. |
+| FR-022 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Deterministic opportunities API: 620 sector research leads at 50 km, zero approved exchanges; stable IDs and incomplete status. matching-pilot.json. |
+| FR-023 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Finite 0-20,000 km geographic Haversine prefilter, inclusive unrounded boundary tested; never road-distance acceptance. |
+| FR-024 | Person 1 | P0 | 2 | IN_PROGRESS | Geographic ordering only; economic ranking intentionally awaits evaluated scenario inputs/results. No inferred profit or evaluation fabricated. |
+| FR-025 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Rule/material/sector reasons, sources, categorical low confidence, geographic distance and outstanding checks in existing Opportunity fields. Person 2 renders UI. |
+| FR-026 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | 821 hazardous transfers excluded as producer evidence; unknown/hazardous physical materials and incomplete checks always rejected. Conditional sector leads never authorize exchange. |
 | FR-027 | Person 1 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
 | FR-028 | Person 1 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
 | FR-029 | Person 1 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
@@ -69,7 +69,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 | FR-063 | Person 2 | P2 | 9 | NOT_STARTED | No implementation or verification yet. |
 | FR-064 | Person 1 | P2 | 9 | NOT_STARTED | No implementation or verification yet. |
 | FR-065 | Person 2 | P1 | 6 | NOT_STARTED | No implementation or verification yet. |
-| NFR-001 | Person 1 | P0 | 4 | NOT_STARTED | No implementation or verification yet. |
+| NFR-001 | Person 1 | P0 | 4 | IN_PROGRESS | 486-facility pilot engine measured locally; 1,000-facility target not claimed. matching-pilot.json records timing and scope. |
 | NFR-002 | Person 2 | P0 | 4 | NOT_STARTED | No implementation or verification yet. |
 | NFR-003 | Person 1 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-004 | Person 2 | P0 | 4 | NOT_STARTED | No implementation or verification yet. |
@@ -81,11 +81,11 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 | NFR-010 | Person 2 | P0 | 4 | NOT_STARTED | No implementation or verification yet. |
 | NFR-011 | Person 1 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-012 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
-| NFR-013 | Person 1 | P0 | 4 | NOT_STARTED | No implementation or verification yet. |
+| NFR-013 | Person 1 | P0 | 4 | IN_PROGRESS | Person 1 matching/intelligence line coverage measured above 85%; see PR checks. Person 2 calculation coverage remains separately owned. |
 | NFR-014 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-015 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-016 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-017 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
-| NFR-018 | Person 1 | P0 | 4 | IN_PROGRESS | Pinned PRTR download; deterministic immutable generation; repeated-import equality tested. |
+| NFR-018 | Person 1 | P0 | 4 | IN_PROGRESS | Pinned source and catalog checksum; reverse input-order equality and geographic boundary tests. Real pilot output recorded in matching-pilot.json. |
 | NFR-019 | Person 1 | P1 | 6 | IN_PROGRESS | Atomic generation publication; failed imports preserve previous generation; corrupt sidecars fail closed. Backup operations remain future work. |
 | NFR-020 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |

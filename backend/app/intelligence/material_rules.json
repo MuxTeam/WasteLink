@@ -1,0 +1,361 @@
+{
+  "status": "source_supported_conditional_pathways",
+  "reviewed_on": "2026-12-09",
+  "activation_policy": "Sector discovery only. Physical compatibility requires identified non-hazardous material and every rule guard verified; no automatic exchange authorization.",
+  "review_scope": "Technical desk review, not legal clearance, receiver acceptance or confirmed inventory/demand",
+  "rules": [
+    {
+      "id": "CAND-001",
+      "input": "Sorted non-hazardous iron/steel scrap",
+      "receiver": "Iron/steel remelting",
+      "source": "https://eur-lex.europa.eu/eli/reg/2011/333/oj",
+      "locator": "Annex I; iron/steel scrap criteria",
+      "guards": [
+        "Grade and contaminants measured",
+        "Qualified acceptance and conformity documentation",
+        "No hazardous or unidentified stream"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "333/2011 Annex I sections 1-3: sorted ferrous input, contamination control and treatment; oily turnings excluded by this MVP.",
+        "activation": "research_leads_only_until_all_guards_verified",
+        "checked_source": "https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2011:094:0002:0011:EN:PDF"
+      },
+      "material_key": "ferrous_filings",
+      "material_code": "120101",
+      "producer_nace": [
+        "24.10",
+        "24.20",
+        "24.31",
+        "24.32",
+        "24.34",
+        "24.51",
+        "24.52",
+        "25.50",
+        "25.62"
+      ],
+      "receiver_nace": [
+        "24.10",
+        "24.51",
+        "24.52"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "de_oiled_and_dry",
+        "grade_and_contaminants_accepted",
+        "receiver_process_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-002",
+      "input": "Segregated non-hazardous aluminium scrap",
+      "receiver": "Aluminium remelting",
+      "source": "https://eur-lex.europa.eu/eli/reg/2011/333/oj",
+      "locator": "Annex II; aluminium scrap criteria",
+      "guards": [
+        "Alloy/contamination compatibility",
+        "Processing completed",
+        "Receiver specifications and applicable legal review"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "333/2011 Annex II sections 1-3: aluminium grading and treatment; broad non-ferrous code alone does not identify aluminium.",
+        "activation": "research_leads_only_until_all_guards_verified",
+        "checked_source": "https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2011:094:0002:0011:EN:PDF"
+      },
+      "material_key": "aluminium_filings",
+      "material_code": "120103",
+      "producer_nace": [
+        "24.42",
+        "24.53",
+        "25.62"
+      ],
+      "receiver_nace": [
+        "24.42",
+        "24.53"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "aluminium_alloy_segregated",
+        "de_oiled_and_dry",
+        "receiver_alloy_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-003",
+      "input": "Sorted non-hazardous copper scrap",
+      "receiver": "Copper recovery",
+      "source": "https://eur-lex.europa.eu/eli/reg/2013/715/oj",
+      "locator": "Annex I; copper scrap criteria",
+      "guards": [
+        "Metal composition and contaminants measured",
+        "Conformity and management requirements reviewed"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "715/2013 Annex I: copper-specific grading, foreign material limits, hazardous-property exclusion and treatment; copper identity must be established separately.",
+        "activation": "research_leads_only_until_all_guards_verified",
+        "supporting_source": "https://www.iea.org/policies/24754-eu-copper-scrap-criteria"
+      },
+      "material_key": "copper_filings",
+      "material_code": "120103",
+      "producer_nace": [
+        "24.44",
+        "25.62"
+      ],
+      "receiver_nace": [
+        "24.44"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "copper_composition_verified",
+        "contaminants_and_oils_accepted",
+        "receiver_process_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-004",
+      "input": "Recovered container glass",
+      "receiver": "Compatible glass remelting",
+      "source": "https://eur-lex.europa.eu/eli/reg/2012/1179/oj",
+      "locator": "Annex I sections 1–3",
+      "guards": [
+        "Customer specification",
+        "Separate sorted clean cullet",
+        "No hazardous, healthcare or mixed municipal stream"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "1179/2012 Annex I sections 1-3: recoverable container glass and prepared cullet for remelting; hazardous input excluded.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "container_glass",
+      "material_code": "101112",
+      "producer_nace": [
+        "23.13"
+      ],
+      "receiver_nace": [
+        "23.13"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "container_glass_sorted",
+        "cullet_contaminants_accepted",
+        "receiver_furnace_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-005",
+      "input": "Recoverable flat glass",
+      "receiver": "Compatible glass remelting",
+      "source": "https://eur-lex.europa.eu/eli/reg/2012/1179/oj",
+      "locator": "Annex I section 2.1; glass input categories",
+      "guards": [
+        "Composition compatible with receiver furnace",
+        "Coatings/laminates and non-glass contamination assessed",
+        "No general flat-to-container substitution assumption"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "1179/2012 Annex I section 2.1 allows recoverable flat glass; do not assume compatibility with container-glass furnaces.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "flat_glass",
+      "material_code": "101112",
+      "producer_nace": [
+        "23.11"
+      ],
+      "receiver_nace": [
+        "23.11"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "flat_glass_composition_verified",
+        "coatings_and_laminates_removed",
+        "receiver_furnace_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-006",
+      "input": "Clean sorted wood offcuts",
+      "receiver": "Particleboard feedstock preparation",
+      "source": "https://circulareconomy.europa.eu/platform/sites/default/files/2024-01/JRC135470_01_1.pdf",
+      "locator": "Section 3.1.2 Wood",
+      "guards": [
+        "Preservatives/coatings and contaminants excluded or characterized",
+        "Particle size, moisture and receiver requirements validated"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "JRC135470 section 3.1.2: clean wood/by-products may enter particleboard after impurity removal; contaminated wood is not included.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "clean_wood",
+      "material_code": "030105",
+      "producer_nace": [
+        "16.10",
+        "16.21",
+        "16.23",
+        "31.01",
+        "31.02",
+        "31.09"
+      ],
+      "receiver_nace": [
+        "16.21"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "preservatives_and_coatings_excluded",
+        "size_moisture_and_impurities_accepted",
+        "receiver_process_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-007",
+      "input": "Sorted paper and board production residues",
+      "receiver": "Suitable paper/board mill",
+      "source": "https://www.cepi.org/paper-for-recycling-quality-control-guidelines/",
+      "locator": "Quality controls and grade-specific buyer requirements",
+      "guards": [
+        "Grade agreed with mill",
+        "Moisture and unwanted material measured",
+        "No blanket food-contact suitability"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "CEPI quality controls: grade-specific acceptance and buyer agreements. Only recoverable paper fractions; sorting rejects are not assumed usable.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "recyclable_paper",
+      "material_code": "030308",
+      "producer_nace": [
+        "17.12"
+      ],
+      "receiver_nace": [
+        "17.12"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "recoverable_paper_grade_verified",
+        "moisture_and_prohibited_materials_accepted",
+        "receiver_grade_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-008",
+      "input": "Source-separated mono-PE flexible residues",
+      "receiver": "PE mechanical recycling",
+      "source": "https://guidelines.ceflex.eu/guidelines/recyclability/",
+      "locator": "Mechanical recycling workflow; PE/PP scope",
+      "guards": [
+        "Polymer identity, additives and contamination characterized",
+        "Sorting/washing/drying and extrusion requirements",
+        "No hazardous product contamination"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "CEFLEX mechanical PE/PP flexible-packaging recycling: sorting, washing, drying and extrusion; PE acceptance is process-specific.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "pe_flexible",
+      "material_code": "150102",
+      "producer_nace": [
+        "22.22"
+      ],
+      "receiver_nace": [
+        "38.32"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "pe_flexible_identity_verified",
+        "pe_specific_additives_and_contamination_accepted",
+        "receiver_pe_line_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-009",
+      "input": "Source-separated mono-PP flexible residues",
+      "receiver": "PP mechanical recycling",
+      "source": "https://guidelines.ceflex.eu/guidelines/design-choices/",
+      "locator": "Material choice; mono-PP structures",
+      "guards": [
+        "Polymer purity and barrier/adhesive content reviewed",
+        "Receiver-specific quality acceptance",
+        "Do not transfer packaging criteria to unrelated industrial resins"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "CEFLEX Design Choices prefers mono-PP structures; PP is not interchangeable with PE and requires separate acceptance.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "pp_flexible",
+      "material_code": "150102",
+      "producer_nace": [
+        "22.22"
+      ],
+      "receiver_nace": [
+        "38.32"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "pp_flexible_identity_verified",
+        "pp_specific_additives_and_contamination_accepted",
+        "receiver_pp_line_and_permits_verified"
+      ]
+    },
+    {
+      "id": "CAND-010",
+      "input": "Sorted mixed polyolefin flexible residues",
+      "receiver": "Compatible mixed-polyolefin recycling",
+      "source": "https://guidelines.ceflex.eu/guidelines/updates/",
+      "locator": "Separate PE, PP and PO guidance tables",
+      "guards": [
+        "Use PO-specific current criteria",
+        "No automatic mono-polymer equivalence",
+        "Product quality and contamination review before use"
+      ],
+      "status": "conditional_pathway",
+      "review": {
+        "date": "2026-12-09",
+        "status": "technical_desk_reviewed",
+        "finding": "CEFLEX Updates August 2023 separates PE, PP and mixed-PO guidance; mixed feedstock needs PO-specific review, not mono-polymer equivalence.",
+        "activation": "research_leads_only_until_all_guards_verified"
+      },
+      "material_key": "mixed_po_flexible",
+      "material_code": "150102",
+      "producer_nace": [
+        "22.22"
+      ],
+      "receiver_nace": [
+        "38.32"
+      ],
+      "required_checks": [
+        "identity_and_non_hazard_verified",
+        "mixed_po_composition_verified",
+        "po_specific_additives_and_contamination_accepted",
+        "receiver_mixed_po_line_and_permits_verified"
+      ]
+    }
+  ],
+  "nace_source": "https://ec.europa.eu/eurostat/documents/3859598/5902521/KS-RA-07-015-EN.PDF",
+  "classification_source": "https://eur-lex.europa.eu/eli/dec/2000/532/2023-12-06/eng",
+  "unmapped_policy": "Exact NACE Rev.2 classes only. Unmapped sectors and generic waste handlers have no assumed material outputs or demand."
+}
