@@ -1,10 +1,12 @@
 """Deterministic sector research leads and a separate fail-closed physical material gate."""
 
+import hashlib
+import json
 from decimal import Decimal
 from math import asin, cos, isfinite, radians, sin, sqrt
 from typing import Literal
 
-from pydantic import BaseModel, Field, StrictBool
+from pydantic import BaseModel, Field, StrictBool, field_serializer
 
 from app.intelligence.materials import (
     MaterialCatalog,
@@ -47,6 +49,20 @@ def geographic_distance_km(origin: Facility, destination: Facility) -> float:
 class CandidateOpportunity(Opportunity):
     # Already agreed optional field; never synthesize economics/environmental outputs.
     evaluation: None = None
+    id: str
+    confidence: Literal["low"] = "low"
+    material_key: str
+    material_code: str = Field(pattern=r"^[0-9]{6}$")
+    geographic_distance_km: Decimal = Field(ge=0, allow_inf_nan=False)
+
+    @field_serializer("geographic_distance_km")
+    def serialize_distance(self, value: Decimal) -> str:
+        return format(value, "f")
+
+
+def opportunity_id(producer_id: str, consumer_id: str, rule_id: str) -> str:
+    identity = json.dumps([producer_id, consumer_id, rule_id], separators=(",", ":"))
+    return "opp-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
 
 
 class UnknownFacilityError(LookupError):
@@ -59,6 +75,8 @@ def discover(
     catalog: MaterialCatalog,
     max_distance_km: float = 50,
     facility_id: str | None = None,
+    material_key: str | None = None,
+    material_code: str | None = None,
 ) -> list[CandidateOpportunity]:
     """Return conditional sector leads, not approved stream matches or current offers.
 
@@ -93,6 +111,10 @@ def discover(
     for rule in sorted(catalog.rules, key=lambda r: r.id):
         if rule.status != "conditional_pathway":
             continue
+        if material_key is not None and rule.material_key != material_key:
+            continue
+        if material_code is not None and rule.material_code != material_code:
+            continue
         for producer in producers[rule.id]:
             for receiver in receivers[rule.id]:
                 if producer.id == receiver.id:
@@ -103,6 +125,10 @@ def discover(
                 if distance > max_distance_km:
                     continue
                 candidate = CandidateOpportunity(
+                    id=opportunity_id(producer.id, receiver.id, rule.id),
+                    material_key=rule.material_key,
+                    material_code=rule.material_code,
+                    geographic_distance_km=Decimal(str(distance)),
                     producer_id=producer.id,
                     consumer_id=receiver.id,
                     rule_id=rule.id,

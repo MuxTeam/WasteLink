@@ -48,6 +48,12 @@ capacity, material identity/quality, permits, available stock and confirmed dema
 business review. Financial ranking awaits actual scenario inputs/results from Person 2.
 EEA acquisition is deferred under the user's national-PRTR MVP scope decision.
 
+Integration readiness: `scripts/verify_pilot.py` audits all 486 facility/detail/profile
+responses and 620 stable opportunity IDs over HTTP, with material/facility/distance
+filters and confidence/evidence checks. `scripts/import_prtr.ps1 -Compose` selects
+the real pilot in the existing app without editing shared deployment files. See the
+API contract's concise Person 2 examples and remaining UI/router integration tasks.
+
 | Existing paths | Boundary |
 |---|---|
 | `backend/app/ingestion/`, `backend/app/intelligence/`, `backend/app/matching/` | Your import, material catalog, profiles and matching implementations |

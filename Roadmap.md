@@ -388,12 +388,14 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 #### Sprint 3 — Frontend & Integration (10–11 Aralık)
 
+**Kişi 1 entegrasyon hazırlığı (9 Aralık):** Yerel HTTP ve Docker üzerinden 486 detay/profil, 1.157 tarihsel transfer ve 620 benzersiz aday doğrulandı. Kararlı aday kimlikleri, düşük güven alanı ve birlikte çalışan malzeme/tesis/coğrafi mesafe filtreleri hazır. Taze indirme aynı veri dosyalarını ve kimlikleri üretir. `scripts/import_prtr.ps1 -Compose` gerçek pilotu ortak config değiştirmeden başlatır; `scripts/verify_pilot.py` tam HTTP kontrolünü tekrarlar. Kişi 1 API devrine hazır; Kişi 2 canlı profil/aday adaptörleri, arayüz bağlantıları ve rota/senaryo router kayıtlarını tamamlamalıdır. Ekonomik sıralama/gerçek malzeme kabulü tamamlanmış sayılmaz.
+
 - [ ] **Kişi 2:** Profesyonel İngilizce dashboard ve tesis haritası.
 - [ ] **Kişi 2:** Tesis arama, sektör filtresi ve detay ekranı; Kişi 1 ilgili veri API’lerini sağlar.
 - [ ] **Kişi 2:** Eşleşme listesi, gerekçe ve veri kaynağı gösterimi; Kişi 1 ilgili eşleşme API’lerini sağlar.
 - [ ] **Kişi 2:** Ekonomik/çevresel senaryo simülatörü.
 - [ ] **Kişi 2 (Kişi 1 API desteği):** Frontend-backend entegrasyonu.
-- [ ] **Kişi 1:** Gerçek veri üzerinde aday sonuçlarını iyileştir, veri ve algoritma kanıtlarını hazırla; entegrasyon hatalarını gider.
+- [x] **Kişi 1:** Gerçek veri üzerinde aday sonuçlarını iyileştir, veri ve algoritma kanıtlarını hazırla; entegrasyon hatalarını gider.
 
 **Çıkış kriteri:** Baştan sona çalışan İngilizce kullanıcı senaryosu.
 

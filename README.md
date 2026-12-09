@@ -23,6 +23,11 @@ docker compose up -d --build --wait
 
 Open **http://localhost:5173**; API docs: **http://localhost:8000/docs**. No database or paid API is needed. Compose mounts `data/processed/` read-only into the backend. The committed `facilities.json` is an honest empty list; fixture preview remains separate.
 
+For the reproducible **real pilot**, run `./scripts/import_prtr.ps1 -Compose` instead
+(uv and Docker required). It selects the imported generation with an ignored Compose
+override and preserves shared config/`.env`. Use this command again for pilot restarts.
+Verify with `uv run --project backend python scripts/verify_pilot.py`.
+
 For live development (Node 22.14+, Python 3.12 and uv):
 
 ```powershell
@@ -49,6 +54,9 @@ GET `/api/v1/opportunities?max_distance_km=50` now returns **620 low-confidence 
 research leads**, using ten source-supported conditional rules and exact NACE mappings.
 Optional `facility_id` filters either role. Geographic distance is not road distance;
 all leads are incomplete, with `evaluation: null` and **zero approved exchanges**.
+Candidates now include stable `id`, typed low `confidence`, material identity fields
+and decimal-string `geographic_distance_km`. `material_key`/`material_code` filters
+combine with facility/radius filters. [Person 2 usage examples](docs/API_CONTRACT.md#person-2-integration--current-handoff).
 Profile material hypotheses retain unknown hazard and null quantities. EEA acquisition
 is deferred for this national-PRTR MVP; no historical totals become current inventory.
 

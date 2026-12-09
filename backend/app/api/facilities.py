@@ -63,6 +63,8 @@ def opportunities(
     request: Request,
     facility_id: str | None = Query(default=None, min_length=1, max_length=128),
     max_distance_km: float = Query(default=50, ge=0, le=20000, allow_inf_nan=False),
+    material_key: str | None = Query(default=None, pattern=r"^[a-z][a-z0-9_]{0,63}$"),
+    material_code: str | None = Query(default=None, pattern=r"^[0-9]{6}$"),
 ):
     try:
         if settings.fixture_mode:
@@ -72,7 +74,15 @@ def opportunities(
             records = load_facilities()
             transfers, _ = load_transfer_records()
         return Envelope(
-            data=discover(records, transfers, load_catalog(), max_distance_km, facility_id),
+            data=discover(
+                records,
+                transfers,
+                load_catalog(),
+                max_distance_km,
+                facility_id,
+                material_key,
+                material_code,
+            ),
             meta=meta(request),
         )
     except UnknownFacilityError as exc:
