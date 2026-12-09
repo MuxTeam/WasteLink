@@ -6,6 +6,10 @@ test("keyboard bypass, named dialog, Escape and focus restoration", async ({
 }, testInfo) => {
   await page.goto("/");
   await expect(page.locator(".facility-marker")).toHaveCount(486);
+  expect(
+    (await page.locator(".map-container").boundingBox())!.height,
+  ).toBeLessThan(900);
+  await expect(page.locator(".facility-marker.selected")).toBeInViewport();
   const readyMs = await page.evaluate(() => performance.now());
   await page.keyboard.press("Tab");
   await expect(

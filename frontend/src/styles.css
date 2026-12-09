@@ -552,6 +552,9 @@ textarea::placeholder {
 }
 .facility-list {
   margin: 0 -16px;
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .facility-row {
   display: flex;
