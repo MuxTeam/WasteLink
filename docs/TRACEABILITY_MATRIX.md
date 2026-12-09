@@ -8,13 +8,13 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 | FR-002 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | PRTR import: 1,157 historical aggregate transfer records; test_ingestion.py and prtr-pilot.json. Material-level transfers unavailable. |
 | FR-003 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
 | FR-004 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Importer rejects malformed/schema/quantity/coordinate records; real audit: 12 invalid rows, 5 confidential excluded. Synthetic failure tests pass. |
-| FR-005 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Stable INSPIRE-based IDs; exact-row dedup and conflicting identity exclusion tested. 486 distinct pilot facilities. |
+| FR-005 | Person 1 | P0 | 1 | VERIFIED | Pilot scope: 486 unique stable INSPIRE-derived IDs; fresh pinned download reproduces byte-identical generation. Dedup/conflict tests pass; integration-readiness.json. |
 | FR-006 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Finite earth bounds and pilot filter tested. Source ETRS89 used approximately for WGS84 display; precise transformation deferred. |
 | FR-007 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Validated source NACE xx.xx sector labels; no unsupported material inference. PRTR pilot manifest and import tests. |
 | FR-008 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Candidate six-digit codes for ten conditional pathways; actual aggregate material codes remain null. material_rules.json; test_matching.py. |
 | FR-009 | Person 1 | P0 | 1 | IN_PROGRESS | Source URL, SHA256, CSV line and reporting year retained. Exact reporting_date unknown/null. Profile and provenance tests pass. |
 | FR-010 | Person 1 | P1 | 5 | NOT_STARTED | No implementation or verification yet. |
-| FR-011 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Live profiles separate sourced historical aggregates from estimated sector material/requirement hypotheses with null quantities and unknown hazard. |
+| FR-011 | Person 1 | P0 | 1 | VERIFIED | MVP profile API: all 486 detail/profile pairs verified via local and Docker HTTP. Historical aggregates and estimated/null-quantity material hypotheses remain distinct; no stock/demand claim. |
 | FR-012 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Ten technically source-supported pathways and exact NACE producer mappings; 80 pilot facilities mapped, others outside scope. No actual material inventory asserted. |
 | FR-013 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | Receiver NACE mappings expose estimated requirements; demand/capacity unconfirmed, quantities null. Profile and matching tests. |
 | FR-014 | Person 1 | P0 | 1 | IMPLEMENTED_UNVERIFIED | 34 potential producers and 60 potential receivers at 50 geographic km; roles are low-confidence research hypotheses. matching-pilot.json. |
@@ -25,10 +25,10 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 | FR-019 | Person 1 | P0 | 1 | IN_PROGRESS | Live profile evidence preserves sourced vs fixture, period and aggregate limitations; Person 2 renders UI. API tests pass. |
 | FR-020 | Person 2 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
 | FR-021 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Ten conditional rules; physical gate requires exact material identity, non-hazard evidence and every quality/receiver check. All ten reference cases tested. |
-| FR-022 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Deterministic opportunities API: 620 sector research leads at 50 km, zero approved exchanges; stable IDs and incomplete status. matching-pilot.json. |
-| FR-023 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Finite 0-20,000 km geographic Haversine prefilter, inclusive unrounded boundary tested; never road-distance acceptance. |
+| FR-022 | Person 1 | P0 | 2 | VERIFIED | Research-lead scope: 620 deterministic unique opportunity IDs over real pilot, all incomplete/low confidence; zero approved exchanges. Local/Docker HTTP evidence. |
+| FR-023 | Person 1 | P0 | 2 | VERIFIED | Geographic prefilter scope: radii 0/5/25/50 km and exact boundary tests; material/facility combinations pass. Road distance remains Person 2 integration work. |
 | FR-024 | Person 1 | P0 | 2 | IN_PROGRESS | Geographic ordering only; economic ranking intentionally awaits evaluated scenario inputs/results. No inferred profit or evaluation fabricated. |
-| FR-025 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | Rule/material/sector reasons, sources, categorical low confidence, geographic distance and outstanding checks in existing Opportunity fields. Person 2 renders UI. |
+| FR-025 | Person 1 | P0 | 2 | VERIFIED | All 620 API candidates include typed confidence, explanation, evidence and limitations. Current Person 2 Opportunity interface compatibility checked; UI rendering remains Person 2. |
 | FR-026 | Person 1 | P0 | 2 | IMPLEMENTED_UNVERIFIED | 821 hazardous transfers excluded as producer evidence; unknown/hazardous physical materials and incomplete checks always rejected. Conditional sector leads never authorize exchange. |
 | FR-027 | Person 1 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
 | FR-028 | Person 1 | P1 | 7 | NOT_STARTED | No implementation or verification yet. |
@@ -86,6 +86,6 @@ Statuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. N
 | NFR-015 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-016 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
 | NFR-017 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |
-| NFR-018 | Person 1 | P0 | 4 | IN_PROGRESS | Pinned source and catalog checksum; reverse input-order equality and geographic boundary tests. Real pilot output recorded in matching-pilot.json. |
+| NFR-018 | Person 1 | P0 | 4 | VERIFIED | Fresh source checksum matches pin; all three generation files byte-identical; 486 facility/620 opportunity IDs and payloads repeat. Local and Docker HTTP audits agree. |
 | NFR-019 | Person 1 | P1 | 6 | IN_PROGRESS | Atomic generation publication; failed imports preserve previous generation; corrupt sidecars fail closed. Backup operations remain future work. |
 | NFR-020 | Person 2 | P0 | 4 | IN_PROGRESS | Foundation only; see completion report. Full requirement acceptance remains in target sprint. |

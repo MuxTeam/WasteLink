@@ -1,5 +1,7 @@
 """Synthetic reference cases; no verified real-world waste exchange is asserted."""
 
+from decimal import Decimal
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -179,8 +181,74 @@ def test_opportunity_api_live_shape_and_corrupt_evidence(monkeypatch):
     candidate = response.json()["data"][0]
     assert candidate["status"] == "incomplete" and candidate["evaluation"] is None
     assert candidate["producer_id"] == "producer" and candidate["consumer_id"] == "receiver"
+    assert candidate["id"].startswith("opp-") and candidate["confidence"] == "low"
+    assert candidate["material_key"] == "ferrous_filings"
+    assert candidate["material_code"] == "120101"
+    assert Decimal(candidate["geographic_distance_km"]) == 0
     assert any("Co-located" in note for note in candidate["limitations"])
     monkeypatch.setattr(facility_api, "load_transfer_records", lambda: ([{"invalid": True}], {}))
     response = client.get("/api/v1/opportunities")
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "DATA_UNAVAILABLE"
+
+
+def test_material_filters_combine_with_facility_and_distance(monkeypatch):
+    from app.api import facilities as facility_api
+
+    producer = facility("producer", "25.62")  # Can produce different metal hypotheses.
+    receiver = facility("receiver", "24.42", lon=6.9)
+    copper = facility("copper", "24.44", lon=7.0)
+    rows = [transfer()]
+    monkeypatch.setattr(settings, "fixture_mode", False)
+    monkeypatch.setattr(facility_api, "load_facilities", lambda: [producer, receiver, copper])
+    monkeypatch.setattr(facility_api, "load_transfer_records", lambda: (rows, {}))
+    client = TestClient(app)
+    url = "/api/v1/opportunities"
+    all_results = client.get(url).json()["data"]
+    assert len(all_results) == 2
+    assert len({r["id"] for r in all_results}) == 2
+    by_code = client.get(url, params={"material_code": "120103"}).json()["data"]
+    assert by_code == all_results  # A waste code alone does not distinguish aluminium/copper.
+    selected = client.get(
+        url,
+        params={
+            "material_key": "aluminium_filings",
+            "material_code": "120103",
+            "facility_id": "receiver",
+        },
+    )
+    assert selected.status_code == 200 and len(selected.json()["data"]) == 1
+    assert selected.json()["data"][0]["id"] == all_results[0]["id"]
+    assert (
+        client.get(
+            url, params={"material_key": "aluminium_filings", "material_code": "120101"}
+        ).json()["data"]
+        == []
+    )
+    assert client.get(url, params={"material_key": "unknown_material"}).json()["data"] == []
+    assert client.get(url, params={"material_code": "999999"}).json()["data"] == []
+    assert (
+        client.get(
+            url, params={"material_key": "aluminium_filings", "facility_id": "copper"}
+        ).json()["data"]
+        == []
+    )
+    assert client.get(url, params={"max_distance_km": "0"}).json()["data"] == []
+    for params in (
+        {"material_code": "1201"},
+        {"material_code": "12 01 03"},
+        {"material_key": "Aluminium"},
+        {"material_key": ""},
+    ):
+        assert client.get(url, params=params).status_code == 422
+    reversed_results = discover([copper, receiver, producer], rows, CATALOG, 200)
+    assert {r.id for r in reversed_results} == {r["id"] for r in all_results}
+
+
+def test_opportunity_identity_is_directional_and_independent_of_coordinates():
+    from app.matching.engine import opportunity_id
+
+    first = opportunity_id("a", "b", "CAND-001")
+    assert first == opportunity_id("a", "b", "CAND-001")
+    assert first != opportunity_id("b", "a", "CAND-001")
+    assert first != opportunity_id("a", "b", "CAND-002")

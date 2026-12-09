@@ -349,6 +349,40 @@
               "default": 50,
               "title": "Max Distance Km"
             }
+          },
+          {
+            "name": "material_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Material Key"
+            }
+          },
+          {
+            "name": "material_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Material Code"
+            }
           }
         ],
         "responses": {
@@ -438,6 +472,29 @@
           "evaluation": {
             "type": "null",
             "title": "Evaluation"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "confidence": {
+            "type": "string",
+            "const": "low",
+            "title": "Confidence",
+            "default": "low"
+          },
+          "material_key": {
+            "type": "string",
+            "title": "Material Key"
+          },
+          "material_code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "title": "Material Code"
+          },
+          "geographic_distance_km": {
+            "type": "string",
+            "title": "Geographic Distance Km"
           }
         },
         "type": "object",
@@ -445,7 +502,11 @@
           "producer_id",
           "consumer_id",
           "rule_id",
-          "explanation"
+          "explanation",
+          "id",
+          "material_key",
+          "material_code",
+          "geographic_distance_km"
         ],
         "title": "CandidateOpportunity"
       },

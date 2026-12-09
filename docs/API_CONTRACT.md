@@ -48,6 +48,49 @@ hazard, grade or missing checks. All real-data leads remain `status: incomplete`
 none authorizes an exchange. No economic ranking is inferred from distance.
 Fixture mode returns an explicitly marked empty list; missing/corrupt data returns 503.
 
+Integration fields (additive; existing Person 2 interfaces remain compatible): every
+opportunity now supplies `id`, `confidence: "low"`, `material_key`, `material_code`
+and `geographic_distance_km` (nonnegative decimal **string**, not road distance).
+ID = `opp-` + first 24 lowercase SHA256 hex characters of compact UTF-8 JSON
+`[producer_id,consumer_id,rule_id]`; independent of radius, order, coordinates and filters.
+Facility IDs remain the existing INSPIRE-derived `de-prtr-` IDs. Treat server IDs as
+opaque keys. Rule IDs identify the conditional pathway; no opportunity ID is an approval.
+Optional `material_key` (canonical lowercase snake case) and `material_code` (six
+digits) apply together with facility/radius filters using AND. Well-formed unknown
+materials return `[]`; invalid formats return 422. Aluminium/copper share code 120103:
+use their distinct material keys to select one. Unfiltered default remains 620 leads.
+
+## Person 2 integration — current handoff
+
+From the root, `./scripts/import_prtr.ps1 -Compose` imports the pinned source and starts
+the **existing** Compose app using a generated, ignored data-path override. It requires
+uv and Docker; no shared Compose or `.env` edit. Restart with the same command/override
+to retain the pilot selection. Local alternative: run the script without `-Compose`,
+then `cd backend` and `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`
+in the same terminal; run the existing Vite frontend in another. Stop the Compose
+backend first if reusing port 8000. Source mode must be selected in the UI.
+
+```javascript
+const facilities = await (await fetch('/api/v1/facilities')).json();
+const id = facilities.data[0].id;
+const profile = await (await fetch(`/api/v1/facilities/${encodeURIComponent(id)}/profile`)).json();
+const query = new URLSearchParams({max_distance_km: '50', material_key: 'aluminium_filings'});
+const candidates = await (await fetch(`/api/v1/opportunities?${query}`)).json();
+// Add facility_id to query for either producer or receiver; use candidate.id as the row key.
+```
+
+Check `response.ok` and the error envelope before using `data`; examples omit error UI.
+Run `uv run --project backend python scripts/verify_pilot.py` for the full HTTP pilot
+check (486 detail/profile responses, 620 IDs, filters and safety labels). Current
+Person 2 `getFacilities()` works through the proxy; its Opportunity interface accepts
+the response with `evaluation: null`. Profile/opportunity fetch adapters and rendering
+are **still Person 2 tasks**: current source-mode profile uses placeholders and the map
+connection uses the fixture only. Render estimated evidence and low confidence; never
+feed historical quantities into simulation as available stock. Road/scenario routers
+also remain unregistered in the current main app; their registration is Person 2/shared
+integration work, not part of Person 1 API readiness. Shared JSON schemas below retain
+the legacy fixture shape while describing the additive opportunity properties.
+
 - Success: `{ "data": ..., "meta": { "request_id": "UUID", "fixture": false, "api_version": "v1" } }`. `X-Request-ID` matches the body. Error: `{ "error": { "code": "...", "message": "..." }, "meta": { ... } }`; errors never echo private costs/credentials. Preserve existing codes.
 - Canonical field names/IDs are English, case-stable and untranslated. Coordinates are WGS84 decimal degrees; `sector` is currently a label such as `Paper`, not a guaranteed NACE code. Profile material codes target six digits without spaces/asterisks; hazard is a separate field. Person 1 publishes taxonomy mappings; Person 2 translates display labels only.
 - Requests accept JSON numbers (existing Decimal fields also accept decimal strings). Serialize calculated Decimal values as decimal **strings**, never localized money text. Null is unknown; zero is an explicit known value. No implicit currency conversion. Distances are km, durations seconds, quantities tonnes, emissions kg CO₂e. Scenario quantity is per the explicitly stated analysis period, not automatically per month.
@@ -96,7 +139,7 @@ The following JSON Schema definitions make fixture shapes explicit. Validate an 
     "RouteRequest": {"type": "object", "required": ["origin", "destination"], "properties": {"origin": {"$ref": "#/$defs/Facility"}, "destination": {"$ref": "#/$defs/Facility"}}},
     "AnalysisResult": {"type": "object", "properties": {"status": {"type": "string", "default": "not_implemented"}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/Evidence"}}, "limitations": {"type": "array", "items": {"type": "string"}}}},
     "RouteResult": {"allOf": [{"$ref": "#/$defs/AnalysisResult"}, {"type": "object", "properties": {"distance_km": {"$ref": "#/$defs/NonNegativeDecimalOrNull"}, "duration_seconds": {"$ref": "#/$defs/NonNegativeDecimalOrNull"}}}]},
-    "Opportunity": {"allOf": [{"$ref": "#/$defs/AnalysisResult"}, {"type": "object", "required": ["producer_id", "consumer_id", "rule_id", "explanation"], "properties": {"producer_id": {"type": "string"}, "consumer_id": {"type": "string"}, "rule_id": {"type": "string"}, "explanation": {"type": "string"}, "evaluation": {"anyOf": [{"$ref": "#/$defs/EvaluationResult"}, {"type": "null"}]}}}]},
+    "Opportunity": {"allOf":[{"$ref":"#/$defs/AnalysisResult"},{"type":"object","required":["producer_id","consumer_id","rule_id","explanation"],"properties":{"producer_id":{"type":"string"},"consumer_id":{"type":"string"},"rule_id":{"type":"string"},"explanation":{"type":"string"},"evaluation":{"anyOf":[{"$ref":"#/$defs/EvaluationResult"},{"type":"null"}]},"id":{"type":"string","pattern":"^opp-[0-9a-f]{24}$"},"confidence":{"const":"low"},"material_key":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,63}$"},"material_code":{"type":"string","pattern":"^[0-9]{6}$"},"geographic_distance_km":{"type":"string","pattern":"^[0-9]+(?:\\.[0-9]+)?$"}}}]},
     "EvaluationParameters": {
       "type": "object",
       "required": ["period", "disposal_per_tonne", "virgin_material_per_tonne", "processing_per_tonne", "transport_per_tonne_km", "transfer_per_tonne", "extra_cost", "processing_yield", "substitution_ratio", "transport_payer", "processing_payer", "baseline_transport_km", "emission_factor_kg_co2e_per_tonne_km", "evidence"],

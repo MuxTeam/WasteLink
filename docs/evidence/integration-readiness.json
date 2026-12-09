@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-09",
+  "baseline": "178f767",
+  "source_sha256": "816964983178a98ad6d67d9bfdd8c0801996d8a653a8184fcc3eaf8ef9d6d37d",
+  "http_local_and_docker": {
+    "facilities_and_profiles": 486,
+    "historical_transfers": 1157,
+    "opportunities": 620,
+    "unique_opportunity_ids": 620,
+    "by_material": {
+      "aluminium_filings": 99,
+      "ferrous_filings": 497,
+      "recyclable_paper": 24
+    },
+    "filters": "all observed materials/facilities/sectors; radii 0/5/25/50 km",
+    "confidence": "low",
+    "approved_exchanges": 0
+  },
+  "fresh_import": "byte-identical facilities/transfers/manifest",
+  "client_compatibility": "Existing getFacilities() returns 486 through frontend proxy; enriched response assignable to current Person 2 Opportunity interface",
+  "tests": 58,
+  "person_1_api_ready": true,
+  "remaining_integration": [
+    "Person 2 live profile/opportunity fetch adapters and UI/map connections",
+    "Person 2/shared route and calculation router registration",
+    "Evaluated road/economic scenarios; confirmed material/supply/demand/permits"
+  ],
+  "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed"
+}
