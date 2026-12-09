@@ -23,9 +23,22 @@ Confidential rows are excluded. Aggregate transfers retain hazard, treatment, to
 and source line; **material codes, saleable supply and buyer demand remain unknown**.
 No totals are converted into specific material availability or automated matches.
 
-The ten candidate pathways remain inactive: five technical sources are desk-reviewed;
-the five metal/glass entries still require full current legal text review. Ten validated
-compatibility rules and sector material/demand mappings are **not yet complete**.
+**9 December update:** the [canonical ten-pathway catalog](../backend/app/intelligence/material_rules.json)
+now includes exact NACE producer/receiver mappings, candidate waste codes and executable
+mandatory checks. It is packaged in the backend so Docker needs no new mounts.
+Technical support: 333/2011 Annexes I–II (ferrous/aluminium), 715/2013 Annex I
+(copper; also [IEA's technical summary](https://www.iea.org/policies/24754-eu-copper-scrap-criteria)),
+1179/2012 Annex I (container/flat glass), JRC135470 section 3.1.2 (wood), CEPI quality
+controls (paper), and CEFLEX process/design/PO guidance. Primary references and review
+findings remain attached to each rule. This is technical desk review, **not legal
+clearance or acceptance of an actual consignment**; no thresholds or yields are invented.
+
+The 50 km geographic run produces 620 conditional leads from 34 potential producers
+to 60 potential receivers; [measured evidence](evidence/matching-pilot.json). Only 80
+facilities have reviewed sector mappings; other sectors remain explicitly outside scope.
+Seven pathways currently have no eligible distinct producer/receiver pair, rather than
+fabricated examples. Unknown/hazardous streams cannot pass physical compatibility;
+all real leads remain low-confidence hypotheses with zero approved exchanges.
 
 > Historical source investigation. Current storage is CSV/JSON; EEA acquisition and pilot selection are Person 1’s Sprint 1 tasks, not shared-foundation blockers. See README and Roadmap for the current scope.
 
@@ -57,4 +70,9 @@ Rhine–Ruhr is the most practical candidate given the probes actually completed
 
 ## Candidate rule feasibility
 
-The [ten-rule research ledger](../data/knowledge_base/candidate_rules.json) contains source-supported **candidate pathways**, not executable matching rules. All remain `research_candidate`, with guards and expert-review requirements. No thresholds, yields, prices or capacities were invented. A plausible source base exists across wood, paper, PE/PP, glass and metal recovery, but ten production-ready rules have not been verified. Material chemistry, contamination, grade, acceptance criteria and permits are mandatory before activation. Do not count different waste codes as ten validated engineering rules without distinct use conditions.
+The former ten-rule ledger is now the [packaged conditional catalog](../backend/app/intelligence/material_rules.json).
+Rule IDs are preserved. PE, PP and mixed PO have distinct process checks despite sharing
+a candidate packaging waste code; aluminium and copper require distinct identities despite
+sharing a broad non-ferrous code. Every physical pathway requires non-hazardous identity,
+material-specific quality checks and receiver/process/permit review. Catalog membership
+does not establish a production-ready exchange.

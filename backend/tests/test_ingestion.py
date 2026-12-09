@@ -64,7 +64,10 @@ def test_import_dedup_provenance_profiles_and_idempotence(tmp_path, monkeypatch)
     assert flow["quantity_tonnes"] == "12.5"
     assert flow["material_code"] is None
     assert flow["hazard"] == "non_hazardous"
-    assert profile["material_requirements"] == []
+    inferred = profile["potential_outputs"][1:] + profile["material_requirements"]
+    assert inferred
+    assert all(f["hazard"] == "unknown" and f["quantity_tonnes"] is None for f in inferred)
+    assert all(f["evidence"]["reliability"] == "estimated" for f in inferred)
     assert client.get("/api/v1/facilities/absent").status_code == 404
     (path.parent / "transfers.json").write_text("[]", encoding="utf-8")
     assert client.get(f"/api/v1/facilities/{facility_id}/profile").status_code == 503

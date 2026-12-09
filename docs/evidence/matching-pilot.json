@@ -1,0 +1,47 @@
+{
+  "measured_on": "2026-12-09",
+  "source_sha256": "816964983178a98ad6d67d9bfdd8c0801996d8a653a8184fcc3eaf8ef9d6d37d",
+  "catalog_sha256": "6c94cbcea03f06a93d5850a9f79cc76cd9dde55414fbd7c57ffdae165a8ffa5f",
+  "facilities": 486,
+  "historical_transfers": 1157,
+  "hazardous_transfers_excluded": 821,
+  "rules": 10,
+  "max_geographic_distance_km": 50,
+  "sector_research_leads": 620,
+  "approved_material_exchanges": 0,
+  "distinct_producers": 34,
+  "distinct_receivers": 60,
+  "by_rule": {
+    "CAND-001": 497,
+    "CAND-002": 99,
+    "CAND-007": 24
+  },
+  "mapped_facilities": 80,
+  "engine_elapsed_seconds": 0.0307,
+  "measurement": "Single warm local run; Windows AMD64, Python 3.12.16; not a 1,000-facility benchmark",
+  "limitations": [
+    "Low-confidence sector hypotheses, not offers or verified matches",
+    "Historical quantities not allocated; demand unconfirmed",
+    "Geographic distance is not road distance; no economic ranking"
+  ],
+  "examples": [
+    {
+      "producer_id": "de-prtr-16a4988043365a71be06",
+      "consumer_id": "de-prtr-06014bf163645438ffdb",
+      "rule_id": "CAND-002",
+      "explanation": "Low-confidence sector research lead: NACE 24.42 -> NACE 24.53; hypothetical aluminium_filings (candidate code 120103) via CAND-002. Geographic distance 0.00 km (not road distance). Producer reported historical non-hazardous aggregate waste; specific material availability and receiver demand are unconfirmed."
+    },
+    {
+      "producer_id": "de-prtr-583740da41093db32631",
+      "consumer_id": "de-prtr-ae0c1ae5594d6cac476d",
+      "rule_id": "CAND-001",
+      "explanation": "Low-confidence sector research lead: NACE 24.51 -> NACE 24.51; hypothetical ferrous_filings (candidate code 120101) via CAND-001. Geographic distance 0.00 km (not road distance). Producer reported historical non-hazardous aggregate waste; specific material availability and receiver demand are unconfirmed."
+    },
+    {
+      "producer_id": "de-prtr-15b8c9295787969af021",
+      "consumer_id": "de-prtr-7c246f22515064c53bcb",
+      "rule_id": "CAND-002",
+      "explanation": "Low-confidence sector research lead: NACE 24.42 -> NACE 24.42; hypothetical aluminium_filings (candidate code 120103) via CAND-002. Geographic distance 0.08 km (not road distance). Producer reported historical non-hazardous aggregate waste; specific material availability and receiver demand are unconfirmed."
+    }
+  ]
+}

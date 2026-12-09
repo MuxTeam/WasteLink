@@ -38,18 +38,25 @@ P0 first; P1/P2 work waits until the hackathon P0 path works. Existing EN/TR sup
 Sprint 1 now implements `ingestion/prtr.py`, `intelligence/profiles.py`,
 `api/facilities.py`, `tests/test_ingestion.py` and `scripts/import_prtr.ps1`.
 Run that script before local backend startup to load 486 real national PRTR pilot
-facilities. EEA access, sector-to-material/demand mappings and full rule review remain
-open; profiles expose historical aggregate transfers without asserting material stock.
+facilities. Sprint 2 now implements `matching/engine.py` and the agreed opportunities
+endpoint. `intelligence/material_rules.json` is the packaged, canonical ten-pathway
+catalog (moved from `data/knowledge_base/candidate_rules.json` for Docker availability).
+Exact-sector estimates cover the selected material scope; unmapped sectors fail closed.
+At 50 geographic km, the pilot produces 620 conditional research leads, **zero approved
+exchanges**. Sector flows have null quantities and unknown actual hazard. Receiver
+capacity, material identity/quality, permits, available stock and confirmed demand need
+business review. Financial ranking awaits actual scenario inputs/results from Person 2.
+EEA acquisition is deferred under the user's national-PRTR MVP scope decision.
 
 | Existing paths | Boundary |
 |---|---|
-| `backend/app/ingestion/`, `backend/app/intelligence/`, `backend/app/matching/` | Your feature implementations; matching remains a placeholder |
+| `backend/app/ingestion/`, `backend/app/intelligence/`, `backend/app/matching/` | Your import, material catalog, profiles and matching implementations |
 | `backend/app/core/storage.py` | CSV/JSON facility loading; preserve API behavior |
-| `data/raw/`, `data/processed/`, `data/knowledge_base/` | Source datasets, processed facilities, candidate/reviewed material rules; preserve ignore/licence restrictions |
+| `data/raw/`, `data/processed/` | Source datasets and generated facilities/transfers; preserve ignore/licence restrictions. Canonical material rules are packaged in `intelligence/` above. |
 | `scripts/probe_sources.py`, `summarize_sources.py` | Source audit/import support; avoid rerunning unrelated audits |
 | `backend/tests/test_api.py` | Facility/storage/provenance cases; scenario cases in the same file are shared |
 
-Add feature tests within `backend/tests/` using names such as `test_ingestion.py`/`test_matching.py`; these are future files, not existing implementations. For new facility/matching endpoints, prefer your own small router file inside the existing `backend/app/api/` directory; coordinate its registration. No wholesale router/schema refactor.
+Own feature tests are `backend/tests/test_ingestion.py` and `test_matching.py`. Facility/profile/opportunity routes share your existing `backend/app/api/facilities.py`; no additional registration or shared-schema change is needed. No wholesale router/schema refactor.
 
 **Coordinate before editing:** `backend/app/api/routes.py`, `backend/app/main.py`, `backend/app/schemas/contracts.py`, `backend/app/core/ports.py`, `backend/app/core/config.py`, dependency/lock files, `.env.example`, `docker-compose.yml`, `.github/`, README, AGENTS, Roadmap, API contract and requirement/traceability registers. State the exact fields/files and compatibility impact in the PR before dependent work; obtain the affected owner's acknowledgement before changing a shared contract or resolving their code conflict.
 
@@ -87,15 +94,16 @@ You are implementing Person 1's work in WasteLink. Read all of Roadmap.md,
 AGENTS.md, docs/PERSON_1.md and docs/API_CONTRACT.md; inspect Git status and
 the actual code before editing. Preserve all existing changes and requirement
 owners. Sync clean main and use feat/p1-data-foundation (or a new scoped
-feat/p1-* branch). Begin only Person 1's Sprint 1 P0 work: obtain and inspect
-real EEA records/rights, select a pilot, validate/clean/classify source data,
-and prepare provenance-bearing CSV/JSON facilities and reviewed rules.
+feat/p1-* branch). Continue Person 1's authorized Sprint 1/2 P0 work using
+the existing 486-facility PRTR pilot. Preserve exact-sector material mappings,
+conditional rules, fail-closed physical safety gates and explainable research leads.
+Do not spend more time on EEA access while this dataset suffices for the MVP.
 Keep the existing FastAPI contract; coordinate shared files and additive API
 changes before implementation. Person 2 independently owns frontend, EN/TR,
 maps, logistics, economics and environmental engines. Use documented fixtures
 for their unavailable outputs; never fabricate industrial facts or results.
 No database, new infrastructure, redesign, extensive documentation or CI
 polling. Run relevant local checks, commit and push a focused checkpoint;
-merge only with authorization and passing checks. Stop at Sprint 1 acceptance
-and report actual evidence, reduced scope and unresolved source limitations.
+merge only with authorization and passing checks. Report actual candidate counts,
+zero approved exchanges, tests and unresolved material/business evidence.
 ```

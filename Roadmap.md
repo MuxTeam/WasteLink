@@ -363,23 +363,25 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 - [ ] **Kişi 1:** EEA erişimi/şeması/lisansı, gerçek örnek kayıtlar ve pilot bölge seçimi; CSV/JSON veri dosyalarının hazırlanması.
 
-- [ ] **Kişi 1:** Veri temizleme, deduplication ve sınıflandırma pipeline'ı.
-- [ ] **Kişi 1:** Gerçek tesis kayıtlarının içe aktarılması.
-- [ ] **Kişi 1:** Tesis profilleri, kaynak takibi ve güvenilirlik durumları.
-- [ ] **Kişi 1:** Kaynaklı malzeme uyumluluk kuralları.
-- [ ] **Kişi 1:** Eksik veri yönetimi.
+- [x] **Kişi 1:** Veri temizleme, deduplication ve sınıflandırma pipeline'ı.
+- [x] **Kişi 1:** Gerçek tesis kayıtlarının içe aktarılması.
+- [x] **Kişi 1:** Tesis profilleri, kaynak takibi ve güvenilirlik durumları.
+- [x] **Kişi 1:** Kaynaklı malzeme uyumluluk kuralları.
+- [x] **Kişi 1:** Eksik veri yönetimi.
 - [ ] **Kişi 2:** Paralel olarak İngilizce dashboard iskeleti, MapLibre harita bileşeni, fixture tabanlı API istemcisi ve rota/hesaplama prototipi.
 
 **Çıkış kriteri:** En az 100 gerçek tesis ve kaynak gösterilebilen 10 uyumluluk kuralı hedefi. Yetersiz veri durumunda kapsam küçültülür, kayıt uydurulmaz.
 
 #### Sprint 2 — Core Matching & Optimization (9–10 Aralık)
 
-- [ ] **Kişi 1:** Uyumluluk ve aday eşleştirme motoru.
-- [ ] **Kişi 1:** Coğrafi aday filtreleri.
+**Kişi 1 ilerleme (9 Aralık):** Kullanıcının ulusal PRTR MVP kapsamıyla Sprint 1 veri/malzeme işleri tamamlandı: 10 kaynaklı koşullu yol ve dar, tam NACE eşlemeleri. EEA importu ertelendi; FR-001 tamamlanmış sayılmaz. Sprint 2 API'si 486 tesis / 1.157 tarihsel satır üzerinde 50 km coğrafi yarıçapta 620 düşük güvenli araştırma adayı (34 potansiyel üretici, 60 potansiyel alıcı) üretir; onaylı fiziksel değişim sıfırdır. 821 tehlikeli satır üretici kanıtı olarak kullanılmaz. Kimliği/tehlikesi belirsiz akış fiziksel uyumluluk kapısından geçmez; tarihsel miktarlar envantere veya malzemelere atanmaz. Karayolu ve ekonomik sıralama için Kişi 2 sonuçları ile gerçek senaryo girdileri gerekir. Kanıt: `docs/evidence/matching-pilot.json`.
+
+- [x] **Kişi 1:** Uyumluluk ve aday eşleştirme motoru.
+- [x] **Kişi 1:** Coğrafi aday filtreleri.
 - [ ] **Kişi 2:** Gerçek yol ağı mesafesi (OSRM) ve rota sonucunun API üzerinden sağlanması.
 - [ ] **Kişi 2:** Ekonomik fizibilite, tarafların ayrı kazançları ve taşıma CO₂e hesabı.
 - [ ] **Kişi 2:** Mevcut / önerilen senaryo karşılaştırması.
-- [ ] **Kişi 1:** Tehlikeli ve belirsiz malzeme engelleme, eşleştirme ve veri testleri.
+- [x] **Kişi 1:** Tehlikeli ve belirsiz malzeme engelleme, eşleştirme ve veri testleri.
 - [ ] **Kişi 2:** Ekonomik/lojistik/çevresel hesaplama birim testleri ve kaynaklı emisyon faktörleri.
 
 **Çıkış kriteri:** Gerçek tesisler üzerinde çalışan, açıklanabilir aday eşleşmeler ve test edilmiş hesaplamalar.
