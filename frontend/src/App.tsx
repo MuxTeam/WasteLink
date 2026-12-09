@@ -35,6 +35,7 @@ import {
 import { FacilityProfile } from "./FacilityProfile";
 import { ImpactSimulator } from "./ImpactSimulator";
 import { OpportunityExplorer } from "./OpportunityExplorer";
+import type { Evaluations } from "./scenario";
 import { en, t, getLocale, setLocale } from "./i18n";
 import { Badge, Button, Dialog, EmptyState, Skeleton, Tooltip } from "./ui";
 const icons = [Map, Factory, Network, FlaskConical];
@@ -60,6 +61,9 @@ export function App() {
       new URLSearchParams(location.search).get("fixtures") === "1",
   );
   const [connection, setConnection] = useState<Opportunity>();
+  const [evaluationTarget, setEvaluationTarget] = useState<Opportunity>();
+  const [evaluations, setEvaluations] = useState<Evaluations>({});
+  const [opportunityFacility, setOpportunityFacility] = useState("");
   const [sourceRecords, setRecords] = useState<Facility[]>([]);
   const records = demo ? fixtures : sourceRecords;
   const [query, setQuery] = useState("");
@@ -600,6 +604,17 @@ export function App() {
                   facility={selected}
                   demo={demo}
                 />
+                {selected && (
+                  <Button
+                    onClick={() => {
+                      setSelectedId(selected.id);
+                      setOpportunityFacility(selected.id);
+                      navigate(2);
+                    }}
+                  >
+                    {t("Explore candidate opportunities")}
+                  </Button>
+                )}
               </section>
               <section className="surface provenance">
                 <div className="section-heading">
@@ -641,6 +656,13 @@ export function App() {
             key={String(demo)}
             demo={demo}
             facilities={records}
+            evaluations={evaluations}
+            initialFacility={opportunityFacility}
+            onEvaluate={(item) => {
+              setEvaluationTarget(item);
+              navigate(3);
+            }}
+            onClearEvaluations={() => setEvaluations({})}
             onSelect={(item) => {
               setConnection(item);
               setSelectedId(item.producer_id);
@@ -652,9 +674,26 @@ export function App() {
         )}
         {page === 3 && (
           <ImpactSimulator
-            key={String(demo)}
+            key={`${demo}:${evaluationTarget?.id ?? "standalone"}`}
             demo={demo}
             facilities={records}
+            opportunity={evaluationTarget}
+            initial={evaluations[evaluationTarget?.id ?? ""]}
+            onStandalone={() => setEvaluationTarget(undefined)}
+            onEvaluated={(evaluation) =>
+              setEvaluations((previous) => ({
+                ...previous,
+                [evaluation.opportunityId]: evaluation,
+              }))
+            }
+            onInvalidate={(id) =>
+              setEvaluations((previous) => {
+                const next = { ...previous };
+                delete next[id];
+                return next;
+              })
+            }
+            onBack={() => navigate(2)}
           />
         )}
         <footer>

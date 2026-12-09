@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Envelope, EvaluationResult, Facility, RouteResult } from "./api";
-import { t } from "./i18n";
+import type {
+  Envelope,
+  EvaluationResult,
+  Facility,
+  Opportunity,
+  RouteResult,
+} from "./api";
+import { t, getLocale } from "./i18n";
+import {
+  pilotReference,
+  recordEvaluation,
+  type ScenarioEvaluation,
+} from "./scenario";
 import { Badge, Button } from "./ui";
 
 interface Factor {
@@ -69,6 +80,74 @@ const payerLabels: Record<string, string> = {
   consumer: "Consumer",
 };
 
+function fillForm(
+  form: HTMLFormElement,
+  values: Record<string, string | null>,
+) {
+  for (const [name, value] of Object.entries(values)) {
+    const input = form.elements.namedItem(name);
+    if (
+      input instanceof HTMLInputElement ||
+      input instanceof HTMLSelectElement ||
+      input instanceof HTMLTextAreaElement
+    )
+      input.value = value ?? "";
+  }
+}
+
+function TransportComparison({
+  title,
+  baseline,
+  proposed,
+  unit,
+}: {
+  title: string;
+  baseline: string | null;
+  proposed: string | null;
+  unit: string;
+}) {
+  const max = Math.max(Number(baseline), Number(proposed));
+  const format = (value: string) =>
+    Number(value).toLocaleString(getLocale(), { maximumFractionDigits: 3 });
+  return (
+    <figure className="transport-comparison">
+      <figcaption>{t(title)}</figcaption>
+      {baseline === null || proposed === null ? (
+        <p>{t("Comparison unavailable until both values are known.")}</p>
+      ) : (
+        <>
+          {[
+            ["Baseline", baseline],
+            ["Proposed exchange", proposed],
+          ].map(([label, value]) => (
+            <div className="comparison-row" key={label}>
+              <div>
+                <span>{t(label)}</span>
+                <strong>
+                  {format(value)} {unit}
+                </strong>
+              </div>
+              <div className="comparison-track" aria-hidden="true">
+                <i
+                  style={{
+                    width: `${max > 0 ? (Number(value) / max) * 100 : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+          <p>
+            {t("Change (proposed minus baseline)")}:{" "}
+            <strong>
+              {format(String(Number(proposed) - Number(baseline)))} {unit}
+            </strong>
+          </p>
+        </>
+      )}
+    </figure>
+  );
+}
+
 function NumericInput({
   name,
   label,
@@ -129,42 +208,94 @@ function CalculationOutput({ response }: { response: Envelope<Calculation> }) {
           </Badge>
         </div>
         {meta.fixture && <Badge tone="amber">{t("Development fixture")}</Badge>}
-        <OutputList
-          rows={[
-            ["Producer net gain", money(data.economics.producer_net)],
-            ["Consumer net gain", money(data.economics.consumer_net)],
-            ["Net system benefit", money(data.economics.system_net)],
+        <p className="footnote">
+          {t(
+            "Modelled estimates only, not verified commercial gains or realized emissions savings.",
+          )}
+        </p>
+        <div className="result-kpis" aria-label={t("Economic overview")}>
+          {(
             [
-              "Incremental transport cost",
-              money(data.economics.incremental_transport_cost),
-            ],
-            [
-              "Baseline road distance",
-              unit(data.baseline_route.distance_km, "km"),
-            ],
-            ["Proposed road distance", unit(data.route.distance_km, "km")],
-            [
-              "Recovered material",
-              unit(data.environment.recovered_tonnes, t("tonnes")),
-            ],
-            [
-              "Residual waste",
-              unit(data.environment.residual_tonnes, t("tonnes")),
-            ],
-            [
-              "Baseline transport emissions",
-              unit(data.environment.baseline_transport_kg_co2e, "kg CO₂e"),
-            ],
-            [
-              "Proposed transport emissions",
-              unit(data.environment.proposed_transport_kg_co2e, "kg CO₂e"),
-            ],
-            [
-              "Transport emissions change",
-              unit(data.environment.transport_delta_kg_co2e, "kg CO₂e"),
-            ],
-          ]}
-        />
+              ["Net system benefit", data.economics.system_net],
+              ["Producer net gain", data.economics.producer_net],
+              ["Consumer net gain", data.economics.consumer_net],
+            ] as const
+          ).map(([label, value]) => (
+            <article
+              key={label}
+              className={value !== null && Number(value) < 0 ? "negative" : ""}
+            >
+              <span>{t(label)}</span>
+              <strong>
+                {value !== null && data.economics.currency
+                  ? Number(value).toLocaleString(getLocale(), {
+                      style: "currency",
+                      currency: data.economics.currency,
+                      maximumFractionDigits: 2,
+                    })
+                  : t("Not available")}
+              </strong>
+              <small>
+                {data.period
+                  ? t(periodLabels[data.period])
+                  : t("Not available")}
+              </small>
+            </article>
+          ))}
+        </div>
+        <div className="transport-comparisons">
+          <TransportComparison
+            title="Road distance comparison"
+            baseline={data.baseline_route.distance_km}
+            proposed={data.route.distance_km}
+            unit="km"
+          />
+          <TransportComparison
+            title="Transport CO₂e comparison"
+            baseline={data.environment.baseline_transport_kg_co2e}
+            proposed={data.environment.proposed_transport_kg_co2e}
+            unit="kg CO₂e"
+          />
+        </div>
+        <details className="exact-results">
+          <summary>{t("Exact calculation values")}</summary>
+          <OutputList
+            rows={[
+              ["Producer net gain", money(data.economics.producer_net)],
+              ["Consumer net gain", money(data.economics.consumer_net)],
+              ["Net system benefit", money(data.economics.system_net)],
+              [
+                "Incremental transport cost",
+                money(data.economics.incremental_transport_cost),
+              ],
+              [
+                "Baseline road distance",
+                unit(data.baseline_route.distance_km, "km"),
+              ],
+              ["Proposed road distance", unit(data.route.distance_km, "km")],
+              [
+                "Recovered material",
+                unit(data.environment.recovered_tonnes, t("tonnes")),
+              ],
+              [
+                "Residual waste",
+                unit(data.environment.residual_tonnes, t("tonnes")),
+              ],
+              [
+                "Baseline transport emissions",
+                unit(data.environment.baseline_transport_kg_co2e, "kg CO₂e"),
+              ],
+              [
+                "Proposed transport emissions",
+                unit(data.environment.proposed_transport_kg_co2e, "kg CO₂e"),
+              ],
+              [
+                "Transport emissions change",
+                unit(data.environment.transport_delta_kg_co2e, "kg CO₂e"),
+              ],
+            ]}
+          />
+        </details>
       </section>
       <section className="surface">
         <h2>{t("Emission factor evidence")}</h2>
@@ -254,18 +385,44 @@ function CalculationOutput({ response }: { response: Envelope<Calculation> }) {
 export function ImpactSimulator({
   facilities,
   demo,
+  opportunity,
+  initial,
+  onEvaluated,
+  onStandalone,
+  onBack,
+  onInvalidate,
 }: {
   facilities: Facility[];
   demo: boolean;
+  opportunity?: Opportunity;
+  initial?: ScenarioEvaluation;
+  onEvaluated?: (evaluation: ScenarioEvaluation) => void;
+  onStandalone?: () => void;
+  onBack?: () => void;
+  onInvalidate?: (id: string) => void;
 }) {
   const [response, setResponse] = useState<Envelope<Calculation>>();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [hypothetical, setHypothetical] = useState(
+    initial?.hypothetical ?? false,
+  );
+  const formRef = useRef<HTMLFormElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!response) return;
+    resultsRef.current?.focus({ preventScroll: true });
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  }, [response]);
+  useEffect(() => {
+    if (initial && formRef.current) fillForm(formRef.current, initial.inputs);
+  }, [initial]);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (opportunity?.id) onInvalidate?.(opportunity.id);
     pending.current?.abort();
     setResponse(undefined);
     setMessage("");
@@ -339,8 +496,28 @@ export function ImpactSimulator({
           },
         }),
       });
-      if (networkResponse.ok) setResponse(await networkResponse.json());
-      else if (networkResponse.status === 422)
+      if (networkResponse.ok) {
+        const result: Envelope<Calculation> = await networkResponse.json();
+        if (abort.signal.aborted) return;
+        setResponse(result);
+        const fields = Object.fromEntries(
+          [...data.entries()].map(([key, val]) => [
+            key,
+            String(val).trim() || null,
+          ]),
+        );
+        const evaluation = recordEvaluation(
+          opportunity,
+          fields,
+          result,
+          hypothetical,
+        );
+        if (evaluation) onEvaluated?.(evaluation);
+        else if (opportunity)
+          setMessage(
+            "This scenario is not economically ranked. Complete the economic inputs and keep the proposed leg matched to the selected opportunity.",
+          );
+      } else if (networkResponse.status === 422)
         setMessage(
           "Check scenario units, input ranges and residual mass balance.",
         );
@@ -358,6 +535,7 @@ export function ImpactSimulator({
   return (
     <section className="simulator-grid">
       <form
+        ref={formRef}
         className="surface scenario-form"
         onSubmit={submit}
         onChange={() => {
@@ -366,6 +544,24 @@ export function ImpactSimulator({
         }}
       >
         <h2>{t("Define the exchange.")}</h2>
+        {opportunity && (
+          <div className="scenario-context">
+            <Badge>{t("Selected opportunity")}</Badge>
+            <p>
+              {facilities.find((f) => f.id === opportunity.producer_id)?.name} →{" "}
+              {facilities.find((f) => f.id === opportunity.consumer_id)?.name}
+            </p>
+            <small>{opportunity.id}</small>
+            <div className="scenario-actions">
+              <Button onClick={onBack} type="button">
+                {t("Back to opportunities")}
+              </Button>
+              <Button onClick={onStandalone} type="button">
+                {t("Standalone scenario")}
+              </Button>
+            </div>
+          </div>
+        )}
         <p className="callout">
           {t(
             "Scenario quantities are user assumptions, not historical inventory. Candidates are not approved exchanges.",
@@ -378,6 +574,73 @@ export function ImpactSimulator({
         </p>
         {demo && <Badge tone="amber">{t("Development fixture")}</Badge>}
         <fieldset disabled={busy} className="simulation-fields">
+          {!demo && (
+            <div className="scenario-context">
+              <Badge tone="amber">{t("Hypothetical demonstration")}</Badge>
+              <p>
+                {t(
+                  "Example quantities, rates and baseline destination are hypothetical. Real facility coordinates and OSRM driving estimates do not validate inventory, demand or truck suitability.",
+                )}
+              </p>
+              <Button
+                type="button"
+                disabled={
+                  !facilities.some((f) => f.id === pilotReference.baseline) ||
+                  (!opportunity &&
+                    !facilities.some((f) => f.id === pilotReference.proposed))
+                }
+                onClick={() => {
+                  if (!formRef.current) return;
+                  fillForm(formRef.current, {
+                    ...ubaReference,
+                    quantity_tonnes: "10",
+                    period: "batch",
+                    currency: "EUR",
+                    transport_boundary:
+                      "One loaded road leg per alternative, equal hypothetical input mass.",
+                    baseline_origin:
+                      opportunity?.producer_id ?? pilotReference.origin,
+                    baseline_destination: pilotReference.baseline,
+                    proposed_origin:
+                      opportunity?.producer_id ?? pilotReference.origin,
+                    proposed_destination:
+                      opportunity?.consumer_id ?? pilotReference.proposed,
+                    disposal_per_tonne: "12",
+                    virgin_material_per_tonne: "40",
+                    processing_per_tonne: "3",
+                    transport_per_tonne_km: "0.5",
+                    transfer_per_tonne: "2",
+                    extra_cost: "4",
+                    processing_yield: "0.8",
+                    substitution_ratio: "0.5",
+                    residual_tonnes: "2",
+                    transport_payer: "producer",
+                    processing_payer: "consumer",
+                    cost_evidence:
+                      "Hypothetical reference rates only; no facility or carrier quote.",
+                    assumptions:
+                      "Hypothetical demonstration: quantities, commercial rates and baseline destination are examples, not verified inventory, demand or realized savings.",
+                  });
+                  setHypothetical(true);
+                  setResponse(undefined);
+                  setMessage("");
+                }}
+              >
+                {t(
+                  opportunity
+                    ? "Use hypothetical example inputs"
+                    : "Load hypothetical pilot demonstration",
+                )}
+              </Button>
+            </div>
+          )}
+          {hypothetical && (
+            <p className="callout" role="status">
+              {t(
+                "Hypothetical inputs loaded. Review the assumptions before calculating; results are modelled estimates.",
+              )}
+            </p>
+          )}
           <div className="form-pair">
             <NumericInput
               name="quantity_tonnes"
@@ -417,7 +680,16 @@ export function ImpactSimulator({
                 {["origin", "destination"].map((end) => (
                   <label key={end}>
                     {t(end === "origin" ? "Origin" : "Destination")}
-                    <select name={`${key}_${end}`} defaultValue="">
+                    <select
+                      name={`${key}_${end}`}
+                      defaultValue={
+                        end === "origin"
+                          ? (opportunity?.producer_id ?? "")
+                          : key === "proposed"
+                            ? (opportunity?.consumer_id ?? "")
+                            : ""
+                      }
+                    >
                       <option value="">{t("Select a facility")}</option>
                       {facilities.map((item) => (
                         <option key={item.id} value={item.id}>
@@ -576,7 +848,24 @@ export function ImpactSimulator({
           </p>
         )}
       </form>
-      <div className="simulator-results" aria-busy={busy}>
+      <div
+        className="simulator-results"
+        ref={resultsRef}
+        role="region"
+        aria-label={t("Scenario results")}
+        tabIndex={-1}
+        aria-busy={busy}
+      >
+        {hypothetical && response && (
+          <div className="callout">
+            <Badge tone="amber">{t("Hypothetical demonstration")}</Badge>
+            <p>
+              {t(
+                "Modelled estimates only, not verified commercial gains or realized emissions savings.",
+              )}
+            </p>
+          </div>
+        )}
         {response ? (
           <CalculationOutput response={response} />
         ) : (

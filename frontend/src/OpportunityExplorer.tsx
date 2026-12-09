@@ -8,20 +8,29 @@ import {
 } from "./api";
 import { t, getLocale, materialNames } from "./i18n";
 import { Badge, Button, EmptyState } from "./ui";
+import { rankEvaluated, type Evaluations } from "./scenario";
 
 export function OpportunityExplorer({
   demo,
   facilities,
   onSelect,
+  onEvaluate,
+  evaluations,
+  onClearEvaluations,
+  initialFacility,
 }: {
   demo: boolean;
   facilities: Facility[];
   onSelect: (item: Opportunity) => void;
+  onEvaluate: (item: Opportunity) => void;
+  evaluations: Evaluations;
+  onClearEvaluations: () => void;
+  initialFacility?: string;
 }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string>();
   const [material, setMaterial] = useState("");
-  const [facility, setFacility] = useState("");
+  const [facility, setFacility] = useState(initialFacility ?? "");
   const [radius, setRadius] = useState("50");
   const [source, setSource] = useState<{
     key: string;
@@ -30,6 +39,7 @@ export function OpportunityExplorer({
   }>();
   const [retry, setRetry] = useState(0);
   const [shown, setShown] = useState(50);
+  const [ranking, setRanking] = useState("");
   const key = JSON.stringify([demo, material, facility, radius, retry]);
   useEffect(() => {
     if (demo) return;
@@ -62,14 +72,28 @@ export function OpportunityExplorer({
       : [];
   const loading = !demo && source?.key !== key;
   const error = !demo && source?.key === key ? source.error : undefined;
-  const visible = items.filter((item) =>
-    [
-      item.rule_id,
-      name(item.producer_id),
-      name(item.consumer_id),
-      item.material_key ?? "",
-    ].some((value) => value.toLowerCase().includes(query.trim().toLowerCase())),
+  const visible = rankEvaluated(
+    items.filter((item) =>
+      [
+        item.rule_id,
+        name(item.producer_id),
+        name(item.consumer_id),
+        item.material_key ?? "",
+      ].some((value) =>
+        value.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    ),
+    evaluations,
+    ranking,
   );
+  const groups = [
+    ...new Map(
+      Object.values(evaluations).map((evaluation) => [
+        evaluation.comparisonKey,
+        evaluation,
+      ]),
+    ).values(),
+  ];
   const id = (item: Opportunity) =>
     item.id ?? `${item.producer_id}/${item.consumer_id}/${item.rule_id}`;
   const detail = visible.find((item) => id(item) === selected) ?? visible[0];
@@ -160,6 +184,43 @@ export function OpportunityExplorer({
             "Research leads only · not approved exchanges. Geographic distance is not road distance.",
           )}
         </p>
+        {!demo && (
+          <div className="ranking-controls">
+            <label>
+              {t("Economic ranking")}
+              <select
+                aria-label={t("Economic ranking")}
+                value={ranking}
+                onChange={(event) => setRanking(event.target.value)}
+              >
+                <option value="">
+                  {t("Geographic order · no economic ranking")}
+                </option>
+                {groups.map((group, index) => (
+                  <option key={group.comparisonKey} value={group.comparisonKey}>
+                    {t("Comparison group")} {index + 1} · {group.currency} ·{" "}
+                    {group.quantity} {t("tonnes")} / {t(group.period)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="footnote">
+              {t(
+                "Only explicitly evaluated scenarios with the same material, quantity, currency, period, baseline and economic assumptions share a ranking. Other opportunities remain economically unranked. Evaluations exist only in this session.",
+              )}
+            </p>
+            {groups.length > 0 && (
+              <Button
+                onClick={() => {
+                  onClearEvaluations();
+                  setRanking("");
+                }}
+              >
+                {t("Clear session evaluations")}
+              </Button>
+            )}
+          </div>
+        )}
         {loading ? (
           <p role="status">{t("Loading opportunities…")}</p>
         ) : error ? (
@@ -193,6 +254,31 @@ export function OpportunityExplorer({
                         ? `${Number(item.geographic_distance_km).toLocaleString(getLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} km`
                         : "—"}{" "}
                       · {t("Low confidence")}
+                    </small>
+                    <small className="economic-status">
+                      {evaluations[item.id ?? ""] ? (
+                        <>
+                          {t("Modelled net system benefit")}:{" "}
+                          {Number(
+                            evaluations[item.id!].systemNet,
+                          ).toLocaleString(getLocale(), {
+                            style: "currency",
+                            currency: evaluations[item.id!].currency,
+                          })}{" "}
+                          ·{" "}
+                          {t(
+                            evaluations[item.id!].hypothetical
+                              ? "Hypothetical demonstration"
+                              : "Unverified scenario assumptions",
+                          )}
+                          {ranking &&
+                          evaluations[item.id!].comparisonKey === ranking
+                            ? ` · ${t("Economic rank")} ${visible.filter((candidate) => evaluations[candidate.id ?? ""]?.comparisonKey === ranking).findIndex((candidate) => id(candidate) === id(item)) + 1}`
+                            : ` · ${t("Not economically ranked")}`}
+                        </>
+                      ) : (
+                        t("Not economically ranked")
+                      )}
                     </small>
                   </span>
                 </Button>
@@ -233,6 +319,20 @@ export function OpportunityExplorer({
             <Button onClick={() => onSelect(detail)}>
               {t("View candidate on map")}
             </Button>
+            <Button
+              className="primary"
+              disabled={demo || !detail.id}
+              onClick={() => onEvaluate(detail)}
+            >
+              {t("Evaluate opportunity")}
+            </Button>
+            {evaluations[detail.id ?? ""] && (
+              <p className="footnote">
+                {t(
+                  "The latest evaluated inputs will reopen for review. Recalculate after editing; previous results are snapshots, not live prices.",
+                )}
+              </p>
+            )}
             <p className="footnote">{t("Quantity and availability unknown")}</p>
             <details className="candidate-evidence">
               <summary>{t("Original evidence & checks")}</summary>
