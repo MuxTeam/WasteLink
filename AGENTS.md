@@ -1,7 +1,7 @@
 # WasteLink agent rules
 
 - Read Roadmap.md. Preserve all 65 FR / 20 NFR identifiers, priorities and owners.
-- Current user: Person 1. Person 1 owns data, source evidence, profiles and matching; Person 2 owns UI, routing, economics and environmental analysis. Shared foundation is complete after essential local checks. Do not start Sprint 1 without instruction.
+- Determine developer identity from the explicitly assigned role in the current task, then read the corresponding developer guide. Never assume the current user is Person 1 or Person 2. Person 1 owns data, source evidence, profiles and matching; Person 2 owns UI, routing, economics and environmental analysis.
 - Before feature work, read `docs/PERSON_1.md` or `docs/PERSON_2.md` for your assigned role and `docs/API_CONTRACT.md` for live vs planned endpoints, JSON schemas and fixture rules. Person 2 works in an independent clone/agent. Keep `docs/TEAM_RESPONSIBILITIES.md` as the summary and Roadmap as the requirement source; do not duplicate ownership registers.
 - Use separate `feat/p1-<scope>` / `feat/p2-<scope>` branches. Fetch and fast-forward clean main before each new task; preserve dirty work first. Before integration, merge current origin/main into your clean feature branch. Never silently stash/reset/clean another developer's changes or rebase/force-push published shared work.
 - Person 1 owns `ingestion/`, `intelligence/`, `matching/`, facility storage/data and their endpoints. Person 2 owns `frontend/`, `logistics/`, `economics/`, `environmental/` and route/scenario calculation endpoints. Own domain tests separately; a requirement's primary owner remains as assigned in Roadmap (including FR-019/025 and NFR-013 coordination).

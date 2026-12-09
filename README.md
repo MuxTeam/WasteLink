@@ -18,15 +18,23 @@ Before each new task, preserve local changes, fetch and fast-forward clean `main
 ## Quick start
 
 ```powershell
-docker compose up -d --build --wait
+./scripts/import_prtr.ps1 -Compose
 ```
 
-Open **http://localhost:5173**; API docs: **http://localhost:8000/docs**. No database or paid API is needed. Compose mounts `data/processed/` read-only into the backend. The committed `facilities.json` is an honest empty list; fixture preview remains separate.
+Requires uv, Docker and repository access; the first run downloads the checksum-pinned
+official archive. Open **http://localhost:5173**, choose **source mode**; API docs:
+**http://localhost:8000/docs**. This selects the 486-facility / 620-candidate pilot using
+the existing read-only mount and an ignored Compose override. Use the same command
+for restarts. Verify with `uv run --project backend python scripts/verify_pilot.py`.
 
-For the reproducible **real pilot**, run `./scripts/import_prtr.ps1 -Compose` instead
-(uv and Docker required). It selects the imported generation with an ignored Compose
-override and preserves shared config/`.env`. Use this command again for pilot restarts.
-Verify with `uv run --project backend python scripts/verify_pilot.py`.
+| Mode | Selection | Expected data |
+|---|---|---|
+| Real pilot | Command above; UI source mode | 486 sourced facilities, 620 low-confidence candidates; zero approved exchanges |
+| Empty source | Plain `docker compose up -d --build --wait` with default config | Tracked `facilities.json` is `[]`; no source data is bundled |
+| Development fixtures | UI fixture mode; API fixtures independently require `FIXTURE_MODE=true` | Synthetic records only; no real stock/demand; API fixtures forbidden in production |
+
+The archive and generated records stay Git-ignored under their source terms; retain
+attribution and the original archive. Startup preserves `.env` and shared Compose.
 
 For live development (Node 22.14+, Python 3.12 and uv):
 

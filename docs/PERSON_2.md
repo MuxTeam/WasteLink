@@ -1,6 +1,6 @@
 # Person 2 — Product UI, logistics and calculations
 
-You work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Person 1 is the other developer/current project user.
+When explicitly assigned Person 2, work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Determine the active role from the current task, not the repository owner's identity.
 
 ## Responsibilities and assigned requirements
 
@@ -20,7 +20,7 @@ FR-016/020 remain your product-delivery responsibilities; coordinate Person 1's 
 
 ## Work by sprint
 
-P0 first; preserve the existing shell. The starting prompt below authorizes only your Sprint 1 scope, not all future work. Dates and long-term priorities remain in the roadmap.
+P0 first; preserve the existing shell. Follow the explicitly assigned task and sprint; the starting prompt is an example, not authorization for all future work. Dates and long-term priorities remain in the roadmap.
 
 | Sprint | Your tasks and priority | Deliverable / acceptance |
 |---|---|---|
@@ -44,9 +44,17 @@ P0 first; preserve the existing shell. The starting prompt below authorizes only
 | `frontend/src/i18n.ts`, `tr.json` | English defaults, Turkish translations, persistent locale; IDs/sector filter values stay canonical |
 | `frontend/public/brand/`, `docs/assets/brand/` | Existing SVG brand copies; keep copies consistent |
 | `frontend/e2e/`, `frontend/src/test-setup.ts` | Relevant frontend tests; avoid unrelated screenshot/test expansion |
-| `backend/app/logistics/`, `backend/app/economics/`, `backend/app/environmental/` | Your feature modules; currently package placeholders. Keep factor data with your environmental module when needed. |
+| `backend/app/logistics/`, `backend/app/economics/`, `backend/app/environmental/` | Your existing routing, scenario and factor modules; retain ownership during live integration. |
 
 Add your domain tests in `backend/tests/`, e.g. future `test_economics.py`; do not edit Person 1's storage tests. For route/scenario endpoints, prefer your own small router file within the existing `backend/app/api/` directory, coordinating registration. The current `POST /api/v1/scenarios` stub is in shared `routes.py`; it returns 501 and is not a calculator.
+
+Final integration: your existing `api/routing.py` and `api/calculations.py` need their
+routers registered in `main.py`; Person 1's shared-file acknowledgement, exact patch
+and acceptance checks are in [assigned handoff #11](https://github.com/MuxTeam/WasteLink/issues/11).
+Use `./scripts/import_prtr.ps1 -Compose` for the real pilot, select source mode, then
+run `uv run --project backend python scripts/verify_pilot.py`. Live facility/profile/
+opportunity contracts, stable IDs, filters and examples are ready in API_CONTRACT.md.
+You retain ownership of live UI adapters, router registration and calculation modules.
 
 **Coordinate before editing:** `backend/app/api/routes.py`, `backend/app/main.py`, `backend/app/schemas/contracts.py`, `backend/app/core/ports.py`, `backend/app/core/config.py`, dependency/lock files, Vite/proxy/Nginx/Docker configuration, `.env.example`, `docker-compose.yml`, `.github/`, README, AGENTS, Roadmap, API contract and requirement/traceability registers. Although you coordinate CI/releases, these affect both developers. State exact fields/files and compatibility impact in the PR; obtain the affected owner's acknowledgement before changing a shared contract or resolving their code conflict.
 
