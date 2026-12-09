@@ -18,7 +18,7 @@ for (const [width, height] of sizes) {
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/?fixtures=1");
     await expect(
       page.getByText("Development fixture mode", { exact: true }),
     ).toBeVisible();
@@ -57,7 +57,7 @@ for (const [width, height] of sizes) {
 test("facility selection, filters, panel controls and dialog", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?fixtures=1");
   await page.getByLabel("Search facilities").fill("Paper");
   await expect(
     page.getByRole("button", { name: /Ruhr Paperworks/ }),
@@ -82,10 +82,11 @@ test("facility selection, filters, panel controls and dialog", async ({
     fullPage: true,
   });
 });
-test("real API communication returns an honest empty source dataset", async ({
-  page,
-}) => {
-  await page.goto("/");
+test("empty source response remains honestly empty", async ({ page }) => {
+  await page.goto("/?fixtures=1");
+  await page.route("**/api/v1/facilities", (route) =>
+    route.fulfill({ json: { data: [], meta: { fixture: false } } }),
+  );
   const response = page.waitForResponse((r) =>
     r.url().includes("/api/v1/facilities"),
   );
@@ -105,7 +106,7 @@ test("source error and retry never masquerade as records", async ({ page }) => {
       json: { error: { code: "DATA_UNAVAILABLE" } },
     }),
   );
-  await page.goto("/");
+  await page.goto("/?fixtures=1");
   await page.getByRole("button", { name: "View source data" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
   await page.screenshot({
@@ -130,7 +131,7 @@ test("loading state is visible before source records resolve", async ({
       json: { data: [], meta: { fixture: false } },
     });
   });
-  await page.goto("/");
+  await page.goto("/?fixtures=1");
   await page.getByRole("button", { name: "View source data" }).click();
   await expect(page.getByLabel("Loading facilities")).toBeVisible();
   await page.screenshot({
@@ -147,7 +148,7 @@ test("scenario simulator reports an unregistered service without inventing resul
   await page.route("**/api/v1/scenarios/evaluate", (route) =>
     route.fulfill({ status: 404 }),
   );
-  await page.goto("/#3");
+  await page.goto("/?fixtures=1#3");
   await page.getByLabel("Material quantity (tonnes)").fill("10");
   await page.getByLabel("Analysis period").selectOption("batch");
   await page.getByRole("button", { name: "Calculate scenario" }).click();
@@ -212,7 +213,7 @@ test("scenario simulator renders sourced factor scope and unknown outputs", asyn
   );
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/#3");
+    await page.goto("/?fixtures=1#3");
     await page.getByLabel("Material quantity (tonnes)").fill("10");
     await page.getByRole("button", { name: "Calculate scenario" }).click();
     await expect(page.getByText("Incomplete comparison")).toBeVisible();
@@ -235,7 +236,7 @@ test("fixture previews and map search stay consistent on desktop and mobile", as
 }, testInfo) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/?fixtures=1");
     await expect(page.locator(".facility-marker")).toHaveCount(4);
     await page.getByLabel("Search facilities").fill("Paper");
     await expect(page.locator(".facility-marker")).toHaveCount(1);
@@ -250,6 +251,7 @@ test("fixture previews and map search stay consistent on desktop and mobile", as
       .getByRole("navigation")
       .getByRole("button", { name: "Opportunity Explorer" })
       .click();
+    await page.getByText("Original explanation", { exact: true }).click();
     await expect(
       page.getByText(
         "Synthetic UI contract example. Compatibility is unverified.",
@@ -275,7 +277,7 @@ test("map network failure preserves the facility workspace", async ({
   await page.route("https://tile.openstreetmap.org/**", (route) =>
     route.fulfill({ status: 503, body: "Unavailable" }),
   );
-  await page.goto("/");
+  await page.goto("/?fixtures=1");
   await expect(
     page.getByText("Basemap unavailable. Facility list remains available."),
   ).toBeVisible();

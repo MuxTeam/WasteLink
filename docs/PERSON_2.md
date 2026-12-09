@@ -2,6 +2,47 @@
 
 When explicitly assigned Person 2, work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Determine the active role from the current task, not the repository owner's identity.
 
+## Current cross-person progress — read before implementing
+
+Sync main and inspect this log, TRACEABILITY_MATRIX.md, remote branches and open PRs.
+Skip VERIFIED work; for partial work, continue only the remainder below. Original
+ownership stays **Person 2**. The user authorized **Person 1** to contribute; this is
+assistance, not ownership transfer. Implementation checkpoint: **6bf6e61** on
+`feat/p1-live-integration`; [issue #11](https://github.com/MuxTeam/WasteLink/issues/11).
+
+Already delivered by Person 2 before this session: UI/EN-TR/fixtures in #6, OSRM
+implementation and tests in #7, calculation engines and ImpactSimulator in #8.
+Those modules were reused. No open PR or unmerged change to the relevant routing/
+calculation files was found; the old UI branch was not merged over newer main.
+
+| Requirements | Status / scope | Owner / actual contributor | Changed files (relative to repo) | Verification | Remaining work |
+|---|---|---|---|---|---|
+| FR-031 | VERIFIED: registered road-routing API | Person 2 / Person 1 | `backend/app/main.py`, `backend/tests/test_application_integration.py`, `docker-compose.yml`, `.env.example` | Real-app route/fixture/error tests; configured OSRM returned 42.1024 km; Docker healthy | Configure an appropriate OSRM provider; driving profile does not establish truck suitability |
+| FR-032/033/034/035/038/041/042/044 | VERIFIED: explicit-input transport/economic model integration | Person 2 / Person 1 | `backend/app/main.py`, new real-app test; existing Person 2 engines unchanged | 60 backend tests; known synthetic reference; browser uses actual road routes and hypothetical costs, null emissions without factor | Obtain actual commercial inputs/factor evidence; no realized savings/LCA claimed |
+| FR-049/050 | VERIFIED: real map, search/sector filter and candidate connection | Person 2 / Person 1 | `frontend/src/App.tsx`, `IndustrialMap.tsx`, `styles.css`, `e2e/live-integration.spec.ts` | 486 markers; live name/sector filter; 8 NACE 24.42 facilities; desktop/mobile map selection | Geographic candidate link is not a road route; full performance/accessibility audit pending |
+| FR-051 | VERIFIED: live profile screen | Person 2 / Person 1 | `frontend/src/FacilityProfile.tsx`, `App.tsx`, `api.ts`, translations | Live profile browser check; 486-profile HTTP audit unchanged | Actual material identity/available inventory/demand remain unknown |
+| FR-052, NFR-010 | VERIFIED: live candidate UI/evidence/filter integration | Person 2 / Person 1 | `frontend/src/OpportunityExplorer.tsx`, `api.ts`, `styles.css`, `IndustrialMap.tsx`, browser/unit tests | 620 candidates; 99 aluminium; zero-radius/facility/material combinations; explicit errors/retry, confidence, sources and map link | No economic ranking or approved exchange; original source/reason text stays in its source language |
+| FR-053 | VERIFIED: existing simulator reaches live calculation endpoint | Person 2 / Person 1 | `backend/app/main.py`, `frontend/src/ImpactSimulator.tsx`, browser/real-app tests | Browser submits explicit assumptions; actual OSRM legs; modelled money; missing factor stays null/incomplete; 390px layout | Scenario assumptions need business validation; no default inventory, demand, prices or factor |
+| FR-056, NFR-014/017 | IN_PROGRESS: localized integrated controls and responsive UI; broader targets unverified | Person 2 / Person 1 | `i18n.ts`, `tr.json`, `ui.tsx`, `styles.css`, components above | English/Turkish controls, 1440px/390px screenshots, no horizontal overflow; existing theme tokens retained | Original evidence is not translated; exhaustive accessibility, currency/unit conversion and UI audit not complete |
+
+All rows reference implementation commit **6bf6e61**. Frontend: six unit tests,
+typecheck/lint/build pass. Browser: four live-pilot cases plus the existing fixture
+preview case pass. Screenshots remain in ignored test output; no bulk source data
+or fabricated industrial results were added. Follow-up evidence/status changes are
+in the same feature branch/PR. Do not repeat router registration or rebuild engines.
+Two live cases also pass against the rebuilt production Docker UI/API. New roadmap
+checkboxes describe this pilot integration scope, not validated commercial exchanges.
+
+Start real data: `./scripts/import_prtr.ps1 -Compose`; configure `OSRM_BASE_URL` in
+the ignored `.env` or invoking environment for road routes. Without a provider,
+results remain incomplete. Source data is the default UI; `?fixtures=1` is an explicit
+development-only preview, and the development toggle remains visibly labelled.
+
+**Next Person 2 session:** inspect current main/PR/issue #11 first. Keep the verified
+integration; focus on verified factor/commercial evidence, remaining accessibility/
+performance/localization checks, technical/legal route/material acceptance, and
+submission work. Do not expand infrastructure or regenerate completed features.
+
 ## Responsibilities and assigned requirements
 
 Own frontend, professional visual design, EN/TR localization, MapLibre and map interactions; routing/logistics, economic and environmental calculation modules and their endpoints; simulator/product integration. Later, own enterprise screens, listings/offers/notifications, reports, subscriptions, moderation and release/submission coordination as assigned in the roadmap.
@@ -48,9 +89,9 @@ P0 first; preserve the existing shell. Follow the explicitly assigned task and s
 
 Add your domain tests in `backend/tests/`, e.g. future `test_economics.py`; do not edit Person 1's storage tests. For route/scenario endpoints, prefer your own small router file within the existing `backend/app/api/` directory, coordinating registration. The current `POST /api/v1/scenarios` stub is in shared `routes.py`; it returns 501 and is not a calculator.
 
-Final integration: your existing `api/routing.py` and `api/calculations.py` need their
-routers registered in `main.py`; Person 1's shared-file acknowledgement, exact patch
-and acceptance checks are in [assigned handoff #11](https://github.com/MuxTeam/WasteLink/issues/11).
+Final integration: your existing `api/routing.py` and `api/calculations.py` are now
+registered in `main.py` by Person 1; verified acceptance and coordination are in
+[handoff #11](https://github.com/MuxTeam/WasteLink/issues/11) and the progress log above.
 Use `./scripts/import_prtr.ps1 -Compose` for the real pilot, select source mode, then
 run `uv run --project backend python scripts/verify_pilot.py`. Live facility/profile/
 opportunity contracts, stable IDs, filters and examples are ready in API_CONTRACT.md.
@@ -86,9 +127,9 @@ cd ..
 
 Read AGENTS and this guide from current main before editing. For later tasks, start a new `feat/p2-<scope>` from updated main. Preserve dirty work before switching; never reset/clean or silently auto-stash another person's changes. Before integration, fetch and merge `origin/main` into your clean feature branch; resolve shared conflicts with the other owner. No force pushes/rebases of published shared work.
 
-Terminal 1: `cd backend`, then `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`. Terminal 2, from root: `cd frontend`, `npm run dev`. Open **http://localhost:5173**, API docs **http://localhost:8000/docs**. Vite proxies `/api` and `/health`; no database is required. The UI starts in explicit fixture mode; source mode returns `[]` until Person 1 supplies data.
+For real local data, first run `./scripts/import_prtr.ps1` in Terminal 1, then `cd backend` and `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload` in that same terminal. Terminal 2, from root: `cd frontend`, `npm run dev`. Open **http://localhost:5173**, API docs **http://localhost:8000/docs**. Vite proxies `/api` and `/health`; no database is required. The UI defaults to source mode; fixtures require the explicit development toggle or `?fixtures=1`.
 
-Alternative: from root, `docker compose up -d --build --wait` starts both services. Stop those services before running local processes on the same ports. To use API fixtures in live development, optionally set `FIXTURE_MODE=true` in an ignored root `.env`; never use fixture mode in production. No source/API keys are required to run the shell.
+Alternative: `./scripts/import_prtr.ps1 -Compose` starts both services with real pilot data. Plain Compose uses the empty tracked source file. Stop services before running local processes on the same ports. API fixtures independently require `FIXTURE_MODE=true` in development and are forbidden in production. Keep provider settings and credentials in ignored configuration.
 
 From `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`; use an existing focused Playwright smoke when UI behavior changes (Chromium installation is local, not a remote CI loop). For your backend modules: from root, `uv run --project backend ruff check backend scripts`, `uv run --project backend pytest backend/tests -q`. Inspect/stage your files, commit, push and open a focused PR with requirement IDs, evidence and contract changes; merge only with authorization and passing checks. Do not poll remote CI.
 
@@ -97,18 +138,21 @@ From `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run buil
 ```text
 You are Person 2's coding agent in an independent WasteLink clone. Read all
 of Roadmap.md, AGENTS.md, docs/PERSON_2.md and docs/API_CONTRACT.md; inspect
-Git status and existing code. Preserve local changes. Sync clean main and
-use feat/p2-ui-integration (or a new scoped feat/p2-* branch). Start only
-Person 2's Sprint 1 P0 scope: build on the existing four-screen React,
-TypeScript, Vite, Tailwind, MapLibre and EN/TR app, improve fixture-driven
-integration/states and prototype route/calculation functions in your owned
-domain folders. Do not wait for EEA access or pilot selection: Person 1 owns
-those tasks, facility intelligence, material rules, matching and ranking.
-Follow the documented live/target API schemas; use explicit non-production
-fixtures for missing endpoints. Coordinate shared routes/schemas/config and
+Git status, remote branches/open PRs/issues and current requirement statuses.
+Preserve local changes. Sync clean main and use a new scoped feat/p2-* branch.
+Read this guide's current cross-person contribution log before choosing work.
+Skip VERIFIED integration: routers, profiles, candidate filters/map connection
+and simulator were connected by Person 1 in 6bf6e61, reusing your existing engines.
+Continue only the recorded remainder: validated commercial/emission-factor
+evidence, remaining localization/accessibility/performance/unit checks and the
+explicitly assigned submission tasks. Keep Person 2 ownership; do not rebuild
+completed features or merge an old branch over newer main. Follow the live
+OpenAPI/contracts; original source-language evidence remains explicit. Use
+fixtures only for labelled development/testing. Coordinate shared routes/config and
 API changes; never overwrite Person 1's files, datasets or commits.
 No redesign, database, new framework/service, expanded Sprint 0, extensive
 docs/tests or remote CI polling. Run relevant local checks, commit and push
 one meaningful checkpoint; merge only with authorization and passing checks.
-Stop at your Sprint 1 acceptance criteria and report actual results/gaps.
+Record owner/contributor/status/files/tests/remaining work and commit/PR for
+every task. Report actual results/gaps; never mark unverified work complete.
 ```

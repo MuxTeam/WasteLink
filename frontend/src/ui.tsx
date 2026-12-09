@@ -107,10 +107,10 @@ export function Dialog({ onClose }: { onClose: () => void }) {
       </p>
       <p>
         {t(
-          "This is the Sprint 0 foundation. Development fixtures are synthetic. Financial, environmental and matching results are not yet available.",
+          "The live pilot shows sourced facilities and low-confidence research leads. Calculations use explicit scenario assumptions and configured road data. Missing inputs remain unknown; development fixtures are synthetic.",
         )}
       </p>
-      <Badge tone="teal">{t("Foundation \u00B7 Sprint 0")}</Badge>
+      <Badge tone="teal">{t("Live pilot · research leads")}</Badge>
     </dialog>
   );
 }

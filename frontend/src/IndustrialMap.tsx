@@ -71,7 +71,8 @@ export function IndustrialMap({
         "bottom-right",
       );
       instance.on("error", () => setFailed(true));
-      instance.on("load", () => setLoaded(true));
+      // Plot facilities when the style is ready; slow raster tiles must not hide real records.
+      instance.on("style.load", () => setLoaded(true));
       const resize = new ResizeObserver(() => instance.resize());
       resize.observe(container.current);
       return () => {
@@ -111,7 +112,7 @@ export function IndustrialMap({
       el.style.setProperty("--marker-color", colors[f.sector] || "#29746d");
       el.setAttribute(
         "aria-label",
-        language === "tr" ? `${f.name} tesisini se?` : `Select ${f.name}`,
+        language === "tr" ? `${f.name} tesisini seç` : `Select ${f.name}`,
       );
       el.setAttribute("aria-pressed", String(f.id === selected));
       el.onclick = () => onSelect(f.id);
@@ -177,7 +178,16 @@ export function IndustrialMap({
         <span className="live-dot" />
         <div>
           <strong>{t("Rhine\u2013Ruhr, Germany")}</strong>
-          <small>{t("Pilot candidate \u00B7 feasibility review")}</small>
+          <small>
+            {t(
+              connection &&
+                !connection.evidence.some(
+                  (item) => item.reliability === "fixture",
+                )
+                ? "Geographic candidate link · not a road route"
+                : "Pilot candidate \u00B7 feasibility review",
+            )}
+          </small>
         </div>
       </div>
       <div className="map-tools">
@@ -205,7 +215,15 @@ export function IndustrialMap({
           aria-pressed={flows}
         >
           <Layers size={16} />
-          {t(flows ? "Hide fixture connection" : "Show fixture connection")}
+          {t(
+            connection?.evidence.some((item) => item.reliability === "fixture")
+              ? flows
+                ? "Hide fixture connection"
+                : "Show fixture connection"
+              : flows
+                ? "Hide candidate connection"
+                : "Show candidate connection",
+          )}
         </Button>
       )}
       {failed && (
@@ -216,14 +234,16 @@ export function IndustrialMap({
       <div className="map-legend">
         <strong>{t("INDUSTRIAL SECTORS")}</strong>
         <div>
-          {Object.entries(connection ? colors : { Facilities: "#29746d" }).map(
-            ([sector, color]) => (
-              <span key={t(sector)}>
-                <i style={{ background: color }} />
-                {t(sector)}
-              </span>
-            ),
-          )}
+          {Object.entries(
+            connection?.evidence.some((item) => item.reliability === "fixture")
+              ? colors
+              : { Facilities: "#29746d" },
+          ).map(([sector, color]) => (
+            <span key={t(sector)}>
+              <i style={{ background: color }} />
+              {t(sector)}
+            </span>
+          ))}
         </div>
         {connection && <small>{t("Dashed line ? synthetic connection")}</small>}
       </div>

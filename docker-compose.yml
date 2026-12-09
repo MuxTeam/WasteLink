@@ -4,6 +4,7 @@ services:
     environment:
       FACILITY_FILE: /data/facilities.json
       FIXTURE_MODE: ${FIXTURE_MODE:-false}
+      OSRM_BASE_URL: ${OSRM_BASE_URL:-}
       CORS_ORIGINS: '["http://localhost:5173"]'
     volumes:
       - ./data/processed:/data:ro

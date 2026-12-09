@@ -368,7 +368,7 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 - [x] **Kişi 1:** Tesis profilleri, kaynak takibi ve güvenilirlik durumları.
 - [x] **Kişi 1:** Kaynaklı malzeme uyumluluk kuralları.
 - [x] **Kişi 1:** Eksik veri yönetimi.
-- [ ] **Kişi 2:** Paralel olarak İngilizce dashboard iskeleti, MapLibre harita bileşeni, fixture tabanlı API istemcisi ve rota/hesaplama prototipi.
+- [x] **Kişi 2:** Paralel olarak İngilizce dashboard iskeleti, MapLibre harita bileşeni, fixture tabanlı API istemcisi ve rota/hesaplama prototipi.
 
 **Çıkış kriteri:** En az 100 gerçek tesis ve kaynak gösterilebilen 10 uyumluluk kuralı hedefi. Yetersiz veri durumunda kapsam küçültülür, kayıt uydurulmaz.
 
@@ -378,9 +378,9 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 - [x] **Kişi 1:** Uyumluluk ve aday eşleştirme motoru.
 - [x] **Kişi 1:** Coğrafi aday filtreleri.
-- [ ] **Kişi 2:** Gerçek yol ağı mesafesi (OSRM) ve rota sonucunun API üzerinden sağlanması.
-- [ ] **Kişi 2:** Ekonomik fizibilite, tarafların ayrı kazançları ve taşıma CO₂e hesabı.
-- [ ] **Kişi 2:** Mevcut / önerilen senaryo karşılaştırması.
+- [x] **Kişi 2:** Gerçek yol ağı mesafesi (OSRM) ve rota sonucunun API üzerinden sağlanması.
+- [x] **Kişi 2:** Ekonomik fizibilite, tarafların ayrı kazançları ve taşıma CO₂e hesabı.
+- [x] **Kişi 2:** Mevcut / önerilen senaryo karşılaştırması.
 - [x] **Kişi 1:** Tehlikeli ve belirsiz malzeme engelleme, eşleştirme ve veri testleri.
 - [ ] **Kişi 2:** Ekonomik/lojistik/çevresel hesaplama birim testleri ve kaynaklı emisyon faktörleri.
 
@@ -388,13 +388,15 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 
 #### Sprint 3 — Frontend & Integration (10–11 Aralık)
 
+**Yetkili çapraz katkı (9 Aralık, 6bf6e61):** Asıl sahip **Kişi 2**, uygulayan **Kişi 1**. FR-031/032/033/034/035/038/041/042/044/049/050/051/052/053 ve NFR-010 pilot entegrasyon kapsamında VERIFIED: mevcut Kişi 2 motorları/router'ları kayıtlı, gerçek profil/620 aday arayüzü, tesis/malzeme/mesafe filtreleri, coğrafi harita bağlantısı ve mevcut simülatör canlı API'ye bağlı. 60 backend + 6 frontend testi, 4 canlı tarayıcı testi ve mevcut fixture smoke testi geçti; gerçek OSRM rota örneği 42.1024 km. Varsayımsal senaryo maliyetleri işletme gerçeği değildir; faktör yoksa emisyon bilinmiyor. FR-045/056 ve NFR-014/017 IN_PROGRESS: gerçek faktör/ticari kanıt ve kapsamlı erişilebilirlik/performans/dil-birim doğrulaması sürüyor. Değişen dosyalar, her görevin kanıtı/kalanı ve önceki Kişi 2 katkıları `docs/PERSON_2.md` tablosundadır. Sonraki ajan VERIFIED işleri tekrarlamamalı; issue #11 ve güncel main/PR durumunu önce kontrol etmelidir.
+
 **Kişi 1 entegrasyon hazırlığı (9 Aralık):** Yerel HTTP ve Docker üzerinden 486 detay/profil, 1.157 tarihsel transfer ve 620 benzersiz aday doğrulandı. Kararlı aday kimlikleri, düşük güven alanı ve birlikte çalışan malzeme/tesis/coğrafi mesafe filtreleri hazır. Taze indirme aynı veri dosyalarını ve kimlikleri üretir. `scripts/import_prtr.ps1 -Compose` gerçek pilotu ortak config değiştirmeden başlatır; `scripts/verify_pilot.py` tam HTTP kontrolünü tekrarlar. Kişi 1 API devrine hazır; Kişi 2 canlı profil/aday adaptörleri, arayüz bağlantıları ve rota/senaryo router kayıtlarını tamamlamalıdır. Ekonomik sıralama/gerçek malzeme kabulü tamamlanmış sayılmaz.
 
-- [ ] **Kişi 2:** Profesyonel İngilizce dashboard ve tesis haritası.
-- [ ] **Kişi 2:** Tesis arama, sektör filtresi ve detay ekranı; Kişi 1 ilgili veri API’lerini sağlar.
-- [ ] **Kişi 2:** Eşleşme listesi, gerekçe ve veri kaynağı gösterimi; Kişi 1 ilgili eşleşme API’lerini sağlar.
-- [ ] **Kişi 2:** Ekonomik/çevresel senaryo simülatörü.
-- [ ] **Kişi 2 (Kişi 1 API desteği):** Frontend-backend entegrasyonu.
+- [x] **Kişi 2:** Profesyonel İngilizce dashboard ve tesis haritası.
+- [x] **Kişi 2:** Tesis arama, sektör filtresi ve detay ekranı; Kişi 1 ilgili veri API’lerini sağlar.
+- [x] **Kişi 2:** Eşleşme listesi, gerekçe ve veri kaynağı gösterimi; Kişi 1 ilgili eşleşme API’lerini sağlar.
+- [x] **Kişi 2:** Ekonomik/çevresel senaryo simülatörü.
+- [x] **Kişi 2 (Kişi 1 API desteği):** Frontend-backend entegrasyonu.
 - [x] **Kişi 1:** Gerçek veri üzerinde aday sonuçlarını iyileştir, veri ve algoritma kanıtlarını hazırla; entegrasyon hatalarını gider.
 
 **Çıkış kriteri:** Baştan sona çalışan İngilizce kullanıcı senaryosu.

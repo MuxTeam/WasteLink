@@ -30,7 +30,9 @@ import {
   getFacilities,
   opportunityFixture,
   type Facility,
+  type Opportunity,
 } from "./api";
+import { FacilityProfile } from "./FacilityProfile";
 import { ImpactSimulator } from "./ImpactSimulator";
 import { OpportunityExplorer } from "./OpportunityExplorer";
 import { en, t, getLocale, setLocale } from "./i18n";
@@ -53,7 +55,11 @@ export function App() {
       en.pages.findIndex((_, i) => window.location.hash === `#${i}`),
     ),
   );
-  const [demo, setDemo] = useState(allowFixtures);
+  const [demo, setDemo] = useState(
+    allowFixtures &&
+      new URLSearchParams(location.search).get("fixtures") === "1",
+  );
+  const [connection, setConnection] = useState<Opportunity>();
   const [sourceRecords, setRecords] = useState<Facility[]>([]);
   const records = demo ? fixtures : sourceRecords;
   const [query, setQuery] = useState("");
@@ -178,8 +184,8 @@ export function App() {
           <div className="user">
             <div className="avatar">{t("WL")}</div>
             <div>
-              <strong>{t("Foundation workspace")}</strong>
-              <small>{t("Shared \u00B7 Sprint 0")}</small>
+              <strong>{t("Pilot workspace")}</strong>
+              <small>{t("Live integration")}</small>
             </div>
             <ShieldCheck size={17} />
           </div>
@@ -277,6 +283,7 @@ export function App() {
                 setQuery("");
                 setSector("All sectors");
                 setRecords([]);
+                setConnection(undefined);
               }}
             >
               {demo ? t("View source data") : t("Use development fixtures")}
@@ -421,7 +428,7 @@ export function App() {
                   <IndustrialMap
                     facilities={facilities}
                     selected={selected?.id}
-                    connection={demo ? opportunityFixture.data[0] : undefined}
+                    connection={demo ? opportunityFixture.data[0] : connection}
                     language={language}
                     onSelect={select}
                   />
@@ -578,22 +585,11 @@ export function App() {
                   <h2>{t("Material profile")}</h2>
                   <Tooltip text="Sector-level inference is not confirmed facility supply or demand." />
                 </div>
-                <div className="material-columns">
-                  <div>
-                    <span className="eyebrow">{t("POTENTIAL OUTPUTS")}</span>
-                    <EmptyState title={t("Awaiting evidence")}>
-                      {t("Source-supported sector profiles will appear here.")}
-                    </EmptyState>
-                  </div>
-                  <div>
-                    <span className="eyebrow">
-                      {t("MATERIAL REQUIREMENTS")}
-                    </span>
-                    <EmptyState title={t("Not yet established")}>
-                      {t("Buyer demand requires independent verification.")}
-                    </EmptyState>
-                  </div>
-                </div>
+                <FacilityProfile
+                  key={`${demo}/${selected?.id}`}
+                  facility={selected}
+                  demo={demo}
+                />
               </section>
               <section className="surface provenance">
                 <div className="section-heading">
@@ -630,7 +626,20 @@ export function App() {
             </div>
           </section>
         )}
-        {page === 2 && <OpportunityExplorer demo={demo} />}
+        {page === 2 && (
+          <OpportunityExplorer
+            key={String(demo)}
+            demo={demo}
+            facilities={records}
+            onSelect={(item) => {
+              setConnection(item);
+              setSelectedId(item.producer_id);
+              setQuery("");
+              setSector("All sectors");
+              navigate(0);
+            }}
+          />
+        )}
         {page === 3 && (
           <ImpactSimulator
             key={String(demo)}
@@ -644,7 +653,7 @@ export function App() {
             <i /> {t(en.slogan)}
           </span>
           <span>
-            {t("Foundation v0.1")}
+            {t("Pilot v0.2")}
             <ChevronDown size={12} />
           </span>
         </footer>

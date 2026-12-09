@@ -13,7 +13,7 @@ WasteLink explores potential industrial waste-to-resource exchanges using open d
 
 **Use your own clone, coding agent and feature branch.** [Person 1 instructions](docs/PERSON_1.md) cover data, facility intelligence and matching; [Person 2 instructions](docs/PERSON_2.md) cover frontend/design/EN-TR/maps, logistics, economics and environment. Each guide includes exact FR/NFR ownership, sprint tasks, files, startup, acceptance criteria and a copy-ready agent prompt. [Shared API contracts, JSON schemas and non-production fixtures](docs/API_CONTRACT.md) allow parallel work without waiting for real data.
 
-Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Coordinate shared routes/schemas/configuration and cross-owner edits before implementation. Keep the existing simplified stack; this handoff does not start Sprint 1. See [AGENTS.md](AGENTS.md) for merge/check safety rules.
+Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Inspect remote work and the contribution log; skip verified tasks. Coordinate shared routes/schemas/configuration and cross-owner edits. Follow the explicitly assigned scope and [AGENTS.md](AGENTS.md) merge/check safety rules.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ Before each new task, preserve local changes, fetch and fast-forward clean `main
 ```
 
 Requires uv, Docker and repository access; the first run downloads the checksum-pinned
-official archive. Open **http://localhost:5173**, choose **source mode**; API docs:
+official archive. Open **http://localhost:5173** (source mode is now the default); API docs:
 **http://localhost:8000/docs**. This selects the 486-facility / 620-candidate pilot using
 the existing read-only mount and an ignored Compose override. Use the same command
 for restarts. Verify with `uv run --project backend python scripts/verify_pilot.py`.
@@ -31,7 +31,7 @@ for restarts. Verify with `uv run --project backend python scripts/verify_pilot.
 |---|---|---|
 | Real pilot | Command above; UI source mode | 486 sourced facilities, 620 low-confidence candidates; zero approved exchanges |
 | Empty source | Plain `docker compose up -d --build --wait` with default config | Tracked `facilities.json` is `[]`; no source data is bundled |
-| Development fixtures | UI fixture mode; API fixtures independently require `FIXTURE_MODE=true` | Synthetic records only; no real stock/demand; API fixtures forbidden in production |
+| Development fixtures | Explicit development toggle or `?fixtures=1`; API fixtures independently require `FIXTURE_MODE=true` | Synthetic records only; no real stock/demand; API fixtures forbidden in production |
 
 The archive and generated records stay Git-ignored under their source terms; retain
 attribution and the original archive. Startup preserves `.env` and shared Compose.
@@ -90,6 +90,13 @@ Frontend, from `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `np
 **Person 1:** obtain actual material/quality/availability and receiver acceptance evidence before approving exchanges; economic ranking needs evaluated scenarios. The import, sector hypotheses, conditional rules and geographic matching API work.
 
 **Person 2:** review the EN/TR UI, connect source files to facility views, and implement routing/economics/environmental features in the roadmap's assigned sprints. Resolve the competition's 3–5-member requirement and submission conditions.
+
+**Cross-person checkpoint 6bf6e61:** Person 1 connected live profiles/candidates/filters
+and registered Person 2's existing routing/calculation modules. The existing simulator
+now reaches the live API. Set `OSRM_BASE_URL` in your ignored `.env`/environment for
+road routing; no provider means explicit incomplete results. No commercial rates,
+inventory or emission factors are supplied by default. Person 2 retains ownership;
+read their [current contribution log and remaining work](docs/PERSON_2.md) before coding.
 
 All 65 FR / 20 NFR identifiers and primary owners remain in [Roadmap.md](Roadmap.md). [AGENTS.md](AGENTS.md) defines the deadline-first workflow. [Short completion report](docs/SPRINT_0_COMPLETION_REPORT.md) records the earlier foundation checkpoint. Do not start further sprints automatically.
 

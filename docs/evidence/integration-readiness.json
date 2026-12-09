@@ -21,9 +21,8 @@
   "tests": 58,
   "person_1_api_ready": true,
   "remaining_integration": [
-    "Person 2 live profile/opportunity fetch adapters and UI/map connections",
-    "Person 2/shared route and calculation router registration",
-    "Evaluated road/economic scenarios; confirmed material/supply/demand/permits"
+    "Validated commercial/material/factor evidence and scenario applicability",
+    "Broader accessibility/performance/localization checks and joint acceptance; see PERSON_2.md"
   ],
   "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed",
   "zero_distance_review": {
@@ -51,5 +50,54 @@
     ],
     "source": "Umweltbundesamt / thru.de, pinned 2024 PRTR source; source_sha256 above",
     "limits": "Site boundaries, exact gates, haul, material exchange and company independence for commercial purposes remain unverified; preserve source coordinates and existing co-location limitation. No source records or candidate counts changed."
+  },
+  "cross_person_integration": {
+    "date": "2026-12-09",
+    "original_owner": "Person 2",
+    "actual_contributor": "Person 1",
+    "implementation_commit": "6bf6e61",
+    "branch": "feat/p1-live-integration",
+    "issue": 11,
+    "preexisting_person_2_work": [
+      "#6 UI/localization/fixtures",
+      "#7 OSRM router/engine",
+      "#8 calculations/ImpactSimulator"
+    ],
+    "completed": [
+      "register existing routers",
+      "live profile UI",
+      "620-candidate explorer with material/facility/radius/search filters",
+      "candidate geographic map link",
+      "existing simulator live API",
+      "source mode by default; explicit DEV fixtures"
+    ],
+    "tests": {
+      "backend": 60,
+      "frontend_unit": 6,
+      "live_browser": 4,
+      "existing_fixture_browser": 1
+    },
+    "actual_osrm_route": {
+      "road_distance_km": "42.1024",
+      "duration_seconds": "1711.1",
+      "provider": "https://router.project-osrm.org/",
+      "profile": "driving",
+      "kind": "estimated road-network route, not geographic distance or measured truck haul"
+    },
+    "scenario_browser": "Explicit hypothetical quantity/costs and real OSRM legs; monetary outputs modelled; no factor supplied so emissions null/status incomplete",
+    "pilot_counts_unchanged": {
+      "facilities": 486,
+      "historical_transfers": 1157,
+      "candidates": 620,
+      "approved_exchanges": 0
+    },
+    "active_conflicts_skipped": [],
+    "stale_branch_not_merged": "origin/feat/p2-ui-integration predates newer simulator on main",
+    "remaining": [
+      "validated factor/commercial/material evidence",
+      "full accessibility/performance/localization/currency-unit audit",
+      "submission materials and final joint release"
+    ],
+    "screenshots": "Ignored frontend/test-results: live desktop, Turkish mobile, simulator and road-assumption scenario"
   }
 }
