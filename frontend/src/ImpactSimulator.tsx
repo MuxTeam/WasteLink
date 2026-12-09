@@ -351,6 +351,11 @@ export function ImpactSimulator({
         }}
       >
         <h2>{t("Define the exchange.")}</h2>
+        <p className="callout">
+          {t(
+            "Scenario quantities are user assumptions, not historical inventory. Candidates are not approved exchanges.",
+          )}
+        </p>
         <p>
           {t(
             "Blank inputs remain unknown. Enter zero only when the value is known to be zero.",

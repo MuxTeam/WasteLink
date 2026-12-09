@@ -1,6 +1,18 @@
 import turkish from "./tr.json";
 
 export type Locale = "en" | "tr";
+export const materialNames: Record<string, string> = {
+  ferrous_filings: "Ferrous filings",
+  aluminium_filings: "Aluminium filings",
+  copper_filings: "Copper filings",
+  container_glass: "Container glass",
+  flat_glass: "Flat glass",
+  clean_wood: "Clean wood",
+  recyclable_paper: "Recyclable paper",
+  pe_flexible: "Flexible PE",
+  pp_flexible: "Flexible PP",
+  mixed_po_flexible: "Mixed flexible polyolefins",
+};
 let locale: Locale = "en";
 try {
   if (localStorage.getItem("wastelink.locale") === "tr") locale = "tr";

@@ -84,11 +84,55 @@ export interface EvaluationResult extends AnalysisResult {
   assumptions: string[];
 }
 export interface Opportunity extends AnalysisResult {
+  id?: string;
+  confidence?: "low";
+  material_key?: string;
+  material_code?: string;
+  geographic_distance_km?: string;
   producer_id: string;
   consumer_id: string;
   rule_id: string;
   explanation: string;
   evaluation: EvaluationResult | null;
+}
+
+export interface MaterialFlow {
+  material_code: string | null;
+  hazard: "non_hazardous" | "hazardous" | "unknown";
+  quantity_tonnes: string | null;
+  period: "year" | "month" | "batch" | null;
+  evidence: Evidence;
+}
+export interface Profile {
+  facility: Facility;
+  potential_outputs: MaterialFlow[];
+  material_requirements: MaterialFlow[];
+  limitations: string[];
+}
+
+async function getSource<T>(
+  path: string,
+  signal?: AbortSignal,
+): Promise<Envelope<T>> {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error("Source service unavailable. Try again.");
+  const result: Envelope<T> = await response.json();
+  if (result.meta.fixture)
+    throw new Error("Source service returned development fixtures.");
+  return result;
+}
+export function getProfile(id: string, signal?: AbortSignal) {
+  return getSource<Profile>(
+    `/api/v1/facilities/${encodeURIComponent(id)}/profile`,
+    signal,
+  );
+}
+export function getOpportunities(
+  filters: Record<string, string> = {},
+  signal?: AbortSignal,
+) {
+  const query = new URLSearchParams(filters);
+  return getSource<Opportunity[]>(`/api/v1/opportunities?${query}`, signal);
 }
 const fixtureEvidence: Evidence = {
   source_url: null,

@@ -965,11 +965,81 @@ dd {
   display: grid;
   gap: 8px;
 }
+.candidate-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.candidate-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.candidate-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+}
+.opportunity-list {
+  max-height: 640px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.opportunity-list small {
+  display: block;
+  margin-top: 7px;
+  font-weight: 400;
+  opacity: 0.75;
+}
+.candidate-source {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.flow-card {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.flow-card p {
+  margin: 8px 0;
+}
+.flow-card ul {
+  padding-left: 18px;
+  font-size: 12px;
+}
+.flow-card summary {
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .candidate-filters {
+    grid-template-columns: 1fr;
+  }
+}
 .opportunity-list .button {
   justify-content: flex-start;
   text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+.opportunity-list .button[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+.candidate-evidence {
+  margin: 18px 0;
+}
+.candidate-evidence summary {
+  cursor: pointer;
+  color: var(--teal);
 }
 .opportunity-limitations {
   display: grid;
