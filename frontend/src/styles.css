@@ -1145,6 +1145,54 @@ td .empty-state {
   flex-direction: column;
   gap: 20px;
 }
+.simulation-fields,
+.simulation-fields details {
+  display: grid;
+  min-inline-size: 0;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+}
+.simulator-grid > .scenario-form {
+  align-self: start;
+}
+.simulation-fields legend,
+.simulation-fields summary {
+  font-weight: 600;
+}
+.simulation-fields summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.simulation-fields label,
+.simulation-fields input,
+.simulation-fields select {
+  min-inline-size: 0;
+}
+.simulation-fields select {
+  max-inline-size: 100%;
+}
+.simulation-values,
+.simulation-notes {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.simulation-values > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.simulation-values dd {
+  text-align: end;
+  margin: 0;
+  min-inline-size: 0;
+}
+.simulation-notes {
+  list-style: disc;
+  padding-inline-start: 20px;
+}
 .comparison-chart {
   margin: 24px 0 12px;
   padding: 30px 20px;
