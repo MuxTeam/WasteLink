@@ -15,7 +15,6 @@ import {
   Factory,
   FlaskConical,
   Globe2,
-  Info,
   Map,
   Moon,
   Network,
@@ -27,24 +26,15 @@ import {
   X,
 } from "lucide-react";
 import {
-  evaluationFixture,
   fixtures,
   getFacilities,
   opportunityFixture,
   type Facility,
 } from "./api";
+import { ImpactSimulator } from "./ImpactSimulator";
 import { OpportunityExplorer } from "./OpportunityExplorer";
 import { en, t, getLocale, setLocale } from "./i18n";
-import {
-  Badge,
-  Button,
-  ComparisonChart,
-  Dialog,
-  EmptyState,
-  Metric,
-  Skeleton,
-  Tooltip,
-} from "./ui";
+import { Badge, Button, Dialog, EmptyState, Skeleton, Tooltip } from "./ui";
 const icons = [Map, Factory, Network, FlaskConical];
 const allowFixtures = import.meta.env.DEV;
 const IndustrialMap = lazy(() =>
@@ -76,8 +66,6 @@ export function App() {
   const [loading, setLoading] = useState(!allowFixtures);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
-  const [scenarioDraft, setScenarioDraft] = useState<FormData>();
-  const [scenarioError, setScenarioError] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
@@ -289,8 +277,6 @@ export function App() {
                 setQuery("");
                 setSector("All sectors");
                 setRecords([]);
-                setScenarioDraft(undefined);
-                setScenarioError(false);
               }}
             >
               {demo ? t("View source data") : t("Use development fixtures")}
@@ -646,221 +632,11 @@ export function App() {
         )}
         {page === 2 && <OpportunityExplorer demo={demo} />}
         {page === 3 && (
-          <section className="simulator-grid">
-            <form
-              className="surface scenario-form"
-              onChange={() => {
-                setScenarioDraft(undefined);
-                setScenarioError(false);
-              }}
-              onSubmit={(e) => {
-                e.preventDefault();
-                const draft = new FormData(e.currentTarget);
-                const invalid =
-                  Number(draft.get("quantity")) <= 0 ||
-                  !String(draft.get("assumptions")).trim();
-                setScenarioError(invalid);
-                setScenarioDraft(invalid ? undefined : draft);
-              }}
-            >
-              <span className="eyebrow">{t("SCENARIO BUILDER")}</span>
-              <h2>{t("Define the exchange.")}</h2>
-              <p>{t("Make assumptions explicit before comparing outcomes.")}</p>
-              <label>
-                {t("Scenario name")}
-                <input
-                  required
-                  name="name"
-                  placeholder={t("e.g. Regional material recovery")}
-                />
-              </label>
-              <div className="form-pair">
-                <label>
-                  {t("Material quantity")}
-                  <span className="input-unit">
-                    <input
-                      required
-                      type="number"
-                      min="0"
-                      name="quantity"
-                      step="any"
-                      max="1000000"
-                      placeholder={t("0")}
-                    />
-                    <span>{t("tonnes")}</span>
-                  </span>
-                </label>
-                <label>
-                  {t("Road distance")}
-                  <span className="input-unit">
-                    <input
-                      required
-                      type="number"
-                      min="0"
-                      name="distance"
-                      aria-describedby="road-distance-source"
-                      step="any"
-                      max="20000"
-                      placeholder={t("0")}
-                    />
-                    <span>{t("km")}</span>
-                  </span>
-                </label>
-              </div>
-              <p id="road-distance-source" className="footnote">
-                {t(
-                  "Enter a road distance manually. Live routing is unavailable in this simulator.",
-                )}
-              </p>
-              <label>
-                {t("Analysis period")}
-                <select name="period" required defaultValue="">
-                  <option value="" disabled>
-                    {t("Select a period")}
-                  </option>
-                  <option value="month">{t("Month")}</option>
-                  <option value="year">{t("Year")}</option>
-                  <option value="batch">{t("Batch")}</option>
-                </select>
-              </label>
-              <label>
-                {t("Currency")}
-                <select name="currency">
-                  <option value="EUR">{t("EUR \u00B7 Euro")}</option>
-                  <option value="TRY">{t("TRY \u00B7 Turkish lira")}</option>
-                </select>
-              </label>
-              <label>
-                {t("Assumptions")}
-                <textarea
-                  required
-                  name="assumptions"
-                  placeholder={t(
-                    "Record material quality, substitution ratio, processing and baseline assumptions\u2026",
-                  )}
-                  rows={4}
-                />
-              </label>
-              <div className="callout">
-                <Info size={18} />
-                <p>
-                  {t(
-                    "Costs and emission factors need dated sources. No default savings or carbon claims are applied.",
-                  )}
-                </p>
-              </div>
-              <Button className="primary" type="submit">
-                {t("Review scenario parameters")}
-                <ArrowRight size={16} />
-              </Button>
-              {scenarioError && (
-                <p className="scenario-message" role="alert">
-                  {t("Enter a positive quantity and a nonblank assumption.")}
-                </p>
-              )}
-              {scenarioDraft && (
-                <p className="scenario-message" role="status">
-                  <strong>{String(scenarioDraft.get("name"))}</strong>
-                  <br />
-                  {new Intl.NumberFormat(language).format(
-                    Number(scenarioDraft.get("quantity")),
-                  )}{" "}
-                  {t("tonnes")}
-                  {" · "}
-                  {new Intl.NumberFormat(language).format(
-                    Number(scenarioDraft.get("distance")),
-                  )}{" "}
-                  km
-                  {" · "}
-                  {t(
-                    { month: "Month", year: "Year", batch: "Batch" }[
-                      String(scenarioDraft.get("period"))
-                    ] ?? "",
-                  )}
-                  {" · "}
-                  {String(scenarioDraft.get("currency"))}
-                  <br />
-                  {t(
-                    "Parameters reviewed locally. No results have been generated.",
-                  )}
-                </p>
-              )}
-            </form>
-            <div className="simulator-results">
-              <div className="surface">
-                <div className="section-heading">
-                  <h2>{t("Scenario comparison")}</h2>
-                  <Badge>{t("Awaiting calculation")}</Badge>
-                </div>
-                <div className="metrics-row">
-                  <Metric
-                    label={t("Net system benefit")}
-                    value="—"
-                    note={t("Analysis period")}
-                  />
-                  <Metric
-                    label={t("Transport activity")}
-                    value="—"
-                    note={t("tonne-kilometres")}
-                  />
-                  <Metric
-                    label={t("Transport emissions")}
-                    value="—"
-                    note={t("kg CO?e")}
-                  />
-                </div>
-                {demo && (
-                  <div className="callout">
-                    <FlaskConical size={18} />
-                    <div>
-                      <Badge>{t("Fixture preview")}</Badge>
-                      <p>{t(evaluationFixture.data.route.limitations[0])}</p>
-                      <p>
-                        {t(evaluationFixture.data.evidence[0].limitations[0])}
-                      </p>
-                    </div>
-                  </div>
-                )}
-                <ComparisonChart />
-                <div className="chart-legend">
-                  <span>
-                    <i />
-                    {t("Baseline")}
-                  </span>
-                  <span>
-                    <i />
-                    {t("Proposed exchange")}
-                  </span>
-                </div>
-              </div>
-              <section className="surface">
-                <h2>{t("One boundary. A fair comparison.")}</h2>
-                <p>
-                  {t(
-                    "Evaluate the baseline and proposed exchange over the same period, material quantity and system boundary.",
-                  )}
-                </p>
-                <div className="comparison-notes">
-                  <div>
-                    <span>{t("ECONOMICS")}</span>
-                    <p>
-                      {t(
-                        "Avoided disposal + avoided virgin material \u2212 transport \u2212 processing \u2212 additional costs.",
-                      )}
-                    </p>
-                  </div>
-                  <div>
-                    <span>{t("ENVIRONMENT")}</span>
-                    <p>
-                      {t(
-                        "Transport activity \u00D7 sourced emission factor. Lifecycle impacts require a separate evidence base.",
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </section>
+          <ImpactSimulator
+            key={String(demo)}
+            demo={demo}
+            facilities={records}
+          />
         )}
         <footer>
           <span>

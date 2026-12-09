@@ -141,24 +141,93 @@ test("loading state is visible before source records resolve", async ({
   await expect(page.getByText("No facilities found")).toBeVisible();
 });
 
-test("scenario draft never invents calculated results", async ({ page }) => {
+test("scenario simulator reports an unregistered service without inventing results", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/scenarios/evaluate", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.goto("/#3");
-  await page.getByLabel("Scenario name").fill("Development draft");
-  await page.getByLabel("Material quantity").fill("10");
-  await page.getByLabel("Road distance").fill("25");
+  await page.getByLabel("Material quantity (tonnes)").fill("10");
   await page.getByLabel("Analysis period").selectOption("batch");
-  await page
-    .getByLabel("Assumptions")
-    .fill("Fixture inputs, no verified material evidence.");
-  await page
-    .getByRole("button", { name: "Review scenario parameters" })
-    .click();
-  await expect(page.getByRole("status")).toContainText(
-    "No results have been generated",
+  await page.getByRole("button", { name: "Calculate scenario" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "The calculation endpoint is awaiting API registration.",
   );
   await expect(
     page.getByText("Awaiting calculation", { exact: true }),
   ).toBeVisible();
+});
+
+test("scenario simulator renders sourced factor scope and unknown outputs", async ({
+  page,
+}, testInfo) => {
+  const route = {
+    distance_km: null,
+    duration_seconds: null,
+    limitations: ["Route endpoints are missing."],
+    evidence: [],
+  };
+  await page.route("**/api/v1/scenarios/evaluate", (request) =>
+    request.fulfill({
+      json: {
+        meta: { fixture: true },
+        data: {
+          status: "incomplete",
+          route,
+          baseline_route: { ...route, distance_km: "50" },
+          economics: {
+            currency: "EUR",
+            producer_net: null,
+            consumer_net: "110",
+            system_net: null,
+            incremental_transport_cost: null,
+          },
+          environment: {
+            recovered_tonnes: "8",
+            residual_tonnes: "2",
+            baseline_transport_kg_co2e: "50",
+            proposed_transport_kg_co2e: null,
+            transport_delta_kg_co2e: null,
+          },
+          emission_factor: {
+            value: "0.1",
+            unit: "kg_CO2e_per_tonne_km",
+            source_url: "https://example.test/factor",
+            reporting_date: "2025-01-01",
+            geography: "Synthetic geography",
+            scope: "Synthetic loaded freight",
+          },
+          period: "batch",
+          transport_boundary: "Synthetic comparison",
+          processing_yield: "0.8",
+          substitution_ratio: "0.5",
+          transport_payer: "producer",
+          processing_payer: "consumer",
+          assumptions: ["Synthetic reference"],
+          limitations: ["Economic comparison inputs are incomplete."],
+        },
+      },
+    }),
+  );
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/#3");
+    await page.getByLabel("Material quantity (tonnes)").fill("10");
+    await page.getByRole("button", { name: "Calculate scenario" }).click();
+    await expect(page.getByText("Incomplete comparison")).toBeVisible();
+    await expect(page.getByText("110 EUR")).toBeVisible();
+    await expect(page.getByText("Synthetic loaded freight")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.screenshot({
+      path: testInfo.outputPath(`simulator-${width}.png`),
+      fullPage: true,
+    });
+  }
+  await page.getByLabel("Switch language").click();
+  await expect(page.getByText("Eksik karşılaştırma")).toBeVisible();
 });
 
 test("fixture previews and map search stay consistent on desktop and mobile", async ({
