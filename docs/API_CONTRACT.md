@@ -12,8 +12,8 @@ This is the single handoff for [Person 1](PERSON_1.md) and [Person 2](PERSON_2.m
 | GET `/api/v1/facilities/{id}` | **Live** | Person 1; Envelope of Facility, 404 if missing |
 | GET `/api/v1/facilities/{id}/profile` | **Live** | Person 1; Envelope of Profile |
 | GET `/api/v1/opportunities?facility_id=&max_distance_km=` | **Live** | Person 1; Envelope of Opportunity[]; conditional sector research leads, always incomplete pending physical review and analysis |
-| POST `/api/v1/routes` | **Planned**, not registered | Person 2; RouteRequest → Envelope of RouteResult |
-| POST `/api/v1/scenarios/evaluate` | Implemented in Person 2's `api/calculations.py`, **not registered** | Person 2; actual input is `economics/calculation.py:CalculationInput` |
+| POST `/api/v1/routes` | **Live**, registered by Person 1 cross-person contribution 6bf6e61 | Person 2; RouteRequest → Envelope of RouteResult |
+| POST `/api/v1/scenarios/evaluate` | **Live**, registered by Person 1 cross-person contribution 6bf6e61 | Person 2; actual input is `economics/calculation.py:CalculationInput` |
 | POST `/api/v1/scenarios` | Validates current ScenarioInput, then **501 ENGINE_NOT_IMPLEMENTED** | Person 2; extend additively to EvaluationInput → Envelope of EvaluationResult during Sprint 2 |
 
 Route/scenario error codes beyond the existing live codes are target contracts: use 422 for invalid parameters, 404 for unknown IDs, 503 for an unavailable upstream/source with no usable response, or 200 with `status: incomplete` for an explicit partial result. The current source-file endpoint returns 503 DATA_UNAVAILABLE on missing/invalid storage, **not** an empty successful list. A valid empty file returns `[]`. Unknown routes currently return 404 HTTP_ERROR, not domain-specific errors.
@@ -82,20 +82,30 @@ const candidates = await (await fetch(`/api/v1/opportunities?${query}`)).json();
 
 Check `response.ok` and the error envelope before using `data`; examples omit error UI.
 Run `uv run --project backend python scripts/verify_pilot.py` for the full HTTP pilot
-check (486 detail/profile responses, 620 IDs, filters and safety labels). Current
-Person 2 `getFacilities()` works through the proxy; its Opportunity interface accepts
-the response with `evaluation: null`. Profile/opportunity fetch adapters and rendering
-are **still Person 2 tasks**: current source-mode profile uses placeholders and the map
-connection uses the fixture only. Render estimated evidence and low confidence; never
-feed historical quantities into simulation as available stock. Road/scenario routers
-also remain unregistered in the current main app; their registration is Person 2/shared
-integration work, not part of Person 1 API readiness. Shared JSON schemas below retain
-the legacy fixture shape while describing the additive opportunity properties.
+check (486 detail/profile responses, 620 IDs, filters and safety labels). Person 1's
+authorized cross-person contribution **6bf6e61** connects source-mode profiles and
+candidate UI/map filters, and registers Person 2's existing routing/calculation routers.
+Source mode is the default. Fixtures require an explicit development action. Existing
+ImpactSimulator is reused; it posts explicit user assumptions to the live evaluator.
+Original ownership stays Person 2; see PERSON_2.md for verified work and remaining tasks.
+Historical totals are never prefilled as available stock. Shared schemas below retain
+the legacy fixture shape while describing additive opportunity properties.
+
+Actual `CalculationInput`: `quantity_tonnes`, optional `currency`/`assumptions`,
+`baseline_route`/`proposed_route` as RouteRequest (or null), and `parameters` containing
+period, common `transport_boundary`, optional rates/payers/yield/substitution,
+`residual_tonnes` and a dated `emission_factor` (or null). This is distinct from the
+earlier planned EvaluationInput below. Use live OpenAPI for the authoritative shape.
+Result adds `baseline_route`, nullable economic/environment values, factor provenance
+and explicit limitations. No factor means null emissions; missing routes/inputs mean
+incomplete analysis. `OSRM_BASE_URL` is optional; unset returns incomplete road results.
+The legacy `/api/v1/scenarios` remains 501 so its old request shape is not repurposed.
 
 Final handoff: [router registration coordination #11](https://github.com/MuxTeam/WasteLink/issues/11)
 is assigned to Person 2 (@MelisCk), with Person 1's acknowledgement of the two imports
 and two `include_router` calls, exact endpoints, schema caveat and real-app test criteria.
-Registration/acknowledgement by Person 2 is still pending; no module changes were made here.
+Registration acceptance is verified by Person 1's authorized assistance (6bf6e61),
+including real-app known-reference and incomplete-provider tests. Person 2 retains ownership.
 The two zero-distance candidates remain: Siempelkamp records share a reported site
 address; Speira's distinct neighbouring addresses share a source coordinate (precision
 caveat). Neither is an identified duplicate or proof of zero haul. Source checks and

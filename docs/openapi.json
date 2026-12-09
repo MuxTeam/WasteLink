@@ -428,10 +428,365 @@
           }
         }
       }
+    },
+    "/api/v1/routes": {
+      "post": {
+        "summary": "Route",
+        "operationId": "route_api_v1_routes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_RouteResult_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenarios/evaluate": {
+      "post": {
+        "summary": "Evaluate",
+        "operationId": "evaluate_api_v1_scenarios_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_dict_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CalculationInput": {
+        "properties": {
+          "quantity_tonnes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity Tonnes"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Assumptions"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/CalculationParameters"
+          },
+          "baseline_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proposed_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "quantity_tonnes",
+          "parameters"
+        ],
+        "title": "CalculationInput"
+      },
+      "CalculationParameters": {
+        "properties": {
+          "period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "batch",
+                  "month",
+                  "year"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "transport_boundary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Boundary"
+          },
+          "disposal_per_tonne": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disposal Per Tonne"
+          },
+          "virgin_material_per_tonne": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Virgin Material Per Tonne"
+          },
+          "processing_per_tonne": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing Per Tonne"
+          },
+          "transport_per_tonne_km": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Per Tonne Km"
+          },
+          "transfer_per_tonne": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Per Tonne"
+          },
+          "extra_cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra Cost"
+          },
+          "processing_yield": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing Yield"
+          },
+          "substitution_ratio": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Substitution Ratio"
+          },
+          "residual_tonnes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Residual Tonnes"
+          },
+          "transport_payer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "producer",
+                  "consumer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Payer"
+          },
+          "processing_payer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "producer",
+                  "consumer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processing Payer"
+          },
+          "emission_factor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransportFactor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "CalculationParameters"
+      },
       "CandidateOpportunity": {
         "properties": {
           "status": {
@@ -541,6 +896,40 @@
           "meta"
         ],
         "title": "Envelope[Profile]"
+      },
+      "Envelope_RouteResult_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RouteResult"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[RouteResult]"
+      },
+      "Envelope_dict_": {
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[dict]"
       },
       "Envelope_dict_str__str__": {
         "properties": {
@@ -774,9 +1163,9 @@
               {
                 "type": "string",
                 "enum": [
-                  "year",
+                  "batch",
                   "month",
-                  "batch"
+                  "year"
                 ]
               },
               {
@@ -862,6 +1251,69 @@
         ],
         "title": "Reliability"
       },
+      "RouteRequest": {
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Facility"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Facility"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "RouteRequest"
+      },
+      "RouteResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "not_implemented"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          }
+        },
+        "type": "object",
+        "title": "RouteResult"
+      },
       "ScenarioInput": {
         "properties": {
           "quantity_tonnes": {
@@ -912,6 +1364,61 @@
           "assumptions"
         ],
         "title": "ScenarioInput"
+      },
+      "TransportFactor": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "const": "kg_CO2e_per_tonne_km",
+            "title": "Unit"
+          },
+          "source_url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Source Url"
+          },
+          "reporting_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Reporting Date"
+          },
+          "geography": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Geography"
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "unit",
+          "source_url",
+          "reporting_date",
+          "geography",
+          "scope"
+        ],
+        "title": "TransportFactor"
       },
       "ValidationError": {
         "properties": {
