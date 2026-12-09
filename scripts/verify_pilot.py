@@ -107,6 +107,19 @@ def verify(base_url: str) -> dict:
         assert get("/api/v1/opportunities", max_distance_km=radius) == [
             o for o in opportunities if Decimal(o["geographic_distance_km"]) <= radius
         ]
+    zero_distance = [
+        o for o in opportunities if Decimal(o["geographic_distance_km"]) == 0
+    ]
+    assert {o["id"] for o in zero_distance} == {
+        "opp-510fcb7797de3bafa22b863f",
+        "opp-2fd9e6666e60f024acca40a8",
+    }
+    # Reviewed distinct PRTR entities sharing source coordinates; never deduplicate by location.
+    for opportunity in zero_distance:
+        assert any(
+            "Co-located registry coordinates" in note
+            for note in opportunity["limitations"]
+        )
     for sector in sorted({f["sector"] for f in facilities}):
         assert get("/api/v1/facilities", sector=sector) == [
             f for f in facilities if f["sector"] == sector
@@ -130,6 +143,7 @@ def verify(base_url: str) -> dict:
         "by_material": dict(Counter(o["material_key"] for o in opportunities)),
         "filters": "all observed materials/facilities/sectors; radii 0/5/25/50 km",
         "confidence": "low",
+        "reviewed_zero_distance_candidates": len(zero_distance),
         "approved_exchanges": 0,
     }
 

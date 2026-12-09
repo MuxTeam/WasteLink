@@ -25,5 +25,31 @@
     "Person 2/shared route and calculation router registration",
     "Evaluated road/economic scenarios; confirmed material/supply/demand/permits"
   ],
-  "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed"
+  "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed",
+  "zero_distance_review": {
+    "date": "2026-12-09",
+    "decision": "Retain both pairs as distinct reported entities; zero source-coordinate separation is not verified zero haul.",
+    "pairs": [
+      {
+        "opportunity_id": "opp-2fd9e6666e60f024acca40a8",
+        "entities": "Siempelkamp Giesserei GmbH / Siempelkamp Metallurgie GmbH -SMG-",
+        "finding": "Separate operating PRTR IDs, same reported Siempelkampstr. 45 address and coordinate. Consistent with shared industrial-site co-location, not an identified duplicate.",
+        "corroboration": [
+          "https://www.siempelkamp.com/de/compliance/sicherheitshinweise",
+          "https://www.brd.nrw.de/system/files/media/document/2022-11/20221102_5_53_UIB_KR018_Aenderungsgenehmigung.pdf"
+        ]
+      },
+      {
+        "opportunity_id": "opp-510fcb7797de3bafa22b863f",
+        "entities": "Speira GmbH Werk Grevenbroich / Speira Recycling Services Germany GmbH",
+        "finding": "Separate operating PRTR IDs at Aluminiumstr. 1 and 3 share a reported coordinate. Official company addresses corroborate distinct neighbouring entities; flag source-coordinate precision, not duplicate identity.",
+        "corroboration": [
+          "https://www.speira.com/imprint/",
+          "https://www.speira.com/media/xtiar32w/iso-45001-speira-recycling-services.pdf"
+        ]
+      }
+    ],
+    "source": "Umweltbundesamt / thru.de, pinned 2024 PRTR source; source_sha256 above",
+    "limits": "Site boundaries, exact gates, haul, material exchange and company independence for commercial purposes remain unverified; preserve source coordinates and existing co-location limitation. No source records or candidate counts changed."
+  }
 }

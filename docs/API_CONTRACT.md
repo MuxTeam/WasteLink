@@ -13,6 +13,7 @@ This is the single handoff for [Person 1](PERSON_1.md) and [Person 2](PERSON_2.m
 | GET `/api/v1/facilities/{id}/profile` | **Live** | Person 1; Envelope of Profile |
 | GET `/api/v1/opportunities?facility_id=&max_distance_km=` | **Live** | Person 1; Envelope of Opportunity[]; conditional sector research leads, always incomplete pending physical review and analysis |
 | POST `/api/v1/routes` | **Planned**, not registered | Person 2; RouteRequest → Envelope of RouteResult |
+| POST `/api/v1/scenarios/evaluate` | Implemented in Person 2's `api/calculations.py`, **not registered** | Person 2; actual input is `economics/calculation.py:CalculationInput` |
 | POST `/api/v1/scenarios` | Validates current ScenarioInput, then **501 ENGINE_NOT_IMPLEMENTED** | Person 2; extend additively to EvaluationInput → Envelope of EvaluationResult during Sprint 2 |
 
 Route/scenario error codes beyond the existing live codes are target contracts: use 422 for invalid parameters, 404 for unknown IDs, 503 for an unavailable upstream/source with no usable response, or 200 with `status: incomplete` for an explicit partial result. The current source-file endpoint returns 503 DATA_UNAVAILABLE on missing/invalid storage, **not** an empty successful list. A valid empty file returns `[]`. Unknown routes currently return 404 HTTP_ERROR, not domain-specific errors.
@@ -90,6 +91,15 @@ feed historical quantities into simulation as available stock. Road/scenario rou
 also remain unregistered in the current main app; their registration is Person 2/shared
 integration work, not part of Person 1 API readiness. Shared JSON schemas below retain
 the legacy fixture shape while describing the additive opportunity properties.
+
+Final handoff: [router registration coordination #11](https://github.com/MuxTeam/WasteLink/issues/11)
+is assigned to Person 2 (@MelisCk), with Person 1's acknowledgement of the two imports
+and two `include_router` calls, exact endpoints, schema caveat and real-app test criteria.
+Registration/acknowledgement by Person 2 is still pending; no module changes were made here.
+The two zero-distance candidates remain: Siempelkamp records share a reported site
+address; Speira's distinct neighbouring addresses share a source coordinate (precision
+caveat). Neither is an identified duplicate or proof of zero haul. Source checks and
+retention decisions are in [existing handoff evidence](evidence/integration-readiness.json).
 
 - Success: `{ "data": ..., "meta": { "request_id": "UUID", "fixture": false, "api_version": "v1" } }`. `X-Request-ID` matches the body. Error: `{ "error": { "code": "...", "message": "..." }, "meta": { ... } }`; errors never echo private costs/credentials. Preserve existing codes.
 - Canonical field names/IDs are English, case-stable and untranslated. Coordinates are WGS84 decimal degrees; `sector` is currently a label such as `Paper`, not a guaranteed NACE code. Profile material codes target six digits without spaces/asterisks; hazard is a separate field. Person 1 publishes taxonomy mappings; Person 2 translates display labels only.
