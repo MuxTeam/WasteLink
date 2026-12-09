@@ -245,7 +245,9 @@ export function IndustrialMap({
             </span>
           ))}
         </div>
-        {connection && <small>{t("Dashed line ? synthetic connection")}</small>}
+        {connection && (
+          <small>{t("Dashed line · geographic candidate connection")}</small>
+        )}
       </div>
     </div>
   );

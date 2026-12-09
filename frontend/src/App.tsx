@@ -133,6 +133,16 @@ export function App() {
   };
   return (
     <div className="app-shell">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        {t("Skip to main content")}
+      </a>
       <aside className="sidebar">
         <a className="brand" href="#0" aria-label={t("WasteLink home")}>
           <img src="/brand/mark.svg" alt="" />
@@ -191,7 +201,7 @@ export function App() {
           </div>
         </div>
       </aside>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <header className="topbar">
           <div className="breadcrumb">
             {t("Workspace")}

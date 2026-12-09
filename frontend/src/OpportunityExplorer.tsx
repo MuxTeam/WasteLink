@@ -6,7 +6,7 @@ import {
   type Facility,
   type Opportunity,
 } from "./api";
-import { t, materialNames } from "./i18n";
+import { t, getLocale, materialNames } from "./i18n";
 import { Badge, Button, EmptyState } from "./ui";
 
 export function OpportunityExplorer({
@@ -93,7 +93,7 @@ export function OpportunityExplorer({
           <Badge>
             {demo
               ? t("Fixture preview")
-              : `${visible.length} ${t("research leads")}`}
+              : `${visible.length} ${t(visible.length === 1 ? "research lead" : "research leads")}`}
           </Badge>
         </div>
         <div className="opportunity-controls">
@@ -190,7 +190,7 @@ export function OpportunityExplorer({
                       )}{" "}
                       ·{" "}
                       {item.geographic_distance_km
-                        ? `${Number(item.geographic_distance_km).toFixed(2)} km`
+                        ? `${Number(item.geographic_distance_km).toLocaleString(getLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} km`
                         : "—"}{" "}
                       · {t("Low confidence")}
                     </small>
@@ -225,7 +225,7 @@ export function OpportunityExplorer({
             </p>
             <details>
               <summary>{t("Original explanation")}</summary>
-              <p>{detail.explanation}</p>
+              <p lang="en">{detail.explanation}</p>
             </details>
             <p>
               {t("Compatibility rule")} · {detail.rule_id}
@@ -243,7 +243,9 @@ export function OpportunityExplorer({
                     ...detail.limitations,
                   ]),
                 ].map((line) => (
-                  <li key={line}>{t(line)}</li>
+                  <li key={line} lang={t(line) === line ? "en" : undefined}>
+                    {t(line)}
+                  </li>
                 ))}
               </ul>
             </details>

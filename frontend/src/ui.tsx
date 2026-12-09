@@ -83,19 +83,27 @@ export function Tooltip({ text }: { text: string }) {
 }
 export function Dialog({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    ref.current?.showModal();
+    opener.current ??= document.activeElement as HTMLElement | null;
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => {
+      dialog?.close();
+      opener.current?.focus();
+    };
   }, []);
   return (
     <dialog
       ref={ref}
+      aria-labelledby="about-dialog-title"
       onCancel={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
     >
       <div className="dialog-title">
-        <h2>{t("Built on evidence.")}</h2>
+        <h2 id="about-dialog-title">{t("Built on evidence.")}</h2>
         <Button aria-label={t("Close dialog")} onClick={onClose}>
           <X size={18} />
         </Button>

@@ -51,11 +51,11 @@ test("real pilot profile, candidate filters, map selection and Turkish mobile vi
   ).toBeVisible();
   await page.getByLabel("Geographic radius").selectOption("0");
   await expect(
-    page.getByText("1 research leads", { exact: true }),
+    page.getByText("1 research lead", { exact: true }),
   ).toBeVisible();
   await page.getByLabel("Filter by facility").selectOption(first.producer_id);
   await expect(
-    page.getByText("1 research leads", { exact: true }),
+    page.getByText("1 research lead", { exact: true }),
   ).toBeVisible();
   await page.getByLabel("Filter by material").selectOption("ferrous_filings");
   await expect(
@@ -238,6 +238,54 @@ test("simulator uses configured road routes and explicit hypothetical costs with
   await expect(
     page.getByText("No dated emission factor supplied.", { exact: true }),
   ).toBeVisible();
+  await page
+    .getByText("Emission factor evidence", { exact: true })
+    .filter({ hasNot: page.locator("h2") })
+    .first()
+    .click();
+  await page
+    .getByRole("button", { name: "Use UBA reference estimate" })
+    .click();
+  await page
+    .getByLabel("Commercial input evidence (optional)")
+    .fill("Synthetic test costs only; no facility quotes supplied.");
+  const withFactor = page.waitForResponse((r) =>
+    r.url().endsWith("/api/v1/scenarios/evaluate"),
+  );
+  await page
+    .getByRole("button", { name: "Calculate scenario", exact: true })
+    .click();
+  const calculated = (await (await withFactor).json()).data;
+  expect(calculated.status).toBe("complete");
+  expect(calculated.emission_factor.value).toBe("0.118");
+  expect(calculated.emission_factor.scope).toContain("not publication date");
+  expect(calculated.evidence[0].source_url).toContain("umweltbundesamt.de");
+  expect(calculated.assumptions).toContain(
+    "Synthetic test costs only; no facility quotes supplied.",
+  );
+  expect(Number(calculated.environment.transport_delta_kg_co2e)).toBeCloseTo(
+    10 *
+      0.118 *
+      (Number(calculated.route.distance_km) -
+        Number(calculated.baseline_route.distance_km)),
+    8,
+  );
+  await expect(
+    page.getByText("Modelled results", { exact: true }),
+  ).toBeVisible();
+  testInfo.annotations.push({
+    type: "hypothetical-scenario-live-roads",
+    description: JSON.stringify({
+      quantity_tonnes: "10",
+      factor_kg_co2e_per_tonne_km: calculated.emission_factor.value,
+      baseline_road_km: calculated.baseline_route.distance_km,
+      proposed_road_km: calculated.route.distance_km,
+      economics: calculated.economics,
+      environment: calculated.environment,
+      warning:
+        "User-assumed quantity and commercial rates, UBA fleet proxy, OSRM driving routes. Not verified inventory, truck suitability or realized benefits.",
+    }),
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
