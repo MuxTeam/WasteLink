@@ -13,7 +13,7 @@ WasteLink explores potential industrial waste-to-resource exchanges using open d
 
 **Use your own clone, coding agent and feature branch.** [Person 1 instructions](docs/PERSON_1.md) cover data, facility intelligence and matching; [Person 2 instructions](docs/PERSON_2.md) cover frontend/design/EN-TR/maps, logistics, economics and environment. Each guide includes exact FR/NFR ownership, sprint tasks, files, startup, acceptance criteria and a copy-ready agent prompt. [Shared API contracts, JSON schemas and non-production fixtures](docs/API_CONTRACT.md) allow parallel work without waiting for real data.
 
-Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Coordinate shared routes/schemas/configuration and cross-owner edits before implementation. Keep the existing simplified stack; this handoff does not start Sprint 1. See [AGENTS.md](AGENTS.md) for merge/check safety rules.
+Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Inspect remote work and the contribution log; skip verified tasks. Coordinate shared routes/schemas/configuration and cross-owner edits. Follow the explicitly assigned scope and [AGENTS.md](AGENTS.md) merge/check safety rules.
 
 ## Quick start
 

@@ -127,9 +127,9 @@ cd ..
 
 Read AGENTS and this guide from current main before editing. For later tasks, start a new `feat/p2-<scope>` from updated main. Preserve dirty work before switching; never reset/clean or silently auto-stash another person's changes. Before integration, fetch and merge `origin/main` into your clean feature branch; resolve shared conflicts with the other owner. No force pushes/rebases of published shared work.
 
-Terminal 1: `cd backend`, then `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload`. Terminal 2, from root: `cd frontend`, `npm run dev`. Open **http://localhost:5173**, API docs **http://localhost:8000/docs**. Vite proxies `/api` and `/health`; no database is required. The UI starts in explicit fixture mode; source mode returns `[]` until Person 1 supplies data.
+For real local data, first run `./scripts/import_prtr.ps1` in Terminal 1, then `cd backend` and `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload` in that same terminal. Terminal 2, from root: `cd frontend`, `npm run dev`. Open **http://localhost:5173**, API docs **http://localhost:8000/docs**. Vite proxies `/api` and `/health`; no database is required. The UI defaults to source mode; fixtures require the explicit development toggle or `?fixtures=1`.
 
-Alternative: from root, `docker compose up -d --build --wait` starts both services. Stop those services before running local processes on the same ports. To use API fixtures in live development, optionally set `FIXTURE_MODE=true` in an ignored root `.env`; never use fixture mode in production. No source/API keys are required to run the shell.
+Alternative: `./scripts/import_prtr.ps1 -Compose` starts both services with real pilot data. Plain Compose uses the empty tracked source file. Stop services before running local processes on the same ports. API fixtures independently require `FIXTURE_MODE=true` in development and are forbidden in production. Keep provider settings and credentials in ignored configuration.
 
 From `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`; use an existing focused Playwright smoke when UI behavior changes (Chromium installation is local, not a remote CI loop). For your backend modules: from root, `uv run --project backend ruff check backend scripts`, `uv run --project backend pytest backend/tests -q`. Inspect/stage your files, commit, push and open a focused PR with requirement IDs, evidence and contract changes; merge only with authorization and passing checks. Do not poll remote CI.
 
@@ -138,18 +138,21 @@ From `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run buil
 ```text
 You are Person 2's coding agent in an independent WasteLink clone. Read all
 of Roadmap.md, AGENTS.md, docs/PERSON_2.md and docs/API_CONTRACT.md; inspect
-Git status and existing code. Preserve local changes. Sync clean main and
-use feat/p2-ui-integration (or a new scoped feat/p2-* branch). Start only
-Person 2's Sprint 1 P0 scope: build on the existing four-screen React,
-TypeScript, Vite, Tailwind, MapLibre and EN/TR app, improve fixture-driven
-integration/states and prototype route/calculation functions in your owned
-domain folders. Do not wait for EEA access or pilot selection: Person 1 owns
-those tasks, facility intelligence, material rules, matching and ranking.
-Follow the documented live/target API schemas; use explicit non-production
-fixtures for missing endpoints. Coordinate shared routes/schemas/config and
+Git status, remote branches/open PRs/issues and current requirement statuses.
+Preserve local changes. Sync clean main and use a new scoped feat/p2-* branch.
+Read this guide's current cross-person contribution log before choosing work.
+Skip VERIFIED integration: routers, profiles, candidate filters/map connection
+and simulator were connected by Person 1 in 6bf6e61, reusing your existing engines.
+Continue only the recorded remainder: validated commercial/emission-factor
+evidence, remaining localization/accessibility/performance/unit checks and the
+explicitly assigned submission tasks. Keep Person 2 ownership; do not rebuild
+completed features or merge an old branch over newer main. Follow the live
+OpenAPI/contracts; original source-language evidence remains explicit. Use
+fixtures only for labelled development/testing. Coordinate shared routes/config and
 API changes; never overwrite Person 1's files, datasets or commits.
 No redesign, database, new framework/service, expanded Sprint 0, extensive
 docs/tests or remote CI polling. Run relevant local checks, commit and push
 one meaningful checkpoint; merge only with authorization and passing checks.
-Stop at your Sprint 1 acceptance criteria and report actual results/gaps.
+Record owner/contributor/status/files/tests/remaining work and commit/PR for
+every task. Report actual results/gaps; never mark unverified work complete.
 ```
