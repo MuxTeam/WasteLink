@@ -1,6 +1,12 @@
 # Person 1 — Data, intelligence and matching
 
-You are the current user. This is your implementation guide; [Roadmap.md](../Roadmap.md) retains exact requirement wording/ownership, [API_CONTRACT.md](API_CONTRACT.md) is the shared handoff, and [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) remains the team summary. Do not duplicate those registers.
+Use this guide when explicitly assigned Person 1. [Roadmap.md](../Roadmap.md) retains exact requirement wording/ownership, [API_CONTRACT.md](API_CONTRACT.md) is the shared handoff, and [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) remains the team summary. Do not duplicate those registers.
+
+**Product closure:** Person 2 implemented user-authorized FR-024 client/session
+economic ranking in **9c8e395**, without changing your matching API or ownership.
+Only explicitly evaluated comparable scenarios receive a rank; source API ordering
+stays geographic and `evaluation` stays null. Do not duplicate this UI feature.
+See PERSON_2.md and FEASIBILITY_STUDY.md for verified delivery and P0 deferrals.
 
 ## Responsibilities and assigned requirements
 

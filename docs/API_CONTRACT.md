@@ -63,6 +63,14 @@ use their distinct material keys to select one. Unfiltered default remains 620 l
 
 ## Person 2 integration — current handoff
 
+Product closure adds **client-only** scenario association/ranking (`frontend/src/scenario.ts`),
+not wire fields or storage. Evaluate Opportunity preselects the proposed producer/receiver.
+Only explicit economic inputs with complete road legs and matching opportunity IDs can
+create a session snapshot; comparable material/quantity/currency/period/baseline/rates
+share an economic rank. Other leads stay unranked. Recalculation invalidates the previous
+snapshot before the request; failure cannot publish a replacement. Source API order is
+still geographic, `evaluation` remains null, confidence stays low, and no exchange is approved.
+
 From the root, `./scripts/import_prtr.ps1 -Compose` imports the pinned source and starts
 the **existing** Compose app using a generated, ignored data-path override. It requires
 uv and Docker; no shared Compose or `.env` edit. Restart with the same command/override

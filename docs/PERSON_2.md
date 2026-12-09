@@ -2,7 +2,35 @@
 
 When explicitly assigned Person 2, work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Determine the active role from the current task, not the repository owner's identity.
 
-## Latest MVP checkpoint — Person 2, 9 December
+## Final product closure — read first
+
+Implementation **9c8e395**, map correction **c0808b6**, `feat/p2-mvp-closure`.
+Original ownership is unchanged; actual contributor is **Person 2**. No active
+PR/issue conflicted. No backend, source dataset, API shape or dependency changed.
+
+| Requirements / status | Files and verified deliverable | Remaining |
+|---|---|---|
+| FR-052/053/056 VERIFIED | `App.tsx`, `OpportunityExplorer.tsx`, `ImpactSimulator.tsx`, `tr.json`, `e2e/product-journey.spec.ts`: EN/TR discovery → profile → facility-filtered leads → Evaluate Opportunity; proposed IDs preselected, rates/quantity blank. Opt-in hypothetical reference, party/system KPI cards, distance/CO₂e bars, exact values and result focus. | Commercial inputs, material availability/demand and truck suitability are unverified. |
+| FR-024 VERIFIED for client/session scope; original owner **Person 1**, contributor **Person 2**, explicitly authorized product assistance | `scenario.ts`, `scenario.test.ts` and components above: only complete, explicit economic scenarios with matching proposed IDs/road legs are eligible. Comparable material/quantity/currency/period/baseline/rates share a group. Exact decimal ordering includes losses/zero; others stay unranked. Recalculation invalidates the old snapshot; 503 cannot publish a rank. | No global profitability, persistence or backend rank; API remains geographic with `evaluation:null`. |
+| FR-049/050, NFR-014 VERIFIED | `styles.css`, `readiness.spec.ts`, `docs/assets/screenshots/real-pilot-*.png`: bounded facility-list scrolling fixes a ~39,950 px map; final map is 598 px with visible selected marker. Regression checks real viewport visibility, not only 486 DOM markers. | External tile availability; no comprehensive accessibility certification. |
+| FR-002/004/007/019, NFR-009/011/012/013 VERIFIED for recorded pilot/code scope; original owners retained | Existing tests/independent review and new UI/error checks close actual verification gaps. Critical computational line counts exceed 85%; detailed per-module counts and limits are in `evidence/integration-readiness.json`. | P0 review in FEASIBILITY_STUDY.md separates code verification, explicit deferrals and external physical/commercial acceptance. |
+
+Checks: **61 backend / 10 frontend tests**, typecheck/lint/build/Ruff and 85-ID
+preservation pass. **10 production Docker browser cases** pass for the integrated
+journey; **3 production-build checks** additionally verify map bounds/visibility
+and EN/TR controls. Separate DEV fixture case passes. Successful calculations are never
+mocked; the outage test deliberately mocks HTTP 503 only. Reference: EUR 257.18
+modelled system benefit / −8.30248 kg transport CO₂e, entirely hypothetical inputs.
+
+**Decision:** ready for a scoped local hackathon demo with a reachable OSRM provider;
+not validated for industrial exchanges or private production data. Existing Compose
+was rebuilt successfully and both services are healthy. No new service was added.
+
+Next agents must skip these and earlier VERIFIED tasks. Continue only demonstrated
+defects or recorded acceptance gaps. Registration, photo/video and submission remain
+human responsibilities. The current API contract documents client-only ranking.
+
+## Earlier MVP checkpoint — Person 2, 9 December
 
 Implementation: **fb1291a**, `feat/p2-mvp-readiness`. Original owner and actual
 contributor: **Person 2**. Preserves Person 1's verified integration below; no
