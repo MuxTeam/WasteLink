@@ -113,6 +113,25 @@ def test_cost_allocation_changes_party_values_but_not_system(osrm_routes):
     ]
 
 
+def test_uba_unit_conversion_in_hypothetical_transport_comparison(osrm_routes):
+    # UBA German 2024 fleet average: 118 g/tkm, TREMOD 6.71B (10/2025).
+    # Routes, quantity and all commercial rates below remain synthetic, not pilot claims.
+    factor = scenario()["parameters"]["emission_factor"]
+    factor.update(
+        value=str(Decimal(118) / 1000),
+        source_url="https://www.umweltbundesamt.de/system/files/medien/366/bilder/dateien/vtv_2024_gv_tab_pdf_0.pdf",
+        reporting_date="2024-12-31",
+        geography="Germany",
+        scope="2024 truck fleet proxy including energy supply; date is reporting-year-end "
+        "convention, not publication date. Vehicle/infrastructure and lifecycle excluded.",
+    )
+    result = calculate(CalculationInput.model_validate(scenario(emission_factor=factor)))
+    assert Decimal(result["environment"]["baseline_transport_kg_co2e"]) == Decimal("59")
+    assert Decimal(result["environment"]["proposed_transport_kg_co2e"]) == Decimal("35.4")
+    assert Decimal(result["environment"]["transport_delta_kg_co2e"]) == Decimal("-23.6")
+    assert result["evidence"][0]["source_url"] == factor["source_url"]
+
+
 def test_missing_cost_and_factor_preserve_known_recovery_and_transport_cost(osrm_routes):
     result = calculate(
         CalculationInput.model_validate(

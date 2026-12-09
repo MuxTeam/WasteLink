@@ -1,28 +1,43 @@
-# Sprint 0 feasibility study
+# MVP feasibility — 9 December 2026
 
-> Historical source investigation. Current storage is CSV/JSON; EEA acquisition and pilot selection are Person 1’s Sprint 1 tasks, not shared-foundation blockers. See README and Roadmap for the current scope.
+Current implementation: **fb1291a**, building on the verified Person 1 integration
+in #13. Architecture remains React/TypeScript/Vite/MapLibre, FastAPI, CSV/JSON and
+two-service Docker Compose. No paid API/key is required for the tested prototype;
+public tile/routing services provide no operational SLA. Historical Sprint 0 evidence remains in its completion report.
 
-**Decision: technically feasible foundation; data-driven pilot acceptance is blocked.** Local FastAPI, React and PostGIS can run without paid services. OSRM/OSM/Eurostat probes establish useful supporting access. EEA source-record access and current waste-list retrieval remain gaps; see [source audit](DATA_SOURCES.md).
+The real national PRTR pilot reproduces **486 facilities/profiles, 1,157 historical
+aggregate transfers and 620 unique low-confidence candidate leads** at 50 km
+geographic radius. These are not inventory, confirmed demand or approved exchanges.
+Restricted source packages remain outside Git; use the pinned import script.
 
-Commercial feasibility is a hypothesis. Open data can support discovery before onboarding, but does not establish available inventory, material quality, prices or buyer demand. Human verification, laboratory work, permissions and negotiations remain necessary. A source-supported pathway is not an approved waste shipment or an end-of-waste determination.
+Economic scenario rates must come from dated facility/carrier quotes. The UI now
+retains optional quote provenance in the existing assumptions array, with an
+explicit unverified label. [Toll Collect](https://www.toll-collect.de/en/toll_collect/bezahlen/maut_tarife/p1745_mauttarife_07_2024.html)
+lists EUR 0.348/vehicle-km for Euro VI, CO₂ class 1, >18 t, ≥5 axles from July 2024.
+This covers toll only on applicable roads, not freight, fuel, labour or margin;
+conversion to tonne-km would additionally require a known payload. It never fills
+the simulator's transport rate. No facility quote or commercial profitability is verified.
 
-The provisional Rhine–Ruhr pilot narrows geographic scope and starts with non-hazardous wood, paper, PE/PP, glass and metals. Ten candidate pathways have literature/legal references but require distinct technical guards and expert review. The first source acquisition gate must precede full ingestion. No real facility count or local opportunity density has been claimed.
+The optional [UBA reference](https://www.umweltbundesamt.de/system/files/medien/366/bilder/dateien/vtv_2024_gv_tab_pdf_0.pdf)
+is the German 2024 truck-fleet average, TREMOD 6.71B (10/2025):
+**118 g/tkm ÷ 1,000 = 0.118 kg CO₂e/tkm**, including energy supply/conversion.
+It excludes vehicle/infrastructure provision and does not validate a specific
+truck, payload or trip. The dated-input contract is unchanged: `2024-12-31` is
+explicitly identified as reporting-year-end convention, not publication date.
+Only comparable transport legs are evaluated; no lifecycle benefit is asserted.
 
-## Engineering method for later sprints
+Verified model reference (all quantity/commercial inputs are **hypothetical**):
+10 t, one batch, yield 0.8, substitution 0.5, residual 2 t; EUR disposal 12/t,
+virgin 40/t, processing 3/t, transport 0.5/tkm, transfer 2/t, producer extra 4.
+Producer pays transport; consumer pays processing. Live OSRM driving estimates
+were 49.1384 km baseline / 42.1024 km proposed. Outputs: producer EUR 147.18,
+consumer EUR 110.00, system EUR 257.18; transport 57.983312 / 49.680832 kg CO₂e,
+delta −8.30248 kg. These are computed test estimates, **not realized savings**.
+The deterministic 50/30 km unit reference independently gives EUR 322 system
+benefit and −23.6 kg CO₂e with the UBA proxy. Transfer cancels between parties.
 
-Record source snapshots and assumptions. Validate classification and provenance, reject hazardous/unknown streams, generate bounded geographic candidates, request road routes, calculate separate producer/buyer outcomes, and compare baseline/proposed transport over a shared system boundary. Net system benefit equals avoided disposal plus avoided material purchase minus transport, processing and other incremental costs; sale price cancels in the combined system. Include yield, substitution and residual disposal explicitly.
-
-Use dated emission factors with compatible units, and distinguish transport-only analysis from lifecycle assessment. Compare deterministic reference cases and sensitivity ranges before any savings claim. Benchmark realistic datasets before calling performance targets achieved. No economics, matching or emissions engine was implemented in Sprint 0.
-
-## Risks and controls
-
-| Risk | Control / next evidence |
-|---|---|
-| Source downtime / access restrictions | Retry approved public endpoints, acquire a documented official package; never invent substitute rows |
-| False compatibility | Fail closed on contamination/grade/hazard uncertainty; expert and receiver approval |
-| API operating limits | Bounded queries; evaluate self-hosted OSRM regional extract; no public-demo SLA assumption |
-| Legal / privacy | Country-specific waste review, licence review, TLS/access controls before commercial private inputs |
-| Schedule and team | Official event requires 3–5 participants; current developer team has two |
-| Scalability / costs | Modular deployment first; measure storage/routing workload before budgeting |
-
-No hosting cost, verified financial result, customer commitment or production readiness has been demonstrated.
+Target users are factories, recyclers and industrial-park coordinators. Paid pilot
+analysis followed by subscriptions is a business hypothesis; no customer,
+revenue, price or willingness-to-pay is established. Material sampling, receiver
+approval, waste-law permissions, actual quotes and truck restrictions must precede
+any exchange. Local software readiness does not establish operational readiness.

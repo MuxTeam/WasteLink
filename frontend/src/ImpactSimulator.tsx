@@ -48,6 +48,17 @@ const factorKeys = [
   "factor_geography",
   "factor_scope",
 ] as const;
+// UBA, Germany 2024; TREMOD 6.71B (10/2025). 118 g/tkm / 1000 = 0.118 kg/tkm.
+// The source reports a year, not a day: the date below is an explicit period-end convention.
+const ubaReference = {
+  factor_value: "0.118",
+  factor_url:
+    "https://www.umweltbundesamt.de/system/files/medien/366/bilder/dateien/vtv_2024_gv_tab_pdf_0.pdf",
+  factor_date: "2024-12-31",
+  factor_geography: "Germany",
+  factor_scope:
+    "UBA/TREMOD 6.71B (10/2025), German 2024 fleet average for trucks >=3.5 t incl. articulated vehicles. 118 g CO2e/tkm includes energy supply/conversion, AR5 CO2/CH4/N2O; excludes vehicle/infrastructure provision. Proxy, not a measured trip, load or vehicle factor. Reporting date is reporting-year end by convention, not publication date. Transport only, not lifecycle savings.",
+};
 const periodLabels: Record<string, string> = {
   batch: "Batch",
   month: "Month",
@@ -295,7 +306,11 @@ export function ImpactSimulator({
         body: JSON.stringify({
           quantity_tonnes: value("quantity_tonnes"),
           currency: value("currency"),
-          assumptions: [value("assumptions")].filter(Boolean),
+          assumptions: [
+            "Commercial rates are scenario assumptions, not independently verified facility quotes.",
+            value("cost_evidence"),
+            value("assumptions"),
+          ].filter(Boolean),
           baseline_route: route("baseline"),
           proposed_route: route("proposed"),
           parameters: {
@@ -440,6 +455,23 @@ export function ImpactSimulator({
           </details>
           <details>
             <summary>{t("Economic inputs")}</summary>
+            <p className="callout">
+              {t(
+                "Use dated facility quotes for disposal, material, processing and freight costs. No commercial rate is supplied by this pilot.",
+              )}
+            </p>
+            <p>
+              {t(
+                "German toll reference: EUR 0.348 per vehicle-km for Euro VI, CO₂ class 1, over 18 t, at least 5 axles (rates since July 2024). Toll is only one cost component on tolled roads; it is not a freight rate per tonne-km. No rate is filled automatically.",
+              )}{" "}
+              <a
+                href="https://www.toll-collect.de/en/toll_collect/bezahlen/maut_tarife/p1745_mauttarife_07_2024.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("Toll Collect source ↗")}
+              </a>
+            </p>
             <label>
               {t("Currency")}
               <select name="currency" defaultValue="">
@@ -472,9 +504,41 @@ export function ImpactSimulator({
                 </label>
               ))}
             </div>
+            <label>
+              {t("Commercial input evidence (optional)")}
+              <textarea
+                name="cost_evidence"
+                maxLength={500}
+                rows={2}
+                placeholder={t(
+                  "Quote or source URL, date, currency, covered costs and applicable period. Unverified until independently checked.",
+                )}
+              />
+            </label>
           </details>
           <details>
             <summary>{t("Emission factor evidence")}</summary>
+            <p>
+              {t(
+                "Optional German reference: UBA 2024 truck fleet average, 118 g = 0.118 kg CO₂e per tonne-km, including energy supply. This proxy does not validate a specific truck, load or trip and excludes vehicle and infrastructure provision. The source gives a reporting year; 31 December is used only as its period-end convention, not a publication date.",
+              )}
+            </p>
+            <Button
+              type="button"
+              onClick={(event) => {
+                const form = event.currentTarget.form;
+                if (!form) return;
+                for (const [name, value] of Object.entries(ubaReference)) {
+                  const input = form.elements.namedItem(name) as
+                    HTMLInputElement | HTMLTextAreaElement;
+                  input.value = value;
+                }
+                setResponse(undefined);
+                setMessage("");
+              }}
+            >
+              {t("Use UBA reference estimate")}
+            </Button>
             <NumericInput
               name="factor_value"
               label="kg CO₂e per tonne-kilometre"

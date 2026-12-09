@@ -3,7 +3,7 @@
 <p align="center">Evidence-led industrial intelligence for a circular economy.</p>
 <p align="center"><a href="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml"><img src="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a></p>
 
-WasteLink explores potential industrial waste-to-resource exchanges using open data and explainable engineering rules. The hackathon foundation retains four coherent workspaces: Industrial Map, Factory Intelligence, Opportunity Explorer and Impact Simulator.
+WasteLink explores potential industrial waste-to-resource exchanges using open data and explainable engineering rules. The hackathon prototype provides Industrial Map, Factory Intelligence, Opportunity Explorer and Impact Simulator.
 
 <img src="docs/assets/screenshots/0-1440x900.png" alt="WasteLink Industrial Map with explicitly synthetic fixtures" width="100%" />
 
@@ -12,6 +12,15 @@ WasteLink explores potential industrial waste-to-resource exchanges using open d
 ## Team Development — start here
 
 **Use your own clone, coding agent and feature branch.** [Person 1 instructions](docs/PERSON_1.md) cover data, facility intelligence and matching; [Person 2 instructions](docs/PERSON_2.md) cover frontend/design/EN-TR/maps, logistics, economics and environment. Each guide includes exact FR/NFR ownership, sprint tasks, files, startup, acceptance criteria and a copy-ready agent prompt. [Shared API contracts, JSON schemas and non-production fixtures](docs/API_CONTRACT.md) allow parallel work without waiting for real data.
+
+**MVP checkpoint:** 486 real facilities/profiles and 620 low-confidence research
+leads connect to the four EN/TR screens and live route/scenario APIs. The simulator
+offers an explicitly selected sourced German fleet emission proxy; commercial
+rates remain unverified user assumptions. See [verified progress and remaining
+acceptance](docs/PERSON_2.md), [reproducible calculation reference](docs/FEASIBILITY_STUDY.md)
+and [English technical submission text](docs/HACKATHON_SUBMISSION.md). Team
+registration, photography and video production remain with the humans; they do
+not block software work. Nothing has been submitted.
 
 Before each new task, preserve local changes, fetch and fast-forward clean `main`, then create `feat/p1-<scope>` or `feat/p2-<scope>`. Inspect remote work and the contribution log; skip verified tasks. Coordinate shared routes/schemas/configuration and cross-owner edits. Follow the explicitly assigned scope and [AGENTS.md](AGENTS.md) merge/check safety rules.
 

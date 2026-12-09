@@ -46,7 +46,9 @@ function Flow({ flow }: { flow: MaterialFlow }) {
         )}
         <ul>
           {flow.evidence.limitations.map((line, i) => (
-            <li key={i}>{t(line)}</li>
+            <li key={i} lang={t(line) === line ? "en" : undefined}>
+              {t(line)}
+            </li>
           ))}
         </ul>
       </details>
@@ -126,7 +128,9 @@ export function FacilityProfile({
       </div>
       <ul className="simulation-notes">
         {profile.limitations.map((line, i) => (
-          <li key={i}>{t(line)}</li>
+          <li key={i} lang={t(line) === line ? "en" : undefined}>
+            {t(line)}
+          </li>
         ))}
       </ul>
     </>

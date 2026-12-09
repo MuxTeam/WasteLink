@@ -11,3 +11,64 @@ The main organizer page specifies **12 December 2026, 23:59 UTC = 13 December 20
 Required materials: five-minute video, team photo and written English submission. A non-English video requires English subtitles. AI assistance must not misrepresent feasibility; third-party media require appropriate rights. Entrants retain design ownership while granting organizer promotional use of submitted media.
 
 Before submission, Person 2 must verify live form limits, team eligibility/consent, registrations and uploaded deliverables. Person 1 supplies real data/algorithm evidence and technical architecture. Joint acceptance requires a working validated prototype and honest limitations. Nothing has been submitted; this document is a readiness checklist, not an entry or acceptance receipt.
+
+**9 December decision:** the user confirmed that the humans will handle competition
+membership/registration, photography and video production separately. None of these
+assets exists yet; do not block software development or invent them. The event
+page's team size, English report, video/photo and UTC deadline were rechecked;
+authenticated portal fields remain unverified. Technical checkpoint: **fb1291a**.
+
+## English technical submission text — ready to adapt to the live form
+
+**WasteLink: evidence-led industrial resource discovery and transport comparison**
+
+Industrial waste may replace another facility's primary material, but open records
+rarely establish a safe, available or commercially attractive exchange. WasteLink
+helps engineers investigate those possibilities while showing what remains unknown.
+For Challenge 3, its contribution is a data-driven workflow from industrial discovery
+to an explicit baseline-versus-proposed road-transport scenario.
+
+Our working Rhine–Ruhr prototype uses 486 real facilities from German national PRTR
+reporting and 1,157 historical aggregate waste-transfer records. Ten source-supported,
+conditional material pathways and narrow sector mappings generate 620 unique
+research leads within 50 km geographic distance. Hazardous records are excluded
+as producer evidence. Unknown physical composition fails closed for exchange
+approval. Historical transfers are never presented as available stock, and inferred
+receiver demand is never presented as confirmed demand. All 620 leads have stable
+identifiers, explanations, source references, limitations and low confidence;
+there are zero approved exchanges.
+
+The bilingual English/Turkish application provides a facility map and search,
+source-backed profiles, an opportunity explorer with facility/material/distance
+filters, and an impact simulator connected to FastAPI. Geographic candidate lines
+are distinguished from OSRM road-network estimates. The simulator requires explicit
+quantities, rates, period, transport boundary, yield, substitution and residual waste.
+It separates producer and consumer gains and compares transport emissions over
+the same boundary. Missing inputs remain unknown. An optional UBA German fleet
+reference is sourced and qualified; it is not a trip-specific or lifecycle factor.
+
+In a browser-verified **hypothetical** 10-tonne scenario using live OSRM driving
+routes, baseline/proposed distances were 49.1384/42.1024 km. With explicitly assumed
+commercial rates, the model returned EUR 257.18 combined benefit and 8.30248 kg
+lower transport CO₂e. These figures demonstrate consistent calculations; they are
+not observed industrial savings, validated prices or evidence of truck suitability.
+The complete inputs and factor sources are recorded in
+[the feasibility reference](FEASIBILITY_STUDY.md).
+
+Validation includes 61 passing backend tests, seven frontend tests and six live
+production-Docker browser cases, plus a separate development-fixture check. The
+pilot HTTP audit reproduces 486 profiles and 620 unique leads. Keyboard navigation,
+dialog focus, mobile layouts, light/dark themes and Turkish controls were checked.
+The simple CSV/JSON architecture needs no database or paid API for the demonstrated
+prototype. Public routing/tiles remain external availability dependencies.
+
+Factories, recyclers and industrial-park coordinators are prospective users.
+Paid pilot analysis and later subscriptions are hypotheses, not established demand
+or revenue. Deployment beyond the demonstration requires commercial quotes,
+material testing, receiver acceptance, truck-route checks and applicable waste-law
+review. Restricted source packages are not redistributed. AI coding assistance
+supported software implementation and testing; it did not create industrial records
+or validate commercial assumptions.
+
+The humans must adapt this text to authenticated form limits and supply team details,
+consents, the photograph and the video. No registration, upload or submission is claimed.

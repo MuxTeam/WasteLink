@@ -21,8 +21,9 @@
   "tests": 58,
   "person_1_api_ready": true,
   "remaining_integration": [
-    "Validated commercial/material/factor evidence and scenario applicability",
-    "Broader accessibility/performance/localization checks and joint acceptance; see PERSON_2.md"
+    "Actual commercial quotes, material/receiver approval, truck applicability and waste-law review",
+    "Broad network/hardware performance and accessibility audit; joint operational acceptance",
+    "Registration, photo, video and actual submission retained by humans; not software blockers"
   ],
   "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed",
   "zero_distance_review": {
@@ -99,5 +100,76 @@
       "submission materials and final joint release"
     ],
     "screenshots": "Ignored frontend/test-results: live desktop, Turkish mobile, simulator and road-assumption scenario"
+  },
+  "person_2_mvp_readiness": {
+    "date": "2026-12-09",
+    "baseline": "ce5185f",
+    "implementation_commit": "fb1291a",
+    "original_owner": "Person 2",
+    "actual_contributor": "Person 2",
+    "requirements_verified": [
+      "FR-045",
+      "FR-056",
+      "NFR-004 (local prototype)",
+      "NFR-014 (four-screen MVP)",
+      "NFR-015 (local Compose)"
+    ],
+    "requirements_partial": [
+      "NFR-002",
+      "NFR-017",
+      "NFR-016",
+      "NFR-020"
+    ],
+    "files_and_remaining_work": "docs/PERSON_2.md latest checkpoint table",
+    "checks": {
+      "backend_tests": 61,
+      "frontend_unit_tests": 7,
+      "production_docker_browser_cases": 6,
+      "dev_fixture_browser_cases": 1,
+      "ruff": "pass",
+      "typecheck_lint_build": "pass",
+      "requirements": "85 IDs preserved",
+      "pilot_http": "486 profiles, 1157 historical transfers, 620 unique leads, zero approved exchanges"
+    },
+    "browser_runtime": "Production Docker localhost, Chromium software WebGL, no CPU/network throttling; map external tiles and OSRM external driving profile. Focused checks, not WCAG certification or broad performance SLA.",
+    "local_readiness_ms": {
+      "local-map-ready-ms": 901,
+      "tr-screen-0-ready-ms": 532,
+      "tr-screen-1-ready-ms": 724,
+      "tr-screen-2-ready-ms": 922,
+      "tr-screen-3-ready-ms": 1185
+    },
+    "asset_delivery": "Gzip content encoding and immutable cache headers verified for hashed production JavaScript; MapLibre remains a large lazy-loaded chunk.",
+    "factor_reference": {
+      "url": "https://www.umweltbundesamt.de/system/files/medien/366/bilder/dateien/vtv_2024_gv_tab_pdf_0.pdf",
+      "reporting_year": 2024,
+      "edition": "TREMOD 6.71B (10/2025)",
+      "value_kg_co2e_per_tonne_km": "0.118",
+      "date_convention": "2024-12-31 is reporting-year end, not publication date",
+      "scope": "German truck fleet proxy, energy supply included, vehicle/infrastructure excluded. Specific truck/load/trip not validated; transport only."
+    },
+    "hypothetical_scenario_live_roads": {
+      "quantity_tonnes": "10",
+      "factor_kg_co2e_per_tonne_km": "0.118",
+      "baseline_road_km": "49.1384",
+      "proposed_road_km": "42.1024",
+      "economics": {
+        "currency": "EUR",
+        "producer_net": "147.18000",
+        "consumer_net": "110.00",
+        "system_net": "257.18000",
+        "incremental_transport_cost": "-35.18000"
+      },
+      "environment": {
+        "baseline_transport_kg_co2e": "57.9833120",
+        "proposed_transport_kg_co2e": "49.6808320",
+        "transport_delta_kg_co2e": "-8.3024800",
+        "recovered_tonnes": "8.0",
+        "residual_tonnes": "2"
+      },
+      "warning": "User-assumed quantity and commercial rates, UBA fleet proxy, OSRM driving routes. Not verified inventory, truck suitability or realized benefits."
+    },
+    "submission": "English technical text prepared in existing HACKATHON_SUBMISSION.md; user retains team registration, photo/video production; no submission made",
+    "active_conflicts_skipped": []
   }
 }
