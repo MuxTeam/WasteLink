@@ -382,7 +382,7 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 - [x] **Kişi 2:** Ekonomik fizibilite, tarafların ayrı kazançları ve taşıma CO₂e hesabı.
 - [x] **Kişi 2:** Mevcut / önerilen senaryo karşılaştırması.
 - [x] **Kişi 1:** Tehlikeli ve belirsiz malzeme engelleme, eşleştirme ve veri testleri.
-- [ ] **Kişi 2:** Ekonomik/lojistik/çevresel hesaplama birim testleri ve kaynaklı emisyon faktörleri.
+- [x] **Kişi 2:** Ekonomik/lojistik/çevresel hesaplama birim testleri ve kaynaklı emisyon faktörleri (UBA filo vekili; gerçek araç/yük uygunluğu doğrulanmadı).
 
 **Çıkış kriteri:** Gerçek tesisler üzerinde çalışan, açıklanabilir aday eşleşmeler ve test edilmiş hesaplamalar.
 
@@ -402,6 +402,8 @@ Başlıca veri varlıkları: facilities, sectors, materials, waste_records, comp
 **Çıkış kriteri:** Baştan sona çalışan İngilizce kullanıcı senaryosu.
 
 #### Sprint 4 — Validation & Hackathon Submission (11–12 Aralık)
+
+**Kişi 2 MVP doğrulaması (9 Aralık, fb1291a):** FR-045/056, NFR-014 ve yerel prototip kapsamında NFR-004/015 VERIFIED. Kaynaklı ve isteğe bağlı UBA 2024 filo faktörü, ticari teklif kanıtı alanı, EN/TR metin kontrolü, klavye/odak düzeltmeleri, mobil okunabilirlik ve gzip/hashli varlık önbelleği hazır. 61 backend + 7 frontend testi, üretim Docker üzerinde 6 canlı tarayıcı ve ayrı 1 DEV fixture testi geçti; 486 profil/620 aday değişmedi. NFR-002 IN_PROGRESS: yerel örnekler 532–1185 ms, geniş ağ/donanım garantisi değil. NFR-017 metrik birimlerle EN/TR ve EUR/TRY sunar; kur/birim dönüşümü yoktur. Varsayımsal 10 t ve gerçek OSRM yolları için EUR 257,18 sistem faydası / −8,30248 kg taşıma CO₂e hesaplandı; bunlar gerçekleşen tasarruf değildir. Kalan: gerçek ticari/malzeme/araç/hukuk kabulü ve ortak operasyonel onay. İngilizce teknik metin `docs/HACKATHON_SUBMISSION.md`, girdiler/kaynaklar `docs/FEASIBILITY_STUDY.md`; dosya/test/katkı kaydı `docs/PERSON_2.md`. Kullanıcının talimatıyla kayıt/uygunluk, fotoğraf ve video insanlar tarafından ayrıca hazırlanacak; yazılımı engellemez, teslim yapıldığı iddia edilmez.
 
 - [ ] **Kişi 1:** Veri/algoritma doğrulaması.
 - [ ] **Kişi 2:** End-to-end testler; Kişi 1 ile ortak final senaryosu.

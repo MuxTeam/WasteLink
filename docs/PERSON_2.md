@@ -2,7 +2,37 @@
 
 When explicitly assigned Person 2, work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Determine the active role from the current task, not the repository owner's identity.
 
-## Current cross-person progress — read before implementing
+## Latest MVP checkpoint — Person 2, 9 December
+
+Implementation: **fb1291a**, `feat/p2-mvp-readiness`. Original owner and actual
+contributor: **Person 2**. Preserves Person 1's verified integration below; no
+active PR/issue or newer remote implementation conflicted. No API shape, engine,
+data import, dependency or ownership change.
+
+| Requirements | Status / changed files | Verification / remaining work |
+|---|---|---|
+| FR-045 | VERIFIED: `frontend/src/ImpactSimulator.tsx`, `backend/tests/test_scenario_calculation.py` | Explicit opt-in UBA/TREMOD German 2024 truck-fleet proxy: 118 g = 0.118 kg CO₂e/tkm. Source/scope retained; 31 December is explicitly a reporting-year-end convention, not a source publication day. Synthetic 50→30 km, 10 t case: 59→35.4 kg, delta −23.6 kg. Actual truck/load applicability still needs validation. |
+| FR-034/035/038/042/044/053 | VERIFIED existing models, added source context: `ImpactSimulator.tsx`, `e2e/live-integration.spec.ts` | Published Toll Collect vehicle-km tariff is a toll component only; never auto-filled as freight cost. Optional quote provenance round-trips in existing `assumptions[]`. Real OSRM browser comparison and mass/money/carbon checks pass. Commercial rates remain unverified user assumptions. |
+| FR-056, NFR-014 | VERIFIED for current four-screen MVP: `App.tsx`, `ui.tsx`, `styles.css`, `tr.json`, `FacilityProfile.tsx`, `OpportunityExplorer.tsx`, `IndustrialMap.tsx`, `i18n.test.ts`, `e2e/readiness.spec.ts` | EN/TR copy coverage and visible Turkish controls; desktop/mobile, dark theme, reduced motion, no 390px overflow. Keyboard skip link, named dialog, Escape/focus return; readable form controls and mobile navigation; real candidate legend corrected. Original evidence is retained and English source passages carry `lang=en`. This is focused accessibility verification, not WCAG certification. |
+| NFR-002 | IN_PROGRESS: `frontend/nginx.conf`, `e2e/readiness.spec.ts` | Gzip and immutable hashed assets verified. Local production Chromium sample: map ready 901 ms; TR screens 532/724/922/1185 ms, including test interactions. No throttled/mobile-hardware or broad-network SLA demonstrated; external tiles/OSRM may be slow. MapLibre remains a lazy-loaded large chunk. |
+| NFR-004/015 | VERIFIED for local prototype: same Nginx/tests, existing Compose/import preserved | No paid API/key required in tested OSM/public-OSRM flow; both Docker services healthy, source pilot HTTP audit repeats 486 profiles / 620 unique candidates. Public demo service availability and commercial usage are not guaranteed. |
+| NFR-017 | IN_PROGRESS: EN/TR and locale-aware candidate distances verified | EUR/TRY are explicitly selected scenario currencies, metric units only; no currency exchange or unit conversion is implemented or claimed. |
+| NFR-016/020, Sprint 4 submission | IN_PROGRESS: `FEASIBILITY_STUDY.md`, `HACKATHON_SUBMISSION.md`, Roadmap, traceability, existing evidence ledger | Technical English text and reproducible model reference ready. Actual quotes, material/legal/truck approval, public TLS deployment and joint operational acceptance remain external work. Team registration, photograph and video production are explicitly retained by the humans; no submission made. |
+
+Essential checks: **61 backend + 7 frontend unit tests**, typecheck/lint/build,
+Ruff/85-ID preservation, **6 production Docker browser cases** and **1 DEV-only
+fixture case** pass. Production browser checks retain 486 facilities and 620 leads.
+Reproduce with existing startup below, then:
+`$env:APP_URL='http://127.0.0.1:5173'; node frontend/node_modules/@playwright/test/cli.js test -c frontend/playwright.config.ts live-integration.spec.ts readiness.spec.ts`.
+The road comparison requires a configured reachable OSRM provider and the pinned
+real pilot; it is intentionally outside the offline CI unit suite.
+
+**Next session:** skip VERIFIED rows here and below. Only address a demonstrated
+defect or the remaining acceptance items; do not rebuild the MVP. See the existing
+submission document for the English technical text. Registration/media are not
+software blockers and must not trigger fabricated deliverables.
+
+## Previous cross-person checkpoint — retained attribution
 
 Sync main and inspect this log, TRACEABILITY_MATRIX.md, remote branches and open PRs.
 Skip VERIFIED work; for partial work, continue only the remainder below. Original
