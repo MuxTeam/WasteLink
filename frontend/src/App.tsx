@@ -698,6 +698,7 @@ export function App() {
                       type="number"
                       min="0"
                       name="distance"
+                      aria-describedby="road-distance-source"
                       step="any"
                       max="20000"
                       placeholder={t("0")}
@@ -706,6 +707,11 @@ export function App() {
                   </span>
                 </label>
               </div>
+              <p id="road-distance-source" className="footnote">
+                {t(
+                  "Enter a road distance manually. Live routing is unavailable in this simulator.",
+                )}
+              </p>
               <label>
                 {t("Analysis period")}
                 <select name="period" required defaultValue="">

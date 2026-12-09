@@ -212,5 +212,6 @@
   "Parameters reviewed locally. No results have been generated.": "Parametreler yerel olarak incelendi. Hesaplama sonucu üretilmedi.",
   "Enter a positive quantity and a nonblank assumption.": "Pozitif bir miktar ve boş olmayan bir varsayım girin.",
   "Opportunity evidence": "Fırsatın kanıtları",
-  "Development fixture": "Geliştirme örneği"
+  "Development fixture": "Geliştirme örneği",
+  "Enter a road distance manually. Live routing is unavailable in this simulator.": "Karayolu mesafesini elle girin. Bu simülatörde canlı güzergâh hesaplama kullanılamıyor."
 }
