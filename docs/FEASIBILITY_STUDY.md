@@ -1,7 +1,7 @@
 # MVP feasibility — 9 December 2026
 
-Current implementation: **fb1291a**, building on the verified Person 1 integration
-in #13. Architecture remains React/TypeScript/Vite/MapLibre, FastAPI, CSV/JSON and
+Current implementation: **9c8e395 / c0808b6**, building on the verified integration
+in #13/#14. Architecture remains React/TypeScript/Vite/MapLibre, FastAPI, CSV/JSON and
 two-service Docker Compose. No paid API/key is required for the tested prototype;
 public tile/routing services provide no operational SLA. Historical Sprint 0 evidence remains in its completion report.
 
@@ -41,3 +41,37 @@ analysis followed by subscriptions is a business hypothesis; no customer,
 revenue, price or willingness-to-pay is established. Material sampling, receiver
 approval, waste-law permissions, actual quotes and truck restrictions must precede
 any exchange. Local software readiness does not establish operational readiness.
+
+## Final P0 acceptance decisions
+
+**Ready for a scoped local hackathon demonstration**, with real data, a reachable
+OSRM provider and explicit hypothetical inputs; not ready for industrial exchanges
+or production/private company data. Evaluate Opportunity preselects proposed IDs.
+Only complete explicit economic scenarios in identical comparison groups receive
+a session-only rank; other leads remain economically unranked. No API/data change.
+
+61 backend tests, 10 frontend tests and 10 production Docker browser cases pass.
+Final map bounds/visible markers and EN/TR controls were additionally checked in
+three production-build browser cases using the same pinned pilot. A 39,950 px
+map/list defect is fixed to a bounded 598 px map. Existing Compose was rebuilt
+successfully and both services are healthy; no infrastructure changed.
+
+| Remaining original P0 | Decision / evidence; no unverified acceptance claimed |
+|---|---|
+| FR-001 | EEA ingestion deferred under authorized national-PRTR MVP scope. |
+| FR-006/009 | Bounds/source/year provenance work; exact CRS transformation and unknown reporting days remain unverified, never invented. |
+| FR-008/012/013/014/021/026 | Conditional pathways, hypotheses and fail-closed checks are tested. Actual material identity/grade/quantity, receiver demand, physical compatibility and exchange approval require external evidence; all leads remain low confidence. |
+| NFR-001/002/003 | 486-facility/local-browser measurements are limited evidence. 1,000-facility target, broad-network/device usability and 100,000-facility scaling are deferred, not benchmark claims. |
+| NFR-005/007 | Input validation is tested, no SQL/database exists. Comprehensive security review and TLS for confidential/public deployment remain outside this localhost/public-data demo. |
+| NFR-016 | Restricted source archives stay ignored and sources are attributed. Software/trademark clearance, commercial reuse rights and shipment/waste-law acceptance remain external validation. |
+| NFR-017 | EN/TR, explicit EUR/TRY and metric units work. Automatic FX/alternative-unit conversion deferred. |
+| NFR-020 | Git/check-controlled integration verified through PR history; public release, joint operational acceptance and human submission/media remain pending. |
+
+Closed evidence gaps: FR-002 historical aggregate import (not inventory), FR-004
+invalid-record rejection, FR-007 source NACE preservation, FR-019 reliability UI;
+FR-024 conditional client ranking; NFR-009/011 provenance/missing-data safety,
+NFR-012 independent module tests, NFR-013 critical computational coverage.
+Stdlib `trace` executable-line counts: matching 94.70%, materials 93.75%, Person 2
+calculation/environment/logistics modules 85.71–98.72%; aggregate including profiles
+92.09%. Profiles alone are 65.33%: no application-wide per-module ≥85% or branch
+coverage is claimed. Method/counts are retained in the existing evidence ledger.

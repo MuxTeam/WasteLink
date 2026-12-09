@@ -21,9 +21,9 @@
   "tests": 58,
   "person_1_api_ready": true,
   "remaining_integration": [
-    "Actual commercial quotes, material/receiver approval, truck applicability and waste-law review",
-    "Broad network/hardware performance and accessibility audit; joint operational acceptance",
-    "Registration, photo, video and actual submission retained by humans; not software blockers"
+    "External material/quantity/receiver acceptance and actual commercial quotes; truck-route suitability and waste-law approval",
+    "Deferred EEA, full-scale/network/device tests, private-data TLS/security/commercial reuse rights and currency/unit conversion; see P0 review",
+    "Human registration, media and submission remain separate; no approved exchanges or realized benefits claimed"
   ],
   "scope": "Research leads only; historical totals are not inventory; inferred demand unconfirmed",
   "zero_distance_review": {
@@ -170,6 +170,126 @@
       "warning": "User-assumed quantity and commercial rates, UBA fleet proxy, OSRM driving routes. Not verified inventory, truck suitability or realized benefits."
     },
     "submission": "English technical text prepared in existing HACKATHON_SUBMISSION.md; user retains team registration, photo/video production; no submission made",
+    "active_conflicts_skipped": []
+  },
+  "final_product_closure": {
+    "date": "2026-12-09",
+    "baseline": "ebefb3d",
+    "implementation_commit": "9c8e395",
+    "map_fix_commit": "c0808b6",
+    "actual_contributor": "Person 2",
+    "ownership": "Original FR/NFR owners retained; FR-024 remains Person 1 with explicitly user-authorized Person 2 product assistance",
+    "files_and_task_status": "docs/PERSON_2.md final product closure table and TRACEABILITY_MATRIX.md",
+    "features_verified": [
+      "EN/TR facility discovery -> profile -> facility-filtered opportunities -> evaluator with proposed producer/receiver preselected and no default quantity/rates",
+      "Explicit hypothetical pilot demonstration and sourced factor reference",
+      "System/producer/consumer KPI cards, road and transport CO2e comparisons, exact values and result focus",
+      "Only explicitly evaluated comparable groups ranked; exact decimal ordering; unevaluated/mismatched/incomplete/fixture leads unranked; recalculation invalidates old snapshot; HTTP 503 publishes no rank",
+      "Bounded real facility list: map reduced from about 39950 to 598 CSS pixels; selected marker actually visible in viewport",
+      "Real pilot README map and hypothetical evaluation screenshots"
+    ],
+    "contract": "No wire fields, endpoints, backend implementation, data files or dependencies changed. Source API order geographic, evaluation:null, confidence low. Session memory only; reload clears evaluations.",
+    "checks": {
+      "backend_tests": 61,
+      "frontend_tests": 10,
+      "production_docker_browser_cases": 10,
+      "additional_map_fix_production_build_browser_cases": 3,
+      "dev_fixture_browser_cases": 1,
+      "typecheck_lint_build_ruff": "pass",
+      "requirements": "85 IDs and owner/priority/sprint assignments preserved",
+      "compose": "Rebuilt; both existing services healthy after recovery from transient host Docker Desktop startup failure"
+    },
+    "browser_stats": {
+      "startTime": "2026-12-09T12:36:27.267Z",
+      "duration": 50757.052,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "browser_scope": "Real pinned source APIs and live configured OSRM driving estimates. Successful calculation responses not mocked. Only failure test mocks HTTP 503.",
+    "critical_engine_line_coverage": {
+      "tool": "Python stdlib trace executable-line counts (not branch coverage)",
+      "tests_exit_code": 0,
+      "modules": [
+        {
+          "file": "backend/app/matching/engine.py",
+          "covered": 125,
+          "executable": 132,
+          "line_percent": 94.7
+        },
+        {
+          "file": "backend/app/intelligence/materials.py",
+          "covered": 45,
+          "executable": 48,
+          "line_percent": 93.75
+        },
+        {
+          "file": "backend/app/intelligence/profiles.py",
+          "covered": 49,
+          "executable": 75,
+          "line_percent": 65.33
+        },
+        {
+          "file": "backend/app/economics/calculation.py",
+          "covered": 137,
+          "executable": 140,
+          "line_percent": 97.86
+        },
+        {
+          "file": "backend/app/economics/evaluation.py",
+          "covered": 77,
+          "executable": 78,
+          "line_percent": 98.72
+        },
+        {
+          "file": "backend/app/economics/prototype.py",
+          "covered": 57,
+          "executable": 58,
+          "line_percent": 98.28
+        },
+        {
+          "file": "backend/app/environmental/factors.py",
+          "covered": 24,
+          "executable": 25,
+          "line_percent": 96.0
+        },
+        {
+          "file": "backend/app/environmental/prototype.py",
+          "covered": 16,
+          "executable": 17,
+          "line_percent": 94.12
+        },
+        {
+          "file": "backend/app/logistics/osrm.py",
+          "covered": 81,
+          "executable": 90,
+          "line_percent": 90.0
+        },
+        {
+          "file": "backend/app/logistics/prototype.py",
+          "covered": 6,
+          "executable": 7,
+          "line_percent": 85.71
+        }
+      ],
+      "aggregate_line_percent": 92.09
+    },
+    "coverage_limits": "Executable-line counts with Python stdlib trace; not branch coverage. Critical matching/material and arithmetic modules exceed 85%; profiles alone 65.33%, no application-wide per-module claim.",
+    "coverage_reproduce": "Run trace.Trace(count=1,trace=0,ignoredirs=[sys.base_prefix,sys.prefix]).runfunc(pytest.main,[\"backend/tests\",\"-q\"]); intersect counted lines for each module with trace._find_executable_linenos(module). Files and line totals retained below.",
+    "real_pilot_counts": {
+      "facilities_and_profiles": 486,
+      "historical_transfers": 1157,
+      "unique_candidates": 620,
+      "approved_exchanges": 0
+    },
+    "readiness_decision": "READY for scoped local hackathon demo with explicit assumptions and reachable road provider. Not approved for industrial exchanges or private production data. Remaining original P0 acceptance explicitly deferred or external in FEASIBILITY_STUDY.md.",
+    "human_responsibilities": [
+      "Competition eligibility/registration",
+      "Photography",
+      "Video production",
+      "Final submission"
+    ],
     "active_conflicts_skipped": []
   }
 }

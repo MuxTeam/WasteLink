@@ -55,12 +55,22 @@ not observed industrial savings, validated prices or evidence of truck suitabili
 The complete inputs and factor sources are recorded in
 [the feasibility reference](FEASIBILITY_STUDY.md).
 
-Validation includes 61 passing backend tests, seven frontend tests and six live
+Validation includes 61 passing backend tests, ten frontend tests and ten live
 production-Docker browser cases, plus a separate development-fixture check. The
 pilot HTTP audit reproduces 486 profiles and 620 unique leads. Keyboard navigation,
 dialog focus, mobile layouts, light/dark themes and Turkish controls were checked.
 The simple CSV/JSON architecture needs no database or paid API for the demonstrated
 prototype. Public routing/tiles remain external availability dependencies.
+
+The final product also connects a selected opportunity directly to the simulator,
+preselecting its proposed producer/receiver without claiming quantities or prices.
+An explicitly hypothetical demonstration reproduces the documented reference.
+Economic KPI cards and transport comparisons show the computed results. Only
+explicitly evaluated, comparable assumption groups receive session-only economic
+ranks; all other research leads remain economically unranked. Source API semantics
+and all low-confidence/material-verification limitations are unchanged. A bounded
+facility list now keeps the real map visible, with viewport-visibility regression
+checks. The existing production Docker UI/API were rebuilt and verified.
 
 Factories, recyclers and industrial-park coordinators are prospective users.
 Paid pilot analysis and later subscriptions are hypotheses, not established demand

@@ -5,9 +5,19 @@
 
 WasteLink explores potential industrial waste-to-resource exchanges using open data and explainable engineering rules. The hackathon prototype provides Industrial Map, Factory Intelligence, Opportunity Explorer and Impact Simulator.
 
-<img src="docs/assets/screenshots/0-1440x900.png" alt="WasteLink Industrial Map with explicitly synthetic fixtures" width="100%" />
+<img src="docs/assets/screenshots/real-pilot-map.png" alt="WasteLink production UI showing 486 real PRTR facilities in the Rhine–Ruhr pilot" width="100%" />
 
-**Shared foundation:** working React/TypeScript/Vite/Tailwind UI, MapLibre map, light/dark themes, English/Turkish toggle, FastAPI, CSV/JSON storage and two-service Docker Compose. Existing screenshots document the earlier English shell; the current app also offers Turkish. Fixtures are synthetic. Person 1's matching returns conditional research leads; Person 2 owns calculation/UI integration.
+**Working MVP:** React/TypeScript/Vite/Tailwind, MapLibre, light/dark themes, EN/TR,
+FastAPI, CSV/JSON and two-service Docker Compose. Screenshots show the current real
+pilot. Historical transfers are not inventory; all opportunities are conditional
+research leads, with zero approved exchanges. Development fixtures remain separate.
+
+<img src="docs/assets/screenshots/real-pilot-evaluation.png" alt="Hypothetical 10-tonne comparison using live pilot road estimates: modelled economic KPIs and transport CO2e, not verified industrial savings" width="100%" />
+
+**Hypothetical demonstration:** real pilot coordinates and live OSRM driving routes,
+with explicitly assumed quantity/rates and a sourced fleet-average emissions proxy.
+EUR 257.18 modelled system benefit and −8.30248 kg transport CO₂e are calculation
+reference results, not realized commercial or environmental savings.
 
 ## Team Development — start here
 
@@ -29,6 +39,22 @@ Before each new task, preserve local changes, fetch and fast-forward clean `main
 ```powershell
 ./scripts/import_prtr.ps1 -Compose
 ```
+
+For road calculations, configure `OSRM_BASE_URL` in your ignored `.env` or invoking
+environment **before** startup (e.g. `$env:OSRM_BASE_URL='https://router.project-osrm.org'`
+for the public demo provider). Unconfigured/unavailable routing stays incomplete;
+the public provider has no availability or truck-suitability guarantee.
+
+Demo journey: search/select a facility → open its profile → **Explore candidate
+opportunities** → **Evaluate opportunity**. The proposed producer/receiver are
+preselected; quantities and rates remain blank. Explicitly load **hypothetical
+example inputs**, review and calculate. For the documented fixed-route reference,
+open the standalone Impact Simulator and **Load hypothetical pilot demonstration**.
+Economic ranking is opt-in and limited to evaluated scenarios sharing identical
+material, quantity, currency, period, baseline and economic assumptions. Unevaluated
+leads stay economically unranked. Results/inputs exist only in session memory;
+reloading clears them. Recalculation replaces an earlier snapshot; service failure
+cannot publish a rank. Both languages support this journey.
 
 Requires uv, Docker and repository access; the first run downloads the checksum-pinned
 official archive. Open **http://localhost:5173** (source mode is now the default); API docs:
@@ -96,9 +122,9 @@ Frontend, from `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `np
 
 ## Next work and responsibilities
 
-**Person 1:** obtain actual material/quality/availability and receiver acceptance evidence before approving exchanges; economic ranking needs evaluated scenarios. The import, sector hypotheses, conditional rules and geographic matching API work.
+**Person 1:** obtain actual material/quality/availability and receiver acceptance evidence before approving exchanges. Import, profiles, conditional rules and geographic matching work; client economic ranking now uses only explicit evaluated scenarios and does not change the matching API.
 
-**Person 2:** review the EN/TR UI, connect source files to facility views, and implement routing/economics/environmental features in the roadmap's assigned sprints. Resolve the competition's 3–5-member requirement and submission conditions.
+**Person 2:** preserve the verified EN/TR discovery-to-evaluation flow and address demonstrated defects only. [P0 review and deferred acceptance](docs/FEASIBILITY_STUDY.md) distinguish demo readiness from commercial/production validation. Team eligibility/registration, photography, video production and submission remain human responsibilities.
 
 **Cross-person checkpoint 6bf6e61:** Person 1 connected live profiles/candidates/filters
 and registered Person 2's existing routing/calculation modules. The existing simulator
