@@ -36,6 +36,13 @@ interface Calculation extends Omit<
     residual_tonnes: string | null;
   };
   emission_factor: Factor | null;
+  sensitivity?: {
+    percent: number;
+    freight_rate: string;
+    emission_factor: string;
+    system_net: string;
+    transport_delta_kg_co2e: string;
+  }[];
   period: string | null;
   transport_boundary: string | null;
   processing_yield: string | null;
@@ -193,7 +200,13 @@ function CalculationOutput({ response }: { response: Envelope<Calculation> }) {
     value === null ? null : `${value} ${data.economics.currency}`;
   const unit = (value: string | null, suffix: string) =>
     value === null ? null : `${value} ${suffix}`;
+  const minutes = (seconds: string | null) =>
+    seconds === null ? null : String(Number(seconds) / 60);
+  const localized = (value: string, maximumFractionDigits = 3) =>
+    Number(value).toLocaleString(getLocale(), { maximumFractionDigits });
   const factor = data.emission_factor;
+  const offline =
+    data.baseline_route.estimated_offline || data.route.estimated_offline;
   return (
     <>
       <section className="surface">
@@ -208,6 +221,14 @@ function CalculationOutput({ response }: { response: Envelope<Calculation> }) {
           </Badge>
         </div>
         {meta.fixture && <Badge tone="amber">{t("Development fixture")}</Badge>}
+        {offline && (
+          <p>
+            <Badge tone="amber">{t("Estimated (offline mode)")}</Badge>{" "}
+            {t(
+              "Distances use straight-line distance × 1.3. Truck access and travel time are unknown.",
+            )}
+          </p>
+        )}
         <p className="footnote">
           {t(
             "Modelled estimates only, not verified commercial gains or realized emissions savings.",
@@ -251,12 +272,68 @@ function CalculationOutput({ response }: { response: Envelope<Calculation> }) {
             unit="km"
           />
           <TransportComparison
+            title="Travel time comparison"
+            baseline={minutes(data.baseline_route.duration_seconds)}
+            proposed={minutes(data.route.duration_seconds)}
+            unit={t("min")}
+          />
+          <TransportComparison
             title="Transport CO₂e comparison"
             baseline={data.environment.baseline_transport_kg_co2e}
             proposed={data.environment.proposed_transport_kg_co2e}
             unit="kg CO₂e"
           />
         </div>
+        {!!data.sensitivity?.length && (
+          <section>
+            <h3>{t("Scenario sensitivity")}</h3>
+            <p>
+              {t(
+                "Freight rate and emission factor at −20%, base and +20%. Other inputs stay fixed.",
+              )}
+            </p>
+            <div
+              className="table-scroll sensitivity-table"
+              tabIndex={0}
+              role="region"
+              aria-label={t("Scenario sensitivity")}
+            >
+              <table aria-label={t("Scenario sensitivity")}>
+                <thead>
+                  <tr>
+                    <th scope="col">{t("Input level")}</th>
+                    <th scope="col">
+                      {t("Transport cost per tonne-kilometre")} (
+                      {data.economics.currency})
+                    </th>
+                    <th scope="col">{t("kg CO₂e per tonne-kilometre")}</th>
+                    <th scope="col">
+                      {t("Net system benefit")} ({data.economics.currency})
+                    </th>
+                    <th scope="col">
+                      {t("Transport emissions change")} (kg CO₂e)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.sensitivity.map((row) => (
+                    <tr key={row.percent}>
+                      <th scope="row">
+                        {(row.percent / 100).toLocaleString(getLocale(), {
+                          style: "percent",
+                        })}
+                      </th>
+                      <td>{localized(row.freight_rate, 14)}</td>
+                      <td>{localized(row.emission_factor, 14)}</td>
+                      <td>{localized(row.system_net, 2)}</td>
+                      <td>{localized(row.transport_delta_kg_co2e)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <details className="exact-results">
           <summary>{t("Exact calculation values")}</summary>
           <OutputList
@@ -461,6 +538,7 @@ export function ImpactSimulator({
         headers: { "Content-Type": "application/json" },
         signal: abort.signal,
         body: JSON.stringify({
+          allow_offline_routes: true,
           quantity_tonnes: value("quantity_tonnes"),
           currency: value("currency"),
           assumptions: [
@@ -513,7 +591,11 @@ export function ImpactSimulator({
           hypothetical,
         );
         if (evaluation) onEvaluated?.(evaluation);
-        else if (opportunity)
+        else if (
+          opportunity &&
+          !result.data.route.estimated_offline &&
+          !result.data.baseline_route.estimated_offline
+        )
           setMessage(
             "This scenario is not economically ranked. Complete the economic inputs and keep the proposed leg matched to the selected opportunity.",
           );
@@ -523,6 +605,8 @@ export function ImpactSimulator({
         );
       else if ([404, 501].includes(networkResponse.status))
         setMessage("The calculation endpoint is awaiting API registration.");
+      else if (networkResponse.status === 429)
+        setMessage("Too many calculations. Wait a moment before trying again.");
       else setMessage("Calculation service unavailable. Try again.");
     } catch {
       if (!abort.signal.aborted)
@@ -874,7 +958,7 @@ export function ImpactSimulator({
             <Badge>{t(busy ? "Calculating…" : "Awaiting calculation")}</Badge>
             <p>
               {t(
-                "Results use OSRM road distances and the inputs supplied for this scenario.",
+                "Results use OSRM road distances when available and the inputs supplied for this scenario.",
               )}
             </p>
           </section>

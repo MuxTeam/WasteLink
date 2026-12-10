@@ -1,6 +1,7 @@
 import json
 import logging
-from time import perf_counter
+from threading import Lock
+from time import monotonic, perf_counter
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -17,6 +18,13 @@ from app.core.config import settings
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("wastelink")
+CALCULATION_PATHS = {"/api/v1/routes", "/api/v1/scenarios/evaluate"}
+CALCULATION_LIMIT = 30
+RATE_WINDOW_SECONDS = 60
+MAX_RATE_CLIENTS = 4096
+rate_lock = Lock()
+rate_window = -1
+rate_counts: dict[str, int] = {}
 app = FastAPI(title="WasteLink API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
@@ -30,7 +38,16 @@ app.add_middleware(
 async def request_context(request: Request, call_next):
     request.state.request_id = str(uuid4())
     started = perf_counter()
-    response = await call_next(request)
+    retry_after = (
+        calculation_retry_after(request)
+        if request.method == "POST" and request.url.path.rstrip("/") in CALCULATION_PATHS
+        else None
+    )
+    if retry_after is None:
+        response = await call_next(request)
+    else:
+        response = error(request, "RATE_LIMITED", "Too many calculation requests", 429)
+        response.headers["Retry-After"] = str(retry_after)
     response.headers["X-Request-ID"] = request.state.request_id
     logger.info(
         json.dumps(
@@ -44,6 +61,23 @@ async def request_context(request: Request, call_next):
         )
     )
     return response
+
+
+def calculation_retry_after(request: Request) -> int | None:
+    global rate_window
+    peer = request.client.host if request.client else "unknown"
+    with rate_lock:
+        window, elapsed = divmod(int(monotonic()), RATE_WINDOW_SECONDS)
+        if window != rate_window:
+            rate_counts.clear()
+            rate_window = window
+        if peer not in rate_counts and len(rate_counts) >= MAX_RATE_CLIENTS:
+            return RATE_WINDOW_SECONDS - elapsed
+        count = rate_counts.get(peer, 0)
+        if count >= CALCULATION_LIMIT:
+            return RATE_WINDOW_SECONDS - elapsed
+        rate_counts[peer] = count + 1
+    return None
 
 
 def error(request: Request, code: str, message: str, status: int):

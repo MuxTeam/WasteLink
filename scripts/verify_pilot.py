@@ -38,7 +38,7 @@ def verify(base_url: str) -> dict:
             raise AssertionError(f"Expected HTTP {expected}: {path}")
 
     assert get("/health/live")["status"] == "alive"
-    assert get("/health/ready")["status"] == "ready"
+    assert get("/health/ready") == {"status": "ready", "data_loaded": True}
     facilities = get("/api/v1/facilities")
     assert len(facilities) == 486
     assert len({f["id"] for f in facilities}) == 486

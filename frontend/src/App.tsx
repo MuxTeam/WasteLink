@@ -421,9 +421,17 @@ export function App() {
                       </div>
                     ) : (
                       <EmptyState title={t("No facilities found")}>
-                        {records.length
-                          ? t("Try another search or sector.")
-                          : t("The source API returned no facilities.")}
+                        {records.length ? (
+                          t("Try another search or sector.")
+                        ) : (
+                          <>
+                            <span>
+                              {t("The source API returned no facilities.")}
+                            </span>{" "}
+                            {t("Load the pilot data:")}{" "}
+                            <code>./scripts/import_prtr.ps1 -Compose</code>
+                          </>
+                        )}
                       </EmptyState>
                     )}
                     <div className="panel-footer">

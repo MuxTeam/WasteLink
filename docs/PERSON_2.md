@@ -2,7 +2,24 @@
 
 When explicitly assigned Person 2, work in your **own clone with your own coding agent**. Use this guide, [Roadmap.md](../Roadmap.md), [API_CONTRACT.md](API_CONTRACT.md) and the existing [team summary](TEAM_RESPONSIBILITIES.md); do not create another ownership register. Determine the active role from the current task, not the repository owner's identity.
 
-## Final product closure — read first
+## WFEO Challenge 3 demo — 10 December
+
+Implementation **6dcef18**, branch `feat/p2-wfeo-demo`. Actual contributor:
+**Person 2**, with the affected owners' approval for shared API changes.
+
+| Requirements and original owner | Status and evidence | Remaining |
+|---|---|---|
+| FR-031/038/053/056, NFR-015 — Person 2 | Verified demo increment in `osrm.py`, `calculation.py`, `routes.py`, `App.tsx`, `ImpactSimulator.tsx` and `tr.json`. Existing pinned import and HTTP audit reproduced 486 profiles and 620 leads. Playwright verified the two-language simulator and time KPI. Forced OSRM outage verified the offline result and Turkish mobile label. | Docker Compose was unavailable for a local retest. Road suitability and offline travel time remain unknown. |
+| FR-039 — Person 2 | In progress. `calculation.py` and `ImpactSimulator.tsx` show model-derived freight and emissions sensitivity. The scenario reference test checks all three levels. | Broader fuel/material price sensitivity remains outside the demo. |
+| NFR-005/008 — Person 1 | In progress, authorized Person 2 contribution. `main.py` limits both live calculation paths and integration tests check 429 and recovery. The existing exact-URL OSRM test verifies coordinates and fixed options only. `SECURITY_PRIVACY.md` records storage and human oversight. | Public deployment and private-data acceptance remain open. |
+| NFR-016/020 — Person 2 | In progress. `LICENSE` adds MIT for MuxTeam, and `README.md` documents the 501 legacy endpoint and demo startup. | Trademark/data/provider rights and competition submission remain open. |
+
+Checks: 63 backend, 10 frontend and 22 Playwright tests passed. Typecheck,
+ESLint, Ruff lint/format, explicit script E501 and all 85 requirement IDs passed.
+Vite built with the existing large MapLibre chunk warning. The optional
+repository-wide Prettier check reports an unchanged `src/api.test.ts` format issue.
+
+## Final product closure
 
 Implementation **9c8e395**, map correction **c0808b6**, `feat/p2-mvp-closure`.
 Original ownership is unchanged; actual contributor is **Person 2**. No active

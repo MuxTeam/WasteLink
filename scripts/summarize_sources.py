@@ -19,7 +19,10 @@ result["eurostat"] = {
     "status": 200,
     "method": "system curl with certificate validation",
     "sha256": hashlib.sha256(eurostat_bytes).hexdigest(),
-    "attribution": "Source: Eurostat env_wasgen; accessed 2026-12-08. Extracted observation; Eurostat is not responsible for this adaptation.",
+    "attribution": (
+        "Source: Eurostat env_wasgen; accessed 2026-12-08. Extracted observation; "
+        "Eurostat is not responsible for this adaptation."
+    ),
     "sample": {
         "dimensions": eurostat["id"],
         "value_tonnes": eurostat["value"]["0"],

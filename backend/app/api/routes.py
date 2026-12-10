@@ -25,11 +25,14 @@ def live(request: Request):
     return Envelope(data={"status": "alive"}, meta=meta(request))
 
 
-@router.get("/health/ready", response_model=Envelope[dict[str, str]])
+@router.get("/health/ready", response_model=Envelope[dict[str, str | bool]])
 def ready(request: Request):
     try:
-        load_facilities()
-        return Envelope(data={"status": "ready"}, meta=meta(request))
+        data_loaded = bool(load_facilities())
+        return Envelope(
+            data={"status": "ready" if data_loaded else "degraded", "data_loaded": data_loaded},
+            meta=meta(request),
+        )
     except (OSError, ValueError):
         return JSONResponse(
             status_code=503,

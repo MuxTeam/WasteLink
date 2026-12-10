@@ -1232,6 +1232,12 @@ td .empty-state {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+}
+.sensitivity-table :is(th, td) {
+  font-size: 12px;
+  padding: 8px;
+  white-space: normal;
 }
 .scenario-context {
   padding: 16px;
