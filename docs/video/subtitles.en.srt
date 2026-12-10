@@ -1,0 +1,346 @@
+1
+00:00:00,000 --> 00:00:03,530
+A waste shipment follows
+an existing route because
+
+2
+00:00:03,590 --> 00:00:07,696
+the destination is known
+and the carrier already serves it.
+
+3
+00:00:07,756 --> 00:00:11,414
+But a nearby site might be
+able to use the material.
+
+4
+00:00:11,474 --> 00:00:16,286
+How would a planner know whether it
+would actually shorten the journey
+
+5
+00:00:16,346 --> 00:00:20,645
+on the road network? Facility
+records, carrier quotes and road
+
+6
+00:00:20,705 --> 00:00:25,004
+routes sit in different places.
+WasteLink brings that evidence
+
+7
+00:00:25,064 --> 00:00:29,940
+together so planners can compare
+trips before committing time or money.
+
+8
+00:00:30,000 --> 00:00:33,898
+WasteLink is a decision support
+tool for industrial freight.
+
+9
+00:00:33,958 --> 00:00:38,096
+We start with a checksum verified
+German waste register extract.
+
+10
+00:00:38,156 --> 00:00:42,474
+A Python service reads local files
+and applies transparent rules to
+
+11
+00:00:42,534 --> 00:00:47,331
+reported industry codes. It uses straight
+line distance to shortlist sites.
+
+12
+00:00:47,391 --> 00:00:51,649
+The bilingual web application shows
+the evidence behind each lead.
+
+13
+00:00:51,709 --> 00:00:55,127
+For a transport comparison,
+the scenario engine asks
+
+14
+00:00:55,187 --> 00:00:58,426
+OSRM for road distance
+and estimated travel time.
+
+15
+00:00:58,486 --> 00:01:02,624
+It then uses the same load
+and analysis boundary for both trips,
+
+16
+00:01:02,684 --> 00:01:06,402
+and calculates freight costs
+and transport emissions from
+
+17
+00:01:06,462 --> 00:01:09,940
+explicit inputs. Each result
+carries its assumptions.
+
+18
+00:01:10,000 --> 00:01:14,588
+Here is the Rhine–Ruhr pilot
+in source mode. It contains 486
+
+19
+00:01:14,648 --> 00:01:19,658
+reported facilities and produces
+620 low confidence research leads
+
+20
+00:01:19,718 --> 00:01:25,222
+at the default radius. We search
+for a producer and select it on the map.
+
+21
+00:01:25,282 --> 00:01:29,940
+These coordinates give us
+a starting point for investigation.
+
+22
+00:01:30,000 --> 00:01:34,472
+I open the facility profile
+and check the reporting year,
+
+23
+00:01:34,532 --> 00:01:40,444
+the source and the sector code. The waste
+transfer is a historical aggregate.
+
+24
+00:01:40,504 --> 00:01:45,767
+It tells me what was reported, but
+gives me no current stock figure.
+
+25
+00:01:45,827 --> 00:01:49,940
+From the profile I open its
+candidate opportunities.
+
+26
+00:01:50,000 --> 00:01:53,065
+The list is now filtered to this facility.
+
+27
+00:01:53,125 --> 00:01:56,516
+I open a candidate and show
+the rule behind it.
+
+28
+00:01:56,576 --> 00:02:01,203
+The producer and receiver sectors
+suggest a possible material use.
+
+29
+00:02:01,263 --> 00:02:05,565
+The map line shows geographic
+proximity. The lead remains low
+
+30
+00:02:05,625 --> 00:02:10,448
+confidence because the receiver's
+demand and the material's grade and
+
+31
+00:02:10,508 --> 00:02:14,940
+suitability still need checking.
+I select Evaluate opportunity.
+
+32
+00:02:15,000 --> 00:02:18,430
+The selected facilities
+carry into the simulator.
+
+33
+00:02:18,490 --> 00:02:22,427
+Notice that quantity and prices
+still need to be entered.
+
+34
+00:02:22,487 --> 00:02:27,123
+For a repeatable demonstration, I
+switch to the standalone simulator
+
+35
+00:02:27,183 --> 00:02:31,628
+and load the reference example.
+This is an illustrative scenario:
+
+36
+00:02:31,688 --> 00:02:35,308
+one ten tonne batch, one
+loaded leg per alternative,
+
+37
+00:02:35,368 --> 00:02:39,940
+assumed commercial rates and a German
+truck fleet emissions factor.
+
+38
+00:02:40,000 --> 00:02:43,352
+I calculate the scenario.
+In our recorded reference,
+
+39
+00:02:43,412 --> 00:02:47,646
+the baseline was 49.14 kilometres
+and the proposed route was 42.10.
+
+40
+00:02:47,706 --> 00:02:51,234
+The travel time card compares
+OSRM estimates in minutes
+
+41
+00:02:51,294 --> 00:02:54,881
+and shows the change. Within
+this illustrative scenario,
+
+42
+00:02:54,941 --> 00:02:58,999
+the model estimates 8.30 kilograms
+less transport carbon dioxide
+
+43
+00:02:59,059 --> 00:03:03,587
+equivalent and a net system benefit
+of 257.18 euros. The table shows how
+
+44
+00:03:03,647 --> 00:03:07,940
+changing freight rates and the emissions
+factor changes the results.
+
+45
+00:03:08,000 --> 00:03:11,830
+In this separate run, the routing
+provider is unavailable.
+
+46
+00:03:11,890 --> 00:03:16,570
+The local simulator estimates each
+distance using straight line distance
+
+47
+00:03:16,630 --> 00:03:21,432
+times an assumed factor of 1.3.
+The offline label identifies the estimate.
+
+48
+00:03:21,492 --> 00:03:25,564
+Travel time remains unknown,
+and the estimate is excluded from
+
+49
+00:03:25,624 --> 00:03:29,940
+economic ranking. The base map
+still needs an internet connection.
+
+50
+00:03:30,000 --> 00:03:34,917
+A small operator can inspect the evidence
+on a phone in English or Turkish.
+
+51
+00:03:34,977 --> 00:03:38,726
+A coordinator can run the pilot
+on an existing computer,
+
+52
+00:03:38,786 --> 00:03:43,028
+with no paid API account for this
+setup. Facilities missing from
+
+53
+00:03:43,088 --> 00:03:46,591
+public registers can still
+be reviewed with consent.
+
+54
+00:03:46,651 --> 00:03:49,786
+Another region needs
+a reliable facility list,
+
+55
+00:03:49,846 --> 00:03:53,780
+locally reviewed rules and an
+appropriate emissions factor.
+
+56
+00:03:53,840 --> 00:03:58,327
+The routing provider receives
+coordinates and fixed request options.
+
+57
+00:03:58,387 --> 00:04:01,276
+The local API limits calculation requests.
+
+58
+00:04:01,336 --> 00:04:05,823
+Operators must confirm material
+safety, acceptance and truck access.
+
+59
+00:04:05,883 --> 00:04:09,940
+WasteLink supports their review.
+Operators approve shipments.
+
+60
+00:04:10,000 --> 00:04:12,577
+The pilot has zero approved exchanges.
+
+61
+00:04:12,637 --> 00:04:16,413
+OSRM driving estimates do not
+establish truck suitability,
+
+62
+00:04:16,473 --> 00:04:20,907
+and our comparison does not cover
+empty returns or lifecycle impacts.
+
+63
+00:04:20,967 --> 00:04:24,923
+Next we would work with willing
+operators to verify material,
+
+64
+00:04:24,983 --> 00:04:28,279
+collect dated quotes
+and record baseline journeys.
+
+65
+00:04:28,339 --> 00:04:32,714
+A supervised trial would compare
+measured kilometres, trip times and
+
+66
+00:04:32,774 --> 00:04:37,269
+costs with our estimates. We would
+also track analyst time per review.
+
+67
+00:04:37,329 --> 00:04:40,985
+Before expanding, we would
+check which smaller operators
+
+68
+00:04:41,045 --> 00:04:44,940
+are missing and whether traffic
+shifts onto sensitive roads.
+
+69
+00:04:45,000 --> 00:04:49,940
+WasteLink helps planners identify which
+alternative freight journeys deserve a
+
+70
+00:04:50,000 --> 00:04:54,940
+closer look, with the assumptions and
+the remaining checks visible. Thank you.
