@@ -64,6 +64,7 @@ interface AnalysisResult {
   limitations: string[];
 }
 export interface RouteResult extends AnalysisResult {
+  estimated_offline?: boolean;
   distance_km: string | null;
   duration_seconds: string | null;
 }

@@ -42,8 +42,8 @@ export function recordEvaluation(
     meta: { fixture: boolean };
     data: {
       economics: { system_net: string | null; currency: string | null };
-      route: { status: string };
-      baseline_route: { status: string };
+      route: { status: string; estimated_offline?: boolean };
+      baseline_route: { status: string; estimated_offline?: boolean };
     };
   },
   hypothetical: boolean,
@@ -59,6 +59,8 @@ export function recordEvaluation(
     !/^-?\d+(\.\d+)?$/.test(data.economics.system_net) ||
     data.route.status !== "complete" ||
     data.baseline_route.status !== "complete" ||
+    data.route.estimated_offline ||
+    data.baseline_route.estimated_offline ||
     fields.proposed_origin !== opportunity.producer_id ||
     fields.proposed_destination !== opportunity.consumer_id ||
     comparisonFields.slice(0, -2).some((key) => !fields[key])

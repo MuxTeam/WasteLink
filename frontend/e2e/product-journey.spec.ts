@@ -101,7 +101,10 @@ for (const locale of ["en", "tr"] as const) {
         8,
       );
       await expect(page.locator(".result-kpis article")).toHaveCount(3);
-      await expect(page.locator(".transport-comparison")).toHaveCount(2);
+      await expect(page.locator(".transport-comparison")).toHaveCount(3);
+      await expect(
+        page.getByRole("figure", { name: t("Travel time comparison") }),
+      ).toContainText(t("min"));
       await expect(
         page
           .getByText(
@@ -188,6 +191,10 @@ test("opt-in standalone pilot demonstration reproduces the verified calculation 
     -8.30248,
     4,
   );
+  const time = page.getByRole("figure", { name: "Travel time comparison" });
+  await expect(time).toContainText("min");
+  const sensitivity = page.getByRole("table", { name: "Scenario sensitivity" });
+  await expect(sensitivity.getByRole("row")).toHaveCount(4);
   testInfo.annotations.push({
     type: "hypothetical-pilot-reference",
     description: JSON.stringify({

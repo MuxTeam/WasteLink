@@ -7,7 +7,7 @@ from app.economics.evaluation import Payer
 from app.economics.prototype import net_values
 from app.environmental.factors import Description, NonNegative, TransportFactor
 from app.environmental.prototype import transport_impact
-from app.logistics.osrm import road_route
+from app.logistics.osrm import estimate_route, road_route
 from app.schemas.contracts import RouteRequest, RouteResult
 
 Period = Literal["batch", "month", "year"]
@@ -40,6 +40,7 @@ class CalculationInput(BaseModel):
     parameters: CalculationParameters
     baseline_route: RouteRequest | None = None
     proposed_route: RouteRequest | None = None
+    allow_offline_routes: bool = False
 
     @model_validator(mode="after")
     def validate_mass_balance(self):
@@ -56,10 +57,10 @@ class CalculationInput(BaseModel):
         return self
 
 
-def _resolve_route(request: RouteRequest | None) -> RouteResult:
+def _resolve_route(request: RouteRequest | None, allow_offline: bool) -> RouteResult:
     if request is None:
         return RouteResult(status="incomplete", limitations=["Route endpoints are missing."])
-    return road_route(request)
+    return road_route(request, allow_offline=allow_offline)
 
 
 def _decimal_text(value: Decimal | None) -> str | None:
@@ -68,8 +69,16 @@ def _decimal_text(value: Decimal | None) -> str | None:
 
 def calculate(scenario: CalculationInput) -> dict:
     inputs = scenario.parameters
-    baseline = _resolve_route(scenario.baseline_route)
-    proposed = _resolve_route(scenario.proposed_route)
+    baseline = _resolve_route(scenario.baseline_route, scenario.allow_offline_routes)
+    proposed = _resolve_route(scenario.proposed_route, scenario.allow_offline_routes)
+    if (
+        baseline.estimated_offline != proposed.estimated_offline
+        and baseline.status == proposed.status == "complete"
+        and scenario.baseline_route is not None
+        and scenario.proposed_route is not None
+    ):
+        baseline = estimate_route(scenario.baseline_route)
+        proposed = estimate_route(scenario.proposed_route)
     factor = inputs.emission_factor
     quantity = scenario.quantity_tonnes
     same_boundary = inputs.period is not None and inputs.transport_boundary is not None
@@ -110,6 +119,7 @@ def calculate(scenario: CalculationInput) -> dict:
             "transport_payer": inputs.transport_payer,
             "processing_payer": inputs.processing_payer,
         }
+        sensitivity = []
         economics = {
             "currency": scenario.currency,
             "producer_net": None,
@@ -123,6 +133,35 @@ def calculate(scenario: CalculationInput) -> dict:
                 residual_known=inputs.residual_tonnes is not None,
                 **costs,
             )
+            if (
+                economics["system_net"] is not None
+                and inputs.transport_per_tonne_km is not None
+                and factor is not None
+            ):
+                for percent in (80, 100, 120):
+                    multiplier = Decimal(percent) / 100
+                    rate = inputs.transport_per_tonne_km * multiplier
+                    emission = factor.value * multiplier
+                    varied_economics = net_values(
+                        currency=scenario.currency,
+                        quantity=quantity,
+                        residual_known=inputs.residual_tonnes is not None,
+                        **{**costs, "transport_rate": rate},
+                    )
+                    varied_environment = transport_impact(
+                        quantity, baseline_km, proposed_km, emission
+                    )
+                    sensitivity.append(
+                        {
+                            "percent": percent,
+                            "freight_rate": _decimal_text(rate),
+                            "emission_factor": _decimal_text(emission),
+                            "system_net": varied_economics["system_net"],
+                            "transport_delta_kg_co2e": varied_environment[
+                                "transport_delta_kg_co2e"
+                            ],
+                        }
+                    )
         economics["incremental_transport_cost"] = _decimal_text(incremental_transport)
 
     limitations = []
@@ -153,6 +192,7 @@ def calculate(scenario: CalculationInput) -> dict:
         "route": proposed.model_dump(mode="json"),
         "baseline_route": baseline.model_dump(mode="json"),
         "economics": economics,
+        "sensitivity": sensitivity,
         "environment": environment,
         "period": inputs.period,
         "transport_boundary": inputs.transport_boundary,

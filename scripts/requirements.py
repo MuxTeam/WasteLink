@@ -26,7 +26,13 @@ for line in roadmap.splitlines():
         )
 assert len(rows) == 85
 assert len({r[0] for r in rows}) == 85
-header = "# Requirements register\n\nThe original Turkish requirement wording, priorities and owners are preserved from [Roadmap.md](../Roadmap.md). Target sprints below are planning allocations, not changes to the roadmap. NFR priorities are Sprint 0 planning priorities because the source does not assign them. Product requirements remain unfinished when only their foundation exists.\n\n"
+header = (
+    "# Requirements register\n\nThe original Turkish requirement wording, priorities and owners "
+    "are preserved from [Roadmap.md](../Roadmap.md). Target sprints below are planning "
+    "allocations, not changes to the roadmap. NFR priorities are Sprint 0 planning priorities "
+    "because the source does not assign them. Product requirements remain unfinished when only "
+    "their foundation exists.\n\n"
+)
 (root / "docs/REQUIREMENTS.md").write_text(
     header
     + "| ID | Requirement | Priority | Owner | Target sprint |\n|---|---|---|---|---|\n"
@@ -53,11 +59,18 @@ partial = {
     "NFR-017",
     "NFR-020",
 }
-matrix = "# Traceability matrix\n\nStatuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, VERIFIED, BLOCKED. No complete product requirement is asserted VERIFIED by foundation tests. See [Sprint 0 evidence](SPRINT_0_COMPLETION_REPORT.md). All source IDs and owners remain intact.\n\n| ID | Owner | Priority | Target sprint | Status | Evidence / remaining acceptance |\n|---|---|---|---|---|---|\n"
+matrix = (
+    "# Traceability matrix\n\nStatuses: NOT_STARTED, IN_PROGRESS, IMPLEMENTED_UNVERIFIED, "
+    "VERIFIED, BLOCKED. No complete product requirement is asserted VERIFIED by foundation tests. "
+    "See [Sprint 0 evidence](SPRINT_0_COMPLETION_REPORT.md). All source IDs and owners remain "
+    "intact.\n\n| ID | Owner | Priority | Target sprint | Status | Evidence / remaining acceptance "
+    "|\n|---|---|---|---|---|---|\n"
+)
 for ident, _, priority, owner, sprint in rows:
     status = "IN_PROGRESS" if ident in partial else "NOT_STARTED"
     evidence = (
-        "Foundation only; see completion report. Full requirement acceptance remains in target sprint."
+        "Foundation only; see completion report. Full requirement acceptance remains in "
+        "target sprint."
         if ident in partial
         else "No implementation or verification yet."
     )

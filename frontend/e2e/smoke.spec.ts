@@ -94,6 +94,9 @@ test("empty source response remains honestly empty", async ({ page }) => {
   expect((await response).ok()).toBe(true);
   await expect(page.getByText("No facilities found")).toBeVisible();
   await expect(
+    page.getByText("./scripts/import_prtr.ps1 -Compose", { exact: true }),
+  ).toBeVisible();
+  await expect(
     page.getByText("The source API returned no facilities.", {
       exact: false,
     }),
@@ -133,7 +136,9 @@ test("loading state is visible before source records resolve", async ({
   });
   await page.goto("/?fixtures=1");
   await page.getByRole("button", { name: "View source data" }).click();
-  await expect(page.getByLabel("Loading facilities")).toBeVisible();
+  await expect(
+    page.locator(".facility-panel").getByLabel("Loading facilities"),
+  ).toBeVisible();
   await page.screenshot({
     path: "../docs/assets/screenshots/loading-state.png",
     fullPage: true,
@@ -217,6 +222,7 @@ test("scenario simulator renders sourced factor scope and unknown outputs", asyn
     await page.getByLabel("Material quantity (tonnes)").fill("10");
     await page.getByRole("button", { name: "Calculate scenario" }).click();
     await expect(page.getByText("Incomplete comparison")).toBeVisible();
+    await page.getByText("Exact calculation values", { exact: true }).click();
     await expect(page.getByText("110 EUR")).toBeVisible();
     await expect(page.getByText("Synthetic loaded freight")).toBeVisible();
     expect(

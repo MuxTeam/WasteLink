@@ -61,6 +61,8 @@ def test_file_storage_and_production_fixture_guard(monkeypatch, tmp_path):
     path.write_text("[]", encoding="utf-8")
     monkeypatch.setattr(settings, "facility_file", path)
     assert client.get("/api/v1/facilities").json()["data"] == []
-    assert client.get("/health/ready").status_code == 200
+    ready = client.get("/health/ready")
+    assert ready.status_code == 200
+    assert ready.json()["data"] == {"status": "degraded", "data_loaded": False}
     with pytest.raises(ValidationError):
         Settings(environment="production", fixture_mode=True)

@@ -81,6 +81,7 @@ class RouteRequest(BaseModel):
 class RouteResult(AnalysisResult):
     distance_km: Decimal | None = None
     duration_seconds: Decimal | None = None
+    estimated_offline: bool = False
 
 
 class Opportunity(AnalysisResult):

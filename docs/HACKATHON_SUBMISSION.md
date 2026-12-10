@@ -20,7 +20,7 @@ authenticated portal fields remain unverified. Technical checkpoint: **fb1291a**
 
 ## English technical submission text — ready to adapt to the live form
 
-**WasteLink: evidence-led industrial resource discovery and transport comparison**
+**WasteLink: finding potentially avoidable kilometres in industrial waste transport**
 
 Industrial waste may replace another facility's primary material, but open records
 rarely establish a safe, available or commercially attractive exchange. WasteLink
@@ -46,6 +46,11 @@ quantities, rates, period, transport boundary, yield, substitution and residual 
 It separates producer and consumer gains and compares transport emissions over
 the same boundary. Missing inputs remain unknown. An optional UBA German fleet
 reference is sourced and qualified; it is not a trip-specific or lifecycle factor.
+With OSRM, the simulator shows modelled trip times and the difference in minutes.
+When routing is unavailable, it labels a Haversine × 1.3 distance estimate and
+leaves duration unknown. This keeps local scenario analysis available with limited
+connectivity. A sensitivity table recomputes system benefit and transport CO₂e
+change at 80%, 100% and 120% of the scenario freight rate and emission factor.
 
 In a browser-verified **hypothetical** 10-tonne scenario using live OSRM driving
 routes, baseline/proposed distances were 49.1384/42.1024 km. With explicitly assumed

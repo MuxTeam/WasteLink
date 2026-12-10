@@ -97,6 +97,13 @@ def test_synthetic_batch_through_owned_router(osrm_routes):
     assert data["emission_factor"]["reporting_date"] == "2025-01-01"
     assert data["evidence"][0]["source_url"] == "https://example.test/synthetic-factor"
     assert "Synthetic comparison for one batch" in data["assumptions"]
+    assert [row["percent"] for row in data["sensitivity"]] == [80, 100, 120]
+    assert [Decimal(row["system_net"]) for row in data["sensitivity"]] == [302, 322, 342]
+    assert [Decimal(row["transport_delta_kg_co2e"]) for row in data["sensitivity"]] == [
+        -16,
+        -20,
+        -24,
+    ]
 
 
 def test_cost_allocation_changes_party_values_but_not_system(osrm_routes):

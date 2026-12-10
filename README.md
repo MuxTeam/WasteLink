@@ -3,7 +3,9 @@
 <p align="center">Evidence-led industrial intelligence for a circular economy.</p>
 <p align="center"><a href="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml"><img src="https://github.com/MuxTeam/WasteLink/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a></p>
 
-WasteLink explores potential industrial waste-to-resource exchanges using open data and explainable engineering rules. The hackathon prototype provides Industrial Map, Factory Intelligence, Opportunity Explorer and Impact Simulator.
+WasteLink helps industrial freight planners identify potentially avoidable kilometres.
+It uses open data and explainable rules to find candidate material exchanges and
+compare their proposed freight trips with a baseline.
 
 <img src="docs/assets/screenshots/real-pilot-map.png" alt="WasteLink production UI showing 486 real PRTR facilities in the Rhine–Ruhr pilot" width="100%" />
 
@@ -40,10 +42,11 @@ Before each new task, preserve local changes, fetch and fast-forward clean `main
 ./scripts/import_prtr.ps1 -Compose
 ```
 
-For road calculations, configure `OSRM_BASE_URL` in your ignored `.env` or invoking
+For road-network calculations, configure `OSRM_BASE_URL` in your ignored `.env` or invoking
 environment **before** startup (e.g. `$env:OSRM_BASE_URL='https://router.project-osrm.org'`
-for the public demo provider). Unconfigured/unavailable routing stays incomplete;
-the public provider has no availability or truck-suitability guarantee.
+for the public demo provider). Without OSRM, the simulator uses a labelled distance
+estimate (Haversine × 1.3) with unknown travel times. Such scenarios do not enter the
+economic ranking. The public provider has no availability or truck-suitability guarantee.
 
 Demo journey: search/select a facility → open its profile → **Explore candidate
 opportunities** → **Evaluate opportunity**. The proposed producer/receiver are
@@ -53,8 +56,10 @@ open the standalone Impact Simulator and **Load hypothetical pilot demonstration
 Economic ranking is opt-in and limited to evaluated scenarios sharing identical
 material, quantity, currency, period, baseline and economic assumptions. Unevaluated
 leads stay economically unranked. Results/inputs exist only in session memory;
-reloading clears them. Recalculation replaces an earlier snapshot; service failure
-cannot publish a rank. Both languages support this journey.
+reloading clears them. Recalculation replaces an earlier snapshot. Results include
+OSRM trip durations and a sensitivity table for freight rate and emissions factor at
+80%, 100% and 120% of the scenario inputs, when the required inputs are known.
+Both languages support this journey.
 
 Requires uv, Docker and repository access; the first run downloads the checksum-pinned
 official archive. Open **http://localhost:5173** (source mode is now the default); API docs:
@@ -110,7 +115,11 @@ flowchart LR
   SOURCES[EEA / OSM / Eurostat / reviewed rules] -. Sprint 1 .-> FILES
 ```
 
-`FACILITY_FILE` selects a JSON array or CSV file. Records use the existing typed facility/evidence schema. CSV columns: `id,name,sector,latitude,longitude,source_url,reporting_date,reliability,limitations`; separate limitations with semicolons. Source-backed records require an HTTP(S) source URL. Never turn missing supply, demand or quality into invented values. Readiness validates the configured file; corrupt or unavailable storage returns 503.
+`FACILITY_FILE` selects a JSON array or CSV file. Records use the existing typed facility/evidence schema. CSV columns: `id,name,sector,latitude,longitude,source_url,reporting_date,reliability,limitations`; separate limitations with semicolons. Source-backed records require an HTTP(S) source URL. Never turn missing supply, demand or quality into invented values. Readiness reports HTTP 200 with `data.status: degraded` and `data.data_loaded: false` when the file is valid but empty. Corrupt or unavailable storage returns 503.
+
+Use `POST /api/v1/scenarios/evaluate` for live evaluation. The legacy
+`POST /api/v1/scenarios` accepts the old schema and returns HTTP 501 for valid
+requests. [API contract](docs/API_CONTRACT.md) · [Security and privacy](docs/SECURITY_PRIVACY.md)
 
 The existing domain folders and typed contracts remain available for feature work; no extra service/layer is required. PostgreSQL, PostGIS, SQLAlchemy and Alembic have been removed from the active implementation. Any previous local database volume remains untouched.
 
@@ -129,10 +138,10 @@ Frontend, from `frontend/`: `npm run typecheck`, `npm run lint`, `npm test`, `np
 **Cross-person checkpoint 6bf6e61:** Person 1 connected live profiles/candidates/filters
 and registered Person 2's existing routing/calculation modules. The existing simulator
 now reaches the live API. Set `OSRM_BASE_URL` in your ignored `.env`/environment for
-road routing; no provider means explicit incomplete results. No commercial rates,
+road routing. No commercial rates,
 inventory or emission factors are supplied by default. Person 2 retains ownership;
 read their [current contribution log and remaining work](docs/PERSON_2.md) before coding.
 
 All 65 FR / 20 NFR identifiers and primary owners remain in [Roadmap.md](Roadmap.md). [AGENTS.md](AGENTS.md) defines the deadline-first workflow. [Short completion report](docs/SPRINT_0_COMPLETION_REPORT.md) records the earlier foundation checkpoint. Do not start further sprints automatically.
 
-No real savings, customers or production readiness are claimed. [Source audit](docs/DATA_SOURCES.md) records earlier access/licensing findings; older database/CI evidence is historical. Sustainability benefits require suitable, verified and actually implemented exchanges. **Software licence and trademark clearance remain pending.** Third-party maps, data and dependencies retain their own terms.
+No real savings, customers or production readiness are claimed. [Source audit](docs/DATA_SOURCES.md) records earlier access/licensing findings; older database/CI evidence is historical. Sustainability benefits require suitable, verified and actually implemented exchanges. WasteLink software is [MIT licensed](LICENSE). Trademark clearance remains pending. Third-party maps, data and dependencies retain their own terms.

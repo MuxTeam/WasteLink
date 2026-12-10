@@ -8,21 +8,39 @@ from urllib.request import urlopen
 
 from pydantic import HttpUrl, ValidationError
 
+from app.matching.engine import geographic_distance_km
 from app.schemas.contracts import Evidence, RouteRequest, RouteResult
 
 PROFILE = "driving"
 TIMEOUT_SECONDS = 5
 MAX_RESPONSE_BYTES = 64 * 1024
+OFFLINE_ROAD_FACTOR = Decimal("1.3")
 
 
 def unavailable(reason: str) -> RouteResult:
     return RouteResult(status="incomplete", limitations=[f"Routing unavailable. {reason}"])
 
 
-def road_route(body: RouteRequest) -> RouteResult:
+def estimate_route(body: RouteRequest) -> RouteResult:
+    geographic_km = Decimal(str(geographic_distance_km(body.origin, body.destination)))
+    return RouteResult(
+        status="complete",
+        distance_km=round(geographic_km * OFFLINE_ROAD_FACTOR, 3),
+        estimated_offline=True,
+        limitations=[
+            "Offline estimate: Haversine distance × 1.3 (assumed road factor).",
+            "Road access, truck suitability and travel time are unknown.",
+        ],
+    )
+
+
+def road_route(body: RouteRequest, *, allow_offline: bool = False) -> RouteResult:
+    def provider_unreachable(reason: str) -> RouteResult:
+        return estimate_route(body) if allow_offline else unavailable(reason)
+
     configured_url = os.environ.get("OSRM_BASE_URL", "").strip()
     if not configured_url:
-        return unavailable("OSRM is not configured.")
+        return provider_unreachable("OSRM is not configured.")
     try:
         base_url = HttpUrl(configured_url)
     except ValidationError:
@@ -33,6 +51,7 @@ def road_route(body: RouteRequest) -> RouteResult:
     ):
         return unavailable("The OSRM base URL is invalid.")
 
+    # Send coordinates only. Facility names, IDs, evidence and scenario fields stay local.
     coordinates = ";".join(
         f"{Decimal(str(facility.longitude)):f},{Decimal(str(facility.latitude)):f}"
         for facility in (body.origin, body.destination)
@@ -47,6 +66,8 @@ def road_route(body: RouteRequest) -> RouteResult:
         except HTTPError as exc:
             with exc:
                 http_status = exc.code
+                if http_status >= 500 or http_status == 429:
+                    return provider_unreachable("The OSRM request failed.")
                 if http_status != 400:
                     return unavailable("The OSRM request failed.")
                 raw = exc.read(MAX_RESPONSE_BYTES + 1)
@@ -54,13 +75,13 @@ def road_route(body: RouteRequest) -> RouteResult:
             return unavailable("The OSRM response is invalid.")
         payload = json.loads(raw, parse_float=Decimal, parse_int=Decimal)
     except TimeoutError:
-        return unavailable("The OSRM request timed out.")
+        return provider_unreachable("The OSRM request timed out.")
     except URLError as exc:
         if isinstance(exc.reason, TimeoutError):
-            return unavailable("The OSRM request timed out.")
-        return unavailable("The OSRM request failed.")
+            return provider_unreachable("The OSRM request timed out.")
+        return provider_unreachable("The OSRM request failed.")
     except (OSError, HTTPException):
-        return unavailable("The OSRM request failed.")
+        return provider_unreachable("The OSRM request failed.")
     except (ValueError, DecimalException, RecursionError):
         return unavailable("The OSRM response is invalid.")
 

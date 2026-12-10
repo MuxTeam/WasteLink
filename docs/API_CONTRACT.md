@@ -7,7 +7,7 @@ This is the single handoff for [Person 1](PERSON_1.md) and [Person 2](PERSON_2.m
 | Endpoint | Current state | Owner / development target |
 |---|---|---|
 | GET `/health/live` | 200 process liveness | Shared foundation |
-| GET `/health/ready` | 200 if configured source file parses/validates; otherwise 503 NOT_READY, even when API fixtures are enabled | Shared foundation |
+| GET `/health/ready` | 200 with `data.status: ready` and `data_loaded: true` for a nonempty valid source file; 200 with `status: degraded` and `data_loaded: false` for an empty valid file; 503 NOT_READY otherwise, including in fixture mode | Shared foundation |
 | GET `/api/v1/facilities?q=&sector=` | 200 Envelope of Facility[]; substring case-insensitive `q` (max 100), exact `sector` (max 50), first 500 after filtering; no pagination/count contract | Person 1; UI adapter owned by Person 2 |
 | GET `/api/v1/facilities/{id}` | **Live** | Person 1; Envelope of Facility, 404 if missing |
 | GET `/api/v1/facilities/{id}/profile` | **Live** | Person 1; Envelope of Profile |
@@ -106,7 +106,16 @@ period, common `transport_boundary`, optional rates/payers/yield/substitution,
 earlier planned EvaluationInput below. Use live OpenAPI for the authoritative shape.
 Result adds `baseline_route`, nullable economic/environment values, factor provenance
 and explicit limitations. No factor means null emissions; missing routes/inputs mean
-incomplete analysis. `OSRM_BASE_URL` is optional; unset returns incomplete road results.
+incomplete analysis. `OSRM_BASE_URL` is optional. When a scenario request sets
+`allow_offline_routes: true`, an unavailable provider can produce distances using
+Haversine × 1.3 and route objects with `estimated_offline: true` and null durations.
+If both legs are usable, both use the same method. Explicit NoRoute/NoSegment
+responses stay incomplete. Live OSRM route objects have `estimated_offline: false`.
+The standalone route endpoint keeps its OSRM-only behaviour. Scenario responses can
+include a `sensitivity` array with 80%, 100% and 120% freight and emission settings
+and the corresponding system benefit and transport CO₂e delta. It is empty
+when the required inputs are unavailable. The live endpoints share an in-memory
+request limit; HTTP 429 includes `Retry-After`. See [security and privacy](SECURITY_PRIVACY.md).
 The legacy `/api/v1/scenarios` remains 501 so its old request shape is not repurposed.
 
 Final handoff: [router registration coordination #11](https://github.com/MuxTeam/WasteLink/issues/11)
